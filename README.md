@@ -8,6 +8,8 @@
 
 Funciona como uma calculadora: sem cadastro e sem login. Trabalho final de Programação Orientada a Objetos (SMD0017, UFC).
 
+> Estado atual e próximos passos: [docs/next-steps.md](docs/next-steps.md).
+
 ## Como rodar
 
 ### Com Docker (recomendado)

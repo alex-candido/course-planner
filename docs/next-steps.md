@@ -1,0 +1,83 @@
+# Estado do projeto e próximos passos
+
+Atualizado em 2026-11-30. Branch de trabalho: `feature/model` (o `main` tem só o esqueleto).
+
+## O que já está pronto
+
+| Etapa | Commit | O que tem |
+|---|---|---|
+| Esqueleto | `8b2e645` | Spring Boot 4.1 + Java 21, PostgreSQL 17 + Flyway, Pug (spring-pug4j) + Tailwind v4, Docker (app, db, test, dev + assets) |
+| Modelo | `f4763aa` | Course, Curriculum, CurricularComponent (Discipline, Activity), CurriculumComponent, Track; enums gravados como número (`@EnumeratedValue`) |
+| Seed | `b15485f` | Matriz de Eng. Comp. 2024.1 em CSV (115 cadeiras, 44 obrigatórias, 71 optativas) e 4 trilhas sugeridas |
+| Services | `e86487d` | Progresso, o que posso cursar, plano semestre a semestre; `CurriculumService.simulate` junta tudo |
+| Requisitos + annotate | `2dc0ead` | Pré-requisitos e equivalências como árvore no banco (tabela `requirement`, V2); schema no topo de cada `@Entity`; código sem excesso de comentários |
+
+44 testes passando (`docker compose run --rm test`). Ainda não há tela além da página inicial.
+
+## Decisões já tomadas
+
+- **Calculadora sem usuário:** escolhe o curso → marca o que cursou → vê o resultado. Nada do aluno é salvo; o estado fica na URL (e no `localStorage` como conveniência).
+- **Sistema genérico** para qualquer curso de graduação; Eng. Comp. (UFC) é só o dado de exemplo.
+- **Dados do seed** vêm das fontes públicas da UFC (estrutura curricular publicada), não do SIGAA logado.
+- **Entidades em inglês**, interface em português. Entidade só para conceito, agente ou ator real do domínio.
+- **Nomes que ficam:** `CurricularComponent` = a cadeira; `CurriculumComponent` = a cadeira dentro de uma matriz (natureza e semestre).
+- **`Course`** tem `icon` (nome de ícone do Lucide) e `color`.
+- **`StudyPlan` salvo** (simulação com link curto `/s/{code}`) fica para depois.
+
+## Próximos passos (em ordem)
+
+### 1. Identidade visual (decidir)
+
+Três direções propostas; sugestão: **A**.
+
+| | A) Rumo | B) Integra | C) Grade |
+|---|---|---|---|
+| Ideia | o caminho até a formatura | a integralização do curso | a grade que se vai marcando |
+| Símbolo | rota com 3 marcos, o último maior | barra segmentada formando um "I" | grade 3×3 com casas marcadas |
+| Cores | azul-petróleo `#0f4c5c`, laranja `#f28c28`, verde `#2a9d8f` | índigo `#3730a3`, verde-limão `#a3e635` | grafite `#1f2937`, amarelo `#facc15` |
+| Fonte | Space Grotesk + Inter | Plus Jakarta Sans | IBM Plex Sans + Plex Mono |
+
+Em qualquer uma: cores fixas no resultado (concluído = verde, pode cursar = destaque, bloqueado = cinza, trilha = selo na cor do curso) e uma página `/brand` com logo, paleta, tipografia e componentes.
+
+### 2. As 3 telas (controller + Pug + Tailwind)
+
+| Rota | Tela | Conteúdo |
+|---|---|---|
+| `GET /` | Início | Cards dos cursos (ícone + cor) e escolha da estrutura curricular (a vigente pré-selecionada) |
+| `GET /courses/{slug}/curricula/{code}` | Marcar o que cursei | Matriz por semestre com checkbox nas disciplinas, campo de horas nas atividades, optativas, select de trilha e de horas por semestre |
+| `GET /courses/{slug}/curricula/{code}/result?done=...&hours=...&track=...&maxHours=...` | Resultado | Barras de progresso, "pode cursar agora" (com o que falta nas bloqueadas) e o plano semestre a semestre |
+
+- Tudo vem de `CurriculumService.listCourses()` e `CurriculumService.simulate(...)`.
+- O resultado na URL permite salvar nos favoritos e compartilhar.
+- Criar um controller por recurso (`HomeController`, `CurriculumController`) e mixins Pug reutilizáveis em `templates/components/`.
+
+### 3. Refatoração geral (pedida)
+
+- Reaproveitar código repetido entre os services (ordenação, montagem do `ComponentView`, filtros da matriz).
+- Quebrar métodos longos em passos com nome claro (ex.: `StudyPlanService.plan` → `pendingItems`, `fillTerm`...).
+- Conferir gargalos (consultas da matriz; o `default_batch_fetch_size` já evita o N+1).
+- Código enxuto e fácil de entender; manter o diagrama igual ao código.
+
+### 4. Entrega do trabalho (SMD0017)
+
+- **README:** seções "Como usar" e "Orientação a objetos" (onde cada critério está no código).
+- **`docs/class-diagram.md`:** gerar também o PNG; conferir que bate com o código.
+- **`TEAM.txt`:** nome, matrícula, papel e quem fez o quê.
+
+### Ideias registradas (opcionais)
+
+- Comentário nas colunas numéricas (`COMMENT ON COLUMN requirement.kind IS '0 cadeira, 1 E, 2 OU'`, numa V3) e o annotate mostrando esse texto.
+- Bloco curto de annotate nas subclasses (`Discipline`, `Activity`, `AllOfRequirement`...) apontando para a tabela da classe-mãe.
+- `StudyPlan` salvo com link curto.
+
+## Mapa dos critérios de POO (até agora)
+
+| Critério | Onde |
+|---|---|
+| 7+ classes | ~30 classes (model, services, dto) |
+| 3 heranças genuínas | `CurricularComponent` → `Discipline`, `Activity`; `Requirement` → `ComponentRequirement`, `RequirementGroup` → `AllOfRequirement`, `AnyOfRequirement` |
+| 2 abstratas/interfaces | `CurricularComponent`, `Requirement`, `RequirementGroup`, `BaseEntity` |
+| Polimorfismo | `completedHours`, `hourGroup`, `isScheduledInTerms`, `kindLabel`; `isSatisfiedBy`, `missingFor`, `describe` |
+| Associações | composição `Course ◆ Curriculum ◆ CurriculumComponent`, `RequirementGroup ◆ Requirement`; agregação `Track ◇ CurricularComponent`; simples `CurriculumComponent → CurricularComponent`; dependência services ..> `Curriculum`, `Transcript` |
+| public/protected/private | campos `protected` em `CurricularComponent`, construtores `protected` (JPA), campos `private` |
+| Estáticos | `CurricularComponent.HOURS_PER_CREDIT`, `Course.DEFAULT_ICON`; `Requirement.parse`, `Transcript.of` |
