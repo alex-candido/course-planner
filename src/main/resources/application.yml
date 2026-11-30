@@ -11,6 +11,10 @@ spring:
     open-in-view: false
     hibernate:
       ddl-auto: validate
+    properties:
+      # Carrega coleções e associações preguiçosas em lotes (a matriz, as cadeiras e as árvores de
+      # requisitos), em vez de uma consulta por item: evita o problema do N+1.
+      hibernate.default_batch_fetch_size: 100
   flyway:
     locations: classpath:db/migration
 

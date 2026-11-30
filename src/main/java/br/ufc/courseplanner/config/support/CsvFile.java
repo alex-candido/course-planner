@@ -10,13 +10,7 @@ import java.util.Map;
 
 import org.springframework.core.io.ClassPathResource;
 
-/**
- * Lê um CSV do seed (src/main/resources/seed): separador ponto e vírgula (os nomes têm vírgula),
- * linhas começando com "#" são comentários e a primeira linha útil é o cabeçalho.
- * Cada linha vira um mapa coluna → valor; campo vazio vira string vazia.
- */
 public final class CsvFile {
-
 	private static final String SEPARATOR = ";";
 
 	private CsvFile() {

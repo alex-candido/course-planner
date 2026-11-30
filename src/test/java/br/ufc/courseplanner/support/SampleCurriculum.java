@@ -14,19 +14,7 @@ import br.ufc.courseplanner.model.Nature;
 import br.ufc.courseplanner.model.Track;
 import br.ufc.courseplanner.model.support.Transcript;
 
-/**
- * Uma estrutura curricular pequena, só em memória, para testar os services sem banco:
- *
- * <pre>
- * 1º sem.: A1, A2 (obrigatórias)
- * 2º sem.: B1 (pré: A1), B2 (pré: A1 E A2; equivale a OLD1) (obrigatórias)
- * 3º sem.: T1 TCC (pré: B1 E B2), C1 complementares 100h (atividades)
- * optativas: E1, E3 (sem pré), E2 (pré: B1); trilha "hw" = E1, E2
- * exigências: 256h obrigatórias, 128h optativas, 164h atividades; 64h a 192h por semestre
- * </pre>
- */
 public final class SampleCurriculum {
-
 	public final Curriculum curriculum;
 	public final Track hardware;
 
@@ -57,7 +45,6 @@ public final class SampleCurriculum {
 		return Optional.empty();
 	}
 
-	/** O histórico informado, já resolvido pela matriz (como o CurriculumService faz). */
 	public Transcript transcript(Set<String> passed, Map<String, Integer> hours) {
 		return curriculum.resolve(Transcript.of(passed, hours));
 	}

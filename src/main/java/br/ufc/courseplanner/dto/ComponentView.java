@@ -4,10 +4,6 @@ import java.util.List;
 
 import br.ufc.courseplanner.model.CurriculumComponent;
 
-/**
- * Uma cadeira como aparece na tela: dados da cadeira, como ela entra na matriz, se é da trilha
- * escolhida e o que falta para poder cursá-la.
- */
 public record ComponentView(
 		String code,
 		String name,
@@ -17,7 +13,6 @@ public record ComponentView(
 		Integer suggestedTerm,
 		boolean inTrack,
 		List<String> missing) {
-
 	public static ComponentView of(CurriculumComponent item, boolean inTrack, List<String> missing) {
 		var component = item.getComponent();
 		return new ComponentView(component.getCode(), component.getName(), component.getWorkloadHours(),

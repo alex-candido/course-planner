@@ -14,15 +14,9 @@ import br.ufc.courseplanner.model.support.Transcript;
 import br.ufc.courseplanner.repository.CourseRepository;
 import br.ufc.courseplanner.repository.CurriculumRepository;
 
-/**
- * Porta de entrada da calculadora: carrega a estrutura curricular e junta progresso, cadeiras
- * disponíveis e plano numa {@link Simulation}. Tudo numa transação só de leitura, porque a matriz
- * é carregada sob demanda (lazy).
- */
 @Service
 @Transactional(readOnly = true)
 public class CurriculumService {
-
 	private final CourseRepository courses;
 	private final CurriculumRepository curricula;
 	private final ProgressService progress;
@@ -38,7 +32,6 @@ public class CurriculumService {
 		this.studyPlan = studyPlan;
 	}
 
-	/** Os cursos com as suas estruturas curriculares, para a tela inicial. */
 	public List<CourseOption> listCourses() {
 		return courses.findAllByOrderByName().stream().map(CourseOption::of).toList();
 	}
@@ -47,10 +40,6 @@ public class CurriculumService {
 		return curricula.findByCourseSlugAndCode(courseSlug, curriculumCode);
 	}
 
-	/**
-	 * @param trackSlug       trilha escolhida (opcional)
-	 * @param maxHoursPerTerm limite de horas por semestre do plano; nulo usa o máximo da estrutura
-	 */
 	public Optional<Simulation> simulate(String courseSlug, String curriculumCode, Transcript informed,
 			String trackSlug, Integer maxHoursPerTerm) {
 		return find(courseSlug, curriculumCode).map(curriculum -> {

@@ -1,4 +1,4 @@
-package br.ufc.courseplanner.model.support.requirement;
+package br.ufc.courseplanner.model;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -11,7 +11,6 @@ import org.junit.jupiter.api.Test;
 import br.ufc.courseplanner.model.support.Transcript;
 
 class RequirementTest {
-
 	static Transcript passed(String... codes) {
 		return Transcript.of(Set.of(codes), Map.of());
 	}
@@ -31,7 +30,6 @@ class RequirementTest {
 		assertThat(requirement.isSatisfiedBy(passed("CK0181"))).isFalse();
 	}
 
-	/** Estruturas de Dados (CK0180): "( CK0211 E CK0181 )". */
 	@Test
 	void shouldRequireAllCodesInAnAndGroup() {
 		var requirement = Requirement.parse("( CK0211 E CK0181 )");
@@ -42,7 +40,6 @@ class RequirementTest {
 		assertThat(requirement.missingFor(passed("CK0211"))).containsExactly("CK0181");
 	}
 
-	/** Equivalências de POO (CK0282): "( TI0142 OU CK0112 OU CK0235 OU SMD0017 )". */
 	@Test
 	void shouldAcceptAnyCodeInAnOrGroup() {
 		var requirement = Requirement.parse("( TI0142 OU CK0112 OU CK0235 OU SMD0017 )");
@@ -56,7 +53,7 @@ class RequirementTest {
 	void shouldGiveAndPrecedenceOverOr() {
 		var requirement = Requirement.parse("A1 E B1 OU C1");
 
-		assertThat(requirement.describe()).isEqualTo("A1 E B1 OU C1");
+		assertThat(requirement.describe()).isEqualTo("(A1 E B1) OU C1");
 		assertThat(requirement.isSatisfiedBy(passed("C1"))).isTrue();
 		assertThat(requirement.isSatisfiedBy(passed("A1"))).isFalse();
 		assertThat(requirement.isSatisfiedBy(passed("A1", "B1"))).isTrue();
@@ -71,7 +68,6 @@ class RequirementTest {
 		assertThat(requirement.isSatisfiedBy(passed("C1"))).isFalse();
 	}
 
-	/** No "OU", o que falta é o caminho mais curto. */
 	@Test
 	void shouldPointTheShortestMissingPathInAnOrGroup() {
 		var requirement = Requirement.parse("( A1 E B1 E C1 ) OU D1");

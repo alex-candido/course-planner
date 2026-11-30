@@ -1,13 +1,20 @@
-package br.ufc.courseplanner.model.support.requirement;
+package br.ufc.courseplanner.model;
 
 import java.util.List;
 
 import br.ufc.courseplanner.model.support.Transcript;
+import jakarta.persistence.Column;
+import jakarta.persistence.DiscriminatorValue;
+import jakarta.persistence.Entity;
 
-/** Folha da árvore: "ter sido aprovado no componente X". */
+@Entity
+@DiscriminatorValue(Requirement.COMPONENT)
 public class ComponentRequirement extends Requirement {
+	@Column(name = "code")
+	private String code;
 
-	private final String code;
+	protected ComponentRequirement() {
+	}
 
 	public ComponentRequirement(String code) {
 		this.code = code;

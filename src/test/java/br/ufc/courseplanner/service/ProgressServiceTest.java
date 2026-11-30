@@ -11,7 +11,6 @@ import br.ufc.courseplanner.dto.ProgressBar;
 import br.ufc.courseplanner.support.SampleCurriculum;
 
 class ProgressServiceTest {
-
 	final SampleCurriculum sample = new SampleCurriculum();
 	final ProgressService service = new ProgressService();
 
@@ -24,7 +23,6 @@ class ProgressServiceTest {
 		assertThat(report.isGraduated()).isFalse();
 	}
 
-	/** Disciplina conta inteira; atividade conta as horas informadas. */
 	@Test
 	void shouldSumEachComponentInItsGroup() {
 		var transcript = sample.transcript(Set.of("A1", "A2", "E1"), Map.of("C1", 40));
@@ -39,7 +37,6 @@ class ProgressServiceTest {
 		assertThat(report.total().doneHours()).isEqualTo(128 + 64 + 40);
 	}
 
-	/** Optativa a mais não conta no total: o que passa da exigência é descartado. */
 	@Test
 	void shouldCapExtraElectiveHoursInTheTotal() {
 		var report = service.calculate(sample.curriculum, sample.passed("E1", "E3", "E2"), sample.noTrack());

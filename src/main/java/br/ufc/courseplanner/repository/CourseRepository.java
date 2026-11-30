@@ -8,7 +8,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import br.ufc.courseplanner.model.Course;
 
 public interface CourseRepository extends JpaRepository<Course, Long> {
-
 	Optional<Course> findBySlug(String slug);
 
 	List<Course> findAllByOrderByName();

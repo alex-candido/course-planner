@@ -15,18 +15,11 @@ import br.ufc.courseplanner.model.support.HourGroup;
 import br.ufc.courseplanner.model.Track;
 import br.ufc.courseplanner.model.support.Transcript;
 
-/**
- * Quanto falta para se formar: soma as horas cumpridas de cada cadeira da matriz na sua exigência
- * (obrigatórias, optativas, atividades) e compara com o que a estrutura curricular pede.
- */
 @Service
 public class ProgressService {
-
-	/** @param transcript o histórico já resolvido pela matriz ({@link Curriculum#resolve}) */
 	public ProgressReport calculate(Curriculum curriculum, Transcript transcript, Optional<Track> track) {
 		Map<HourGroup, Integer> done = new EnumMap<>(HourGroup.class);
 		for (var item : curriculum.getComponents()) {
-			// polimorfismo: disciplina (tudo ou nada) e atividade (horas parciais) respondem do seu jeito
 			int hours = item.getComponent().completedHours(transcript);
 			done.merge(item.hourGroup(), hours, Integer::sum);
 		}

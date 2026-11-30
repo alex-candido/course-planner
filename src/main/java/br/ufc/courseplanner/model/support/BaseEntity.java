@@ -7,14 +7,8 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.MappedSuperclass;
 
-/**
- * Base de toda entidade: chave primária gerada pelo banco e igualdade pelo id.
- * Duas instâncias são iguais se forem da mesma classe e tiverem o mesmo id; entidades novas
- * (ainda sem id) só são iguais a si mesmas.
- */
 @MappedSuperclass
 public abstract class BaseEntity {
-
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;

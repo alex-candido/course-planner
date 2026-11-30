@@ -11,6 +11,7 @@ import org.springframework.boot.jpa.test.autoconfigure.TestEntityManager;
 import org.springframework.dao.DataIntegrityViolationException;
 
 import br.ufc.courseplanner.model.Activity;
+import br.ufc.courseplanner.model.AnyOfRequirement;
 import br.ufc.courseplanner.model.ActivityType;
 import br.ufc.courseplanner.model.Course;
 import br.ufc.courseplanner.model.CurricularComponent;
@@ -19,14 +20,9 @@ import br.ufc.courseplanner.model.CurriculumComponent;
 import br.ufc.courseplanner.model.Discipline;
 import br.ufc.courseplanner.model.Nature;
 
-/**
- * O modelo bate com a migration V1 (o Hibernate valida) e as associações persistem como esperado.
- * Usa códigos fictícios (XX...) para não colidir com o seed, que pode já estar na base de testes.
- */
 @DataJpaTest
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
 class CurriculumRepositoryTest {
-
 	static final Curriculum.HourLimits LIMITS = new Curriculum.HourLimits(3600, 2728, 512, 688, 128, 448);
 
 	@Autowired CourseRepository courses;
@@ -60,7 +56,6 @@ class CurriculumRepositoryTest {
 				.extracting(CurricularComponent::getCode).containsExactly("XX0148");
 	}
 
-	/** SINGLE_TABLE: cada linha volta como a subclasse certa. */
 	@Test
 	void shouldLoadEachComponentAsItsOwnSubclass() {
 		components.save(new Discipline("XX0211", "Fundamentos de Programação", 64));
@@ -71,6 +66,22 @@ class CurriculumRepositoryTest {
 		assertThat(components.findByCode("XX0211").orElseThrow()).isInstanceOf(Discipline.class);
 		assertThat(components.findByCode("XX0002").orElseThrow()).isInstanceOf(Activity.class)
 				.extracting(c -> ((Activity) c).getType()).isEqualTo(ActivityType.COMPLEMENTARY);
+	}
+
+	@Test
+	void shouldPersistTheRequirementTree() {
+		var component = new Discipline("XX0300", "Com requisitos", 64);
+		component.setRequirements("( XX0211 E XX0181 ) OU XX0112", "( OLD01 )");
+		components.saveAndFlush(component);
+		em.clear();
+
+		var found = components.findByCode("XX0300").orElseThrow();
+		assertThat(found.prerequisite()).isInstanceOf(AnyOfRequirement.class);
+		assertThat(found.prerequisite().describe()).isEqualTo("(XX0211 E XX0181) OU XX0112");
+		assertThat(found.equivalence().describe()).isEqualTo("OLD01");
+		assertThat(em.getEntityManager()
+				.createNativeQuery("select count(*) from requirement where kind = 0 and code like 'XX0%'")
+				.getSingleResult()).isEqualTo(3L);
 	}
 
 	@Test

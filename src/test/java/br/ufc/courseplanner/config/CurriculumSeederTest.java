@@ -21,12 +21,10 @@ import br.ufc.courseplanner.model.Track;
 import br.ufc.courseplanner.repository.CourseRepository;
 import br.ufc.courseplanner.support.CleanDatabaseConfig;
 
-/** O seed carrega a matriz de Eng. Comp. 2024.1 e ela fecha com os números publicados pela UFC. */
 @SpringBootTest
 @Import(CleanDatabaseConfig.class)
 @Transactional
 class CurriculumSeederTest {
-
 	private static final Pattern CODE = Pattern.compile("[A-Z]+[0-9]+");
 
 	@Autowired
@@ -47,7 +45,6 @@ class CurriculumSeederTest {
 		assertThat(curriculum.getComponents().stream().filter(CurriculumComponent::isMandatory)).hasSize(44);
 	}
 
-	/** 2400h de obrigatórias + 688h de atividades + 512h de optativas = 3600h. */
 	@Test
 	void shouldMatchThePublishedWorkload() {
 		var curriculum = engComp();
@@ -59,7 +56,6 @@ class CurriculumSeederTest {
 				.isEqualTo(limits.totalMinHours());
 	}
 
-	/** Todo pré-requisito aponta para uma cadeira da própria matriz (equivalências podem ser de fora). */
 	@Test
 	void shouldOnlyHavePrerequisitesInsideTheCurriculum() {
 		var curriculum = engComp();
@@ -67,8 +63,7 @@ class CurriculumSeederTest {
 				.map(item -> item.getComponent().getCode()).collect(Collectors.toSet());
 
 		for (var item : curriculum.getComponents()) {
-			String prerequisites = item.getComponent().getPrerequisites();
-			if (prerequisites == null) continue;
+			String prerequisites = item.getComponent().prerequisite().describe();
 			CODE.matcher(prerequisites).results().map(match -> match.group())
 					.forEach(code -> assertThat(codes).as("pré-requisito de " + item.getComponent().getCode()).contains(code));
 		}

@@ -16,19 +16,10 @@ import br.ufc.courseplanner.model.support.HourGroup;
 import br.ufc.courseplanner.model.Track;
 import br.ufc.courseplanner.model.support.Transcript;
 
-/**
- * Monta um plano semestre a semestre até a formatura (algoritmo guloso):
- * a cada semestre, entram as cadeiras com pré-requisitos cumpridos nos semestres anteriores, na
- * ordem de prioridade (obrigatórias pelo semestre sugerido, depois optativas da trilha), até o
- * limite de horas do semestre. As optativas param quando as horas exigidas são alcançadas.
- */
 @Service
 public class StudyPlanService {
-
-	/** Trava de segurança: nenhum curso passa disso (o prazo máximo costuma ser 15 semestres). */
 	static final int MAX_TERMS = 20;
 
-	/** @param transcript o histórico já resolvido pela matriz ({@link Curriculum#resolve}) */
 	public PlanResult plan(Curriculum curriculum, Transcript transcript, Optional<Track> track, int maxHoursPerTerm) {
 		var pending = new ArrayList<CurriculumComponent>();
 		var alongTheWay = new ArrayList<ComponentView>();
@@ -61,7 +52,7 @@ public class StudyPlanService {
 				boolean elective = !item.isMandatory();
 				if (elective && missingElective <= 0) continue;
 				if (load + hours > maxHoursPerTerm) continue;
-				// os pré-requisitos têm de estar cumpridos em semestres ANTERIORES
+				// pré-requisitos têm de estar cumpridos em semestres anteriores
 				if (!item.getComponent().prerequisite().isSatisfiedBy(planned)) continue;
 				chosen.add(item);
 				load += hours;

@@ -18,18 +18,11 @@ import br.ufc.courseplanner.model.CurricularComponent;
 import br.ufc.courseplanner.model.Curriculum;
 import br.ufc.courseplanner.model.Discipline;
 import br.ufc.courseplanner.model.Nature;
-import br.ufc.courseplanner.model.support.requirement.Requirement;
 import br.ufc.courseplanner.repository.CourseRepository;
 import br.ufc.courseplanner.repository.CurricularComponentRepository;
 
-/**
- * Carrega as matrizes curriculares de exemplo (src/main/resources/seed/*.csv) na subida, quando
- * SEED_ENABLED=true e o banco ainda não tem cursos. A ordem segue o modelo: primeiro as cadeiras
- * (catálogo independente), depois os cursos com as suas estruturas, itens da matriz e trilhas.
- */
 @Component
 public class CurriculumSeeder implements ApplicationRunner {
-
 	private static final Logger log = LoggerFactory.getLogger(CurriculumSeeder.class);
 
 	private final PlannerProperties properties;
@@ -73,9 +66,6 @@ public class CurriculumSeeder implements ApplicationRunner {
 				case "ACTIVITY" -> new Activity(code, row.get("name"), hours, ActivityType.valueOf(row.get("activity_type")));
 				default -> throw new IllegalStateException("components.csv: kind desconhecido em " + code);
 			};
-			// Falha cedo se a expressão estiver malformada
-			Requirement.parse(row.get("prerequisites"));
-			Requirement.parse(row.get("equivalences"));
 			component.setRequirements(row.get("prerequisites"), row.get("equivalences"));
 			catalog.put(code, components.save(component));
 		}

@@ -11,7 +11,6 @@ import br.ufc.courseplanner.dto.PlannedTerm;
 import br.ufc.courseplanner.support.SampleCurriculum;
 
 class StudyPlanServiceTest {
-
 	final SampleCurriculum sample = new SampleCurriculum();
 	final StudyPlanService service = new StudyPlanService();
 
@@ -28,7 +27,6 @@ class StudyPlanServiceTest {
 		assertThat(plan.isComplete()).isTrue();
 	}
 
-	/** Complementares não ocupam semestre: ficam "ao longo do curso". */
 	@Test
 	void shouldKeepComplementaryActivitiesOutOfTheTerms() {
 		var plan = service.plan(sample.curriculum, sample.passed(), sample.noTrack(), 192);

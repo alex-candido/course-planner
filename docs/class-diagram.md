@@ -1,6 +1,6 @@
 # Diagrama de classes
 
-Sempre igual ao código entregue. O modelo (`br.ufc.courseplanner.model`; o que não é entidade fica em `model.support`) e os services (`br.ufc.courseplanner.service`); os controllers entram quando forem criados.
+Sempre igual ao código entregue. O modelo (`br.ufc.courseplanner.model`; o que não é entidade fica em `model.support`, como o `Transcript`, o `HourGroup` e o `RequirementParser`, usado só pelo seed) e os services (`br.ufc.courseplanner.service`); os controllers entram quando forem criados.
 
 ```mermaid
 classDiagram
@@ -50,8 +50,8 @@ classDiagram
     #String code
     #String name
     #int workloadHours
-    -String prerequisites
-    -String equivalences
+    -Requirement prerequisite
+    -Requirement equivalence
     +completedHours(Transcript)* int
     +kindLabel()* String
     +isScheduledInTerms()* bool
@@ -126,6 +126,10 @@ classDiagram
 
   class Requirement {
     <<abstract>>
+    +String COMPONENT$
+    +String ALL_OF$
+    +String ANY_OF$
+    -RequirementGroup parent
     +isSatisfiedBy(Transcript)* bool
     +missingFor(Transcript)* List~String~
     +describe()* String
@@ -133,11 +137,21 @@ classDiagram
     +none()$ Requirement
   }
 
+  class RequirementGroup {
+    <<abstract>>
+    -List~Requirement~ children
+    #connector()* String
+    +describe() String
+  }
   class ComponentRequirement {
     -String code
   }
-  class AllOfRequirement
-  class AnyOfRequirement
+  class AllOfRequirement {
+    #connector() String
+  }
+  class AnyOfRequirement {
+    #connector() String
+  }
 
   BaseEntity <|-- Course
   BaseEntity <|-- Curriculum
@@ -146,9 +160,11 @@ classDiagram
   BaseEntity <|-- Track
   CurricularComponent <|-- Discipline
   CurricularComponent <|-- Activity
+  BaseEntity <|-- Requirement
   Requirement <|-- ComponentRequirement
-  Requirement <|-- AllOfRequirement
-  Requirement <|-- AnyOfRequirement
+  Requirement <|-- RequirementGroup
+  RequirementGroup <|-- AllOfRequirement
+  RequirementGroup <|-- AnyOfRequirement
 
   Course "1" *-- "1..*" Curriculum : composição
   Curriculum *-- HourLimits
@@ -158,10 +174,10 @@ classDiagram
   CurriculumComponent --> Nature
   Activity --> ActivityType
   Track "*" o-- "*" CurricularComponent : agregação
-  AllOfRequirement o-- "*" Requirement : filhos
-  AnyOfRequirement o-- "*" Requirement : filhos
+  RequirementGroup "1" *-- "*" Requirement : composição (filhos)
+  CurricularComponent "1" *-- "0..1" Requirement : composição (pré-requisito)
+  CurricularComponent "1" *-- "0..1" Requirement : composição (equivalência)
   CurricularComponent ..> Transcript : dependência
-  CurricularComponent ..> Requirement : dependência
   Requirement ..> Transcript : dependência
   CurricularComponent ..> HourGroup : dependência
 

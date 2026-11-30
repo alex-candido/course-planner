@@ -10,7 +10,6 @@ import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 class CurricularComponentTest {
-
 	static Discipline poo() {
 		var poo = new Discipline("CK0282", "Programação Orientada a Objetos", 64);
 		poo.setRequirements("( CK0211 )", "( TI0142 OU CK0112 OU CK0235 OU SMD0017 )");
@@ -27,7 +26,6 @@ class CurricularComponentTest {
 		assertThat(poo().completedHours(Transcript.empty())).isZero();
 	}
 
-	/** Quem passou em SMD0017 (POO do SMD) tem a POO de Eng. Comp. concluída. */
 	@Test
 	void disciplineShouldBeCompletedByAnEquivalent() {
 		assertThat(poo().isCompletedBy(Transcript.of(Set.of("SMD0017"), Map.of()))).isTrue();
@@ -41,7 +39,6 @@ class CurricularComponentTest {
 		assertThat(complementary().isCompletedBy(Transcript.of(Set.of(), Map.of("ECP0002", 136)))).isTrue();
 	}
 
-	/** Polimorfismo: a mesma chamada, cada tipo responde do seu jeito. */
 	@Test
 	void shouldSumHoursOfMixedComponentsThroughTheSameCall() {
 		List<CurricularComponent> components = List.of(poo(), complementary());

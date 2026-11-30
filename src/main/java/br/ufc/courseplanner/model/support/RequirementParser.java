@@ -1,29 +1,24 @@
-package br.ufc.courseplanner.model.support.requirement;
+package br.ufc.courseplanner.model.support;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/**
- * Lê a expressão de requisitos no formato da UFC: códigos ligados por "E" e "OU", com parênteses.
- * Como na lógica, o "E" vale antes do "OU": "A E B OU C" é "(A E B) OU C".
- *
- * <pre>
- * expressão := termo ("OU" termo)*
- * termo     := fator ("E" fator)*
- * fator     := "(" expressão ")" | CÓDIGO
- * </pre>
- */
-class RequirementParser {
+import br.ufc.courseplanner.model.AllOfRequirement;
+import br.ufc.courseplanner.model.AnyOfRequirement;
+import br.ufc.courseplanner.model.ComponentRequirement;
+import br.ufc.courseplanner.model.Requirement;
 
+// expressão := termo ("OU" termo)* ; termo := fator ("E" fator)* ; fator := "(" expressão ")" | CÓDIGO
+public class RequirementParser {
 	private static final Pattern TOKEN = Pattern.compile("\\(|\\)|[A-Za-z0-9]+");
 
 	private final String expression;
 	private final List<String> tokens = new ArrayList<>();
 	private int position;
 
-	RequirementParser(String expression) {
+	public RequirementParser(String expression) {
 		this.expression = expression;
 		Matcher matcher = TOKEN.matcher(expression);
 		while (matcher.find()) {
@@ -31,7 +26,7 @@ class RequirementParser {
 		}
 	}
 
-	Requirement parse() {
+	public Requirement parse() {
 		Requirement requirement = parseOr();
 		if (position < tokens.size()) {
 			throw error("sobrou \"" + tokens.get(position) + "\"");

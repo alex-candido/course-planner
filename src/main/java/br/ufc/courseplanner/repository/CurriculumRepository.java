@@ -7,6 +7,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import br.ufc.courseplanner.model.Curriculum;
 
 public interface CurriculumRepository extends JpaRepository<Curriculum, Long> {
-
 	Optional<Curriculum> findByCourseSlugAndCode(String courseSlug, String code);
 }

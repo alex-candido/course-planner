@@ -14,12 +14,10 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import br.ufc.courseplanner.support.CleanDatabaseConfig;
 
-/** A aplicação sobe, conecta no banco e serve a tela inicial. */
 @SpringBootTest
 @AutoConfigureMockMvc
 @Import(CleanDatabaseConfig.class)
 class SmokeTest {
-
 	@Autowired
 	MockMvc mvc;
 

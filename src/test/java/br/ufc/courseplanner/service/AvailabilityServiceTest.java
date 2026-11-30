@@ -10,7 +10,6 @@ import br.ufc.courseplanner.dto.ComponentView;
 import br.ufc.courseplanner.support.SampleCurriculum;
 
 class AvailabilityServiceTest {
-
 	final SampleCurriculum sample = new SampleCurriculum();
 	final AvailabilityService service = new AvailabilityService();
 
@@ -22,7 +21,6 @@ class AvailabilityServiceTest {
 				.containsExactly("A1", "A2", "C1", "E1", "E3");
 	}
 
-	/** O bloqueado mostra o que falta pelo nome da cadeira. */
 	@Test
 	void shouldExplainWhatIsMissing() {
 		var report = service.check(sample.curriculum, sample.passed("A1"), sample.noTrack());
@@ -39,7 +37,6 @@ class AvailabilityServiceTest {
 		assertThat(report.available()).extracting(ComponentView::code).doesNotContain("A1", "A2");
 	}
 
-	/** Com trilha, as optativas dela vêm antes das outras. */
 	@Test
 	void shouldPutTrackElectivesFirst() {
 		var report = service.check(sample.curriculum, sample.passed("A1", "B1"), Optional.of(sample.hardware));

@@ -16,12 +16,10 @@ import br.ufc.courseplanner.dto.ComponentView;
 import br.ufc.courseplanner.model.support.Transcript;
 import br.ufc.courseplanner.support.CleanDatabaseConfig;
 
-/** A calculadora sobre a matriz real de Eng. Comp. 2024.1 (seed). */
 @SpringBootTest
 @Import(CleanDatabaseConfig.class)
 @Transactional
 class CurriculumServiceTest {
-
 	static final String COURSE = "engenharia-de-computacao";
 
 	@Autowired
@@ -33,7 +31,6 @@ class CurriculumServiceTest {
 				.satisfies(course -> assertThat(course.currentCurriculum()).isEqualTo("2024.1"));
 	}
 
-	/** Do zero: o plano cobre tudo, dentro do limite por semestre e na ordem dos pré-requisitos. */
 	@Test
 	void shouldPlanTheWholeCourseFromScratch() {
 		var simulation = service.simulate(COURSE, "2024.1", Transcript.empty(), null, null).orElseThrow();
@@ -59,7 +56,6 @@ class CurriculumServiceTest {
 		assertThat(mandatoryPlanned).isEqualTo(44 - 2);
 	}
 
-	/** Quem fez SMD0017 (POO do SMD) tem POO concluída e já pode cursar Engenharia de Software I. */
 	@Test
 	void shouldUnlockByEquivalence() {
 		var simulation = service.simulate(COURSE, "2024.1", Transcript.of(Set.of("SMD0017"), Map.of()), null, null)
