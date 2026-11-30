@@ -18,7 +18,7 @@ import br.ufc.courseplanner.model.CurricularComponent;
 import br.ufc.courseplanner.model.Curriculum;
 import br.ufc.courseplanner.model.Discipline;
 import br.ufc.courseplanner.model.Nature;
-import br.ufc.courseplanner.model.requirement.Requirement;
+import br.ufc.courseplanner.model.support.requirement.Requirement;
 import br.ufc.courseplanner.repository.CourseRepository;
 import br.ufc.courseplanner.repository.CurricularComponentRepository;
 

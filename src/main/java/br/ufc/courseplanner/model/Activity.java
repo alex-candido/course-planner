@@ -1,5 +1,7 @@
 package br.ufc.courseplanner.model;
 
+import br.ufc.courseplanner.model.support.HourGroup;
+import br.ufc.courseplanner.model.support.Transcript;
 import jakarta.persistence.Column;
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
@@ -30,6 +32,16 @@ public class Activity extends CurricularComponent {
 	@Override
 	public int completedHours(Transcript transcript) {
 		return Math.min(transcript.hoursOf(code), workloadHours);
+	}
+
+	@Override
+	public HourGroup hourGroup(Nature nature) {
+		return HourGroup.ACTIVITY;
+	}
+
+	@Override
+	public boolean isScheduledInTerms() {
+		return type.isScheduledInTerms();
 	}
 
 	@Override

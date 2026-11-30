@@ -1,5 +1,7 @@
-package br.ufc.courseplanner.model;
+package br.ufc.courseplanner.model.support;
 
+import java.util.Collection;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
@@ -23,6 +25,13 @@ public final class Transcript {
 
 	public static Transcript empty() {
 		return new Transcript(Set.of(), Map.of());
+	}
+
+	/** Um novo histórico com mais códigos concluídos (o original não muda). */
+	public Transcript withPassed(Collection<String> codes) {
+		var passed = new HashSet<>(passedCodes);
+		passed.addAll(codes);
+		return new Transcript(passed, activityHours);
 	}
 
 	public boolean hasPassed(String code) {

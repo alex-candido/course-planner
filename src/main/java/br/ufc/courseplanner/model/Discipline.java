@@ -1,5 +1,7 @@
 package br.ufc.courseplanner.model;
 
+import br.ufc.courseplanner.model.support.HourGroup;
+import br.ufc.courseplanner.model.support.Transcript;
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
 
@@ -24,6 +26,16 @@ public class Discipline extends CurricularComponent {
 		boolean passed = transcript.hasPassed(code)
 				|| (hasEquivalences() && equivalence().isSatisfiedBy(transcript));
 		return passed ? workloadHours : 0;
+	}
+
+	@Override
+	public HourGroup hourGroup(Nature nature) {
+		return nature == Nature.MANDATORY ? HourGroup.MANDATORY : HourGroup.ELECTIVE;
+	}
+
+	@Override
+	public boolean isScheduledInTerms() {
+		return true;
 	}
 
 	@Override

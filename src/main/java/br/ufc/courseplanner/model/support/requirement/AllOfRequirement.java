@@ -1,9 +1,9 @@
-package br.ufc.courseplanner.model.requirement;
+package br.ufc.courseplanner.model.support.requirement;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
-import br.ufc.courseplanner.model.Transcript;
+import br.ufc.courseplanner.model.support.Transcript;
 
 /** Grupo "E": cumprido quando todos os filhos estão cumpridos. */
 public class AllOfRequirement extends Requirement {

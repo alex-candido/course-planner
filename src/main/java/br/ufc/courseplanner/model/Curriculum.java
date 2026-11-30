@@ -1,5 +1,6 @@
 package br.ufc.courseplanner.model;
 
+import br.ufc.courseplanner.model.support.Transcript;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -70,6 +71,20 @@ public class Curriculum extends BaseEntity {
 
 	public Optional<Track> findTrack(String slug) {
 		return tracks.stream().filter(track -> track.getSlug().equals(slug)).findFirst();
+	}
+
+	/**
+	 * O histórico "completo" para esta matriz: além do que o aluno marcou, entram os códigos das
+	 * cadeiras concluídas por equivalência ou por horas (ex.: quem fez SMD0017 passa a ter CK0282).
+	 * Assim os pré-requisitos enxergam essas cadeiras.
+	 */
+	public Transcript resolve(Transcript transcript) {
+		var completed = components.stream()
+				.map(CurriculumComponent::getComponent)
+				.filter(component -> component.isCompletedBy(transcript))
+				.map(CurricularComponent::getCode)
+				.toList();
+		return transcript.withPassed(completed);
 	}
 
 	public void markAsCurrent() {

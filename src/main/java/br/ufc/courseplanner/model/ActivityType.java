@@ -9,19 +9,24 @@ import jakarta.persistence.EnumeratedValue;
  * Para acrescentar um tipo, use o próximo número livre.
  */
 public enum ActivityType {
-	FINAL_PROJECT(0, "Trabalho de Conclusão de Curso"),
-	INTERNSHIP(1, "Estágio"),
-	COMPLEMENTARY(2, "Atividades Complementares"),
-	EXTENSION(3, "Extensão");
+	FINAL_PROJECT(0, "Trabalho de Conclusão de Curso", true),
+	INTERNSHIP(1, "Estágio", true),
+	COMPLEMENTARY(2, "Atividades Complementares", false),
+	EXTENSION(3, "Extensão", false);
 
 	@EnumeratedValue
 	private final int value;
 	private final String label;
+	/** Ocupa um semestre (matrícula no período) ou é cumprida ao longo do curso, fora da grade. */
+	private final boolean scheduledInTerms;
 
-	ActivityType(int value, String label) {
+	ActivityType(int value, String label, boolean scheduledInTerms) {
 		this.value = value;
 		this.label = label;
+		this.scheduledInTerms = scheduledInTerms;
 	}
+
+	public boolean isScheduledInTerms() { return scheduledInTerms; }
 
 	public int getValue() { return value; }
 	public String getLabel() { return label; }

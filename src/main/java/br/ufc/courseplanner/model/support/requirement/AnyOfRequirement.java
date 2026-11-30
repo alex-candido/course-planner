@@ -1,10 +1,10 @@
-package br.ufc.courseplanner.model.requirement;
+package br.ufc.courseplanner.model.support.requirement;
 
 import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import br.ufc.courseplanner.model.Transcript;
+import br.ufc.courseplanner.model.support.Transcript;
 
 /** Grupo "OU": cumprido quando pelo menos um dos filhos está cumprido. */
 public class AnyOfRequirement extends Requirement {

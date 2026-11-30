@@ -1,4 +1,4 @@
-package br.ufc.courseplanner.model.requirement;
+package br.ufc.courseplanner.model.support.requirement;
 
 import java.util.ArrayList;
 import java.util.List;

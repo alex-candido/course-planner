@@ -1,6 +1,8 @@
 package br.ufc.courseplanner.model;
 
-import br.ufc.courseplanner.model.requirement.Requirement;
+import br.ufc.courseplanner.model.support.HourGroup;
+import br.ufc.courseplanner.model.support.Transcript;
+import br.ufc.courseplanner.model.support.requirement.Requirement;
 import br.ufc.courseplanner.model.support.BaseEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.DiscriminatorColumn;
@@ -63,6 +65,18 @@ public abstract class CurricularComponent extends BaseEntity {
 
 	/** Como o componente aparece na tela: "Disciplina", "Estágio"... */
 	public abstract String kindLabel();
+
+	/**
+	 * Entra na carga horária de um semestre do plano? Disciplina, TCC e estágio sim; complementares
+	 * e extensão são cumpridas ao longo do curso, fora da grade.
+	 */
+	public abstract boolean isScheduledInTerms();
+
+	/**
+	 * Em qual exigência de horas esta cadeira conta, dada a natureza dela na matriz: uma disciplina
+	 * conta como obrigatória ou optativa; uma atividade conta sempre como atividade.
+	 */
+	public abstract HourGroup hourGroup(Nature nature);
 
 	/** Concluído quando as horas cumpridas chegam à carga horária. */
 	public boolean isCompletedBy(Transcript transcript) {

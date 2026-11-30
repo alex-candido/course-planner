@@ -1,5 +1,6 @@
 package br.ufc.courseplanner.model;
 
+import br.ufc.courseplanner.model.support.HourGroup;
 import br.ufc.courseplanner.model.support.BaseEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -44,6 +45,11 @@ public class CurriculumComponent extends BaseEntity {
 		this.component = component;
 		this.nature = nature;
 		this.suggestedTerm = suggestedTerm;
+	}
+
+	/** Em qual exigência de horas este item conta (obrigatórias, optativas ou atividades). */
+	public HourGroup hourGroup() {
+		return component.hourGroup(nature);
 	}
 
 	public boolean isMandatory() {

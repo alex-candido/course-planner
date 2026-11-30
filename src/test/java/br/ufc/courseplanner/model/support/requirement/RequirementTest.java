@@ -1,4 +1,4 @@
-package br.ufc.courseplanner.model.requirement;
+package br.ufc.courseplanner.model.support.requirement;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -8,7 +8,7 @@ import java.util.Set;
 
 import org.junit.jupiter.api.Test;
 
-import br.ufc.courseplanner.model.Transcript;
+import br.ufc.courseplanner.model.support.Transcript;
 
 class RequirementTest {
 

@@ -1,8 +1,8 @@
-package br.ufc.courseplanner.model.requirement;
+package br.ufc.courseplanner.model.support.requirement;
 
 import java.util.List;
 
-import br.ufc.courseplanner.model.Transcript;
+import br.ufc.courseplanner.model.support.Transcript;
 
 /**
  * Um requisito para cursar um componente, montado a partir da expressão que a UFC publica

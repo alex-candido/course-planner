@@ -1,5 +1,6 @@
 package br.ufc.courseplanner.model;
 
+import br.ufc.courseplanner.model.support.Transcript;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.List;

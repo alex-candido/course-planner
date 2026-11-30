@@ -1,6 +1,6 @@
 # Diagrama de classes
 
-Sempre igual ao código entregue. Por enquanto, só o modelo (`br.ufc.courseplanner.model`); os services e controllers entram quando forem criados.
+Sempre igual ao código entregue. O modelo (`br.ufc.courseplanner.model`; o que não é entidade fica em `model.support`) e os services (`br.ufc.courseplanner.service`); os controllers entram quando forem criados.
 
 ```mermaid
 classDiagram
@@ -31,6 +31,7 @@ classDiagram
     +include(component, nature, term) CurriculumComponent
     +addTrack(slug, name, description) Track
     +findTrack(slug) Optional~Track~
+    +resolve(Transcript) Transcript
   }
 
   class HourLimits {
@@ -53,6 +54,8 @@ classDiagram
     -String equivalences
     +completedHours(Transcript)* int
     +kindLabel()* String
+    +isScheduledInTerms()* bool
+    +hourGroup(Nature)* HourGroup
     +isCompletedBy(Transcript) bool
     +canBeTakenBy(Transcript) bool
     +prerequisite() Requirement
@@ -63,18 +66,23 @@ classDiagram
   class Discipline {
     +completedHours(Transcript) int
     +kindLabel() String
+    +isScheduledInTerms() bool
+    +hourGroup(Nature) HourGroup
   }
 
   class Activity {
     -ActivityType type
     +completedHours(Transcript) int
     +kindLabel() String
+    +isScheduledInTerms() bool
+    +hourGroup(Nature) HourGroup
   }
 
   class CurriculumComponent {
     -Nature nature
     -Integer suggestedTerm
     +isMandatory() bool
+    +hourGroup() HourGroup
   }
 
   class Track {
@@ -89,6 +97,13 @@ classDiagram
     <<enumeration>>
     MANDATORY
     ELECTIVE
+  }
+
+  class HourGroup {
+    <<enumeration>>
+    MANDATORY
+    ELECTIVE
+    ACTIVITY
   }
 
   class ActivityType {
@@ -106,6 +121,7 @@ classDiagram
     +empty()$ Transcript
     +hasPassed(code) bool
     +hoursOf(code) int
+    +withPassed(codes) Transcript
   }
 
   class Requirement {
@@ -147,7 +163,34 @@ classDiagram
   CurricularComponent ..> Transcript : dependência
   CurricularComponent ..> Requirement : dependência
   Requirement ..> Transcript : dependência
+  CurricularComponent ..> HourGroup : dependência
+
+  class CurriculumService {
+    -CourseRepository courses
+    -CurriculumRepository curricula
+    +listCourses() List~CourseOption~
+    +simulate(course, code, transcript, track, maxHours) Optional~Simulation~
+  }
+  class ProgressService {
+    +calculate(curriculum, transcript, track) ProgressReport
+  }
+  class AvailabilityService {
+    +check(curriculum, transcript, track) AvailabilityReport
+  }
+  class StudyPlanService {
+    ~int MAX_TERMS$
+    +plan(curriculum, transcript, track, maxHours) PlanResult
+  }
+
+  CurriculumService --> ProgressService : associação
+  CurriculumService --> AvailabilityService : associação
+  CurriculumService --> StudyPlanService : associação
+  ProgressService ..> Curriculum : dependência
+  AvailabilityService ..> Curriculum : dependência
+  StudyPlanService ..> Curriculum : dependência
 ```
+
+Os services devolvem *records* de `dto/` (`Simulation`, `ProgressReport`, `ProgressBar`, `AvailabilityReport`, `ComponentView`, `PlanResult`, `PlannedTerm`), que não aparecem no diagrama para não poluí-lo.
 
 ## Legenda
 
@@ -160,4 +203,4 @@ classDiagram
 | `..>` | dependência: usa como parâmetro ou cria, sem guardar |
 | `$` | atributo ou método estático |
 | `*` depois do método | método abstrato |
-| `+` `#` `-` | `public`, `protected`, `private` |
+| `+` `#` `-` `~` | `public`, `protected`, `private`, pacote |
