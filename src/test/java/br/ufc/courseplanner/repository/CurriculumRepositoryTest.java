@@ -19,7 +19,10 @@ import br.ufc.courseplanner.model.CurriculumComponent;
 import br.ufc.courseplanner.model.Discipline;
 import br.ufc.courseplanner.model.Nature;
 
-/** O modelo bate com a migration V1 (o Hibernate valida) e as associações persistem como esperado. */
+/**
+ * O modelo bate com a migration V1 (o Hibernate valida) e as associações persistem como esperado.
+ * Usa códigos fictícios (XX...) para não colidir com o seed, que pode já estar na base de testes.
+ */
 @DataJpaTest
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
 class CurriculumRepositoryTest {
@@ -33,11 +36,11 @@ class CurriculumRepositoryTest {
 
 	@Test
 	void shouldPersistTheWholeCurriculumThroughTheCourse() {
-		var poo = components.save(new Discipline("CK0282", "Programação Orientada a Objetos", 64));
-		var embedded = components.save(new Discipline("TI0148", "Sistemas Embarcados", 64));
-		var internship = components.save(new Activity("TI0134", "Estágio Supervisionado", 160, ActivityType.INTERNSHIP));
+		var poo = components.save(new Discipline("XX0282", "Programação Orientada a Objetos", 64));
+		var embedded = components.save(new Discipline("XX0148", "Sistemas Embarcados", 64));
+		var internship = components.save(new Activity("XX0134", "Estágio Supervisionado", 160, ActivityType.INTERNSHIP));
 
-		var course = new Course("engenharia-de-computacao", "Engenharia de Computação", "cpu", "#1f5fbf");
+		var course = new Course("curso-de-teste", "Curso de Teste", "cpu", "#1f5fbf");
 		var curriculum = course.addCurriculum("2024.1", LIMITS);
 		curriculum.markAsCurrent();
 		curriculum.include(poo, Nature.MANDATORY, 2);
@@ -47,41 +50,41 @@ class CurriculumRepositoryTest {
 		courses.saveAndFlush(course);
 		em.clear();
 
-		var found = curricula.findByCourseSlugAndCode("engenharia-de-computacao", "2024.1").orElseThrow();
+		var found = curricula.findByCourseSlugAndCode("curso-de-teste", "2024.1").orElseThrow();
 		assertThat(found.isCurrent()).isTrue();
 		assertThat(found.getLimits().maxHoursPerTerm()).isEqualTo(448);
 		assertThat(found.getCourse().getIcon()).isEqualTo("cpu");
 		assertThat(found.getComponents()).extracting(CurriculumComponent::getNature)
 				.containsExactlyInAnyOrder(Nature.MANDATORY, Nature.ELECTIVE, Nature.MANDATORY);
 		assertThat(found.findTrack("hardware").orElseThrow().getComponents())
-				.extracting(CurricularComponent::getCode).containsExactly("TI0148");
+				.extracting(CurricularComponent::getCode).containsExactly("XX0148");
 	}
 
 	/** SINGLE_TABLE: cada linha volta como a subclasse certa. */
 	@Test
 	void shouldLoadEachComponentAsItsOwnSubclass() {
-		components.save(new Discipline("CK0211", "Fundamentos de Programação", 64));
-		components.save(new Activity("ECP0002", "Atividades Complementares", 136, ActivityType.COMPLEMENTARY));
+		components.save(new Discipline("XX0211", "Fundamentos de Programação", 64));
+		components.save(new Activity("XX0002", "Atividades Complementares", 136, ActivityType.COMPLEMENTARY));
 		components.flush();
 		em.clear();
 
-		assertThat(components.findByCode("CK0211").orElseThrow()).isInstanceOf(Discipline.class);
-		assertThat(components.findByCode("ECP0002").orElseThrow()).isInstanceOf(Activity.class)
+		assertThat(components.findByCode("XX0211").orElseThrow()).isInstanceOf(Discipline.class);
+		assertThat(components.findByCode("XX0002").orElseThrow()).isInstanceOf(Activity.class)
 				.extracting(c -> ((Activity) c).getType()).isEqualTo(ActivityType.COMPLEMENTARY);
 	}
 
 	@Test
 	void shouldUseTheDefaultIconWhenNoneIsGiven() {
-		var course = courses.saveAndFlush(new Course("direito", "Direito", null, null));
+		var course = courses.saveAndFlush(new Course("outro-curso", "Direito", null, null));
 
 		assertThat(course.getIcon()).isEqualTo(Course.DEFAULT_ICON);
 	}
 
 	@Test
 	void shouldNotAllowTheSameComponentCodeTwice() {
-		components.saveAndFlush(new Discipline("CK0180", "Estruturas de Dados", 64));
+		components.saveAndFlush(new Discipline("XX0180", "Estruturas de Dados", 64));
 
-		assertThatThrownBy(() -> components.saveAndFlush(new Discipline("CK0180", "Outra", 64)))
+		assertThatThrownBy(() -> components.saveAndFlush(new Discipline("XX0180", "Outra", 64)))
 				.isInstanceOf(DataIntegrityViolationException.class);
 	}
 }

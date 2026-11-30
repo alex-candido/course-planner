@@ -1,0 +1,119 @@
+# Componentes curriculares (as cadeiras). Fonte: estrutura curricular publicada pela UFC.
+# kind: DISCIPLINE ou ACTIVITY; activity_type (só atividade): FINAL_PROJECT, INTERNSHIP, COMPLEMENTARY, EXTENSION.
+# prerequisites e equivalences: expressões com E, OU e parênteses, como a UFC publica.
+code;name;workload_hours;kind;activity_type;prerequisites;equivalences
+CB0704;Cálculo Fundamental I;64;DISCIPLINE;;;( CB0664 OU TL0006 OU TL0701 OU TL0017 )
+CD0381;Fundamentos de Física I;64;DISCIPLINE;;;( CD0327 ) OU ( TL0021 )
+CE0900;Fundamentos de Química Aplicada à Engenharia;64;DISCIPLINE;;;( CE0846 )
+CK0211;Fundamentos de Programação;64;DISCIPLINE;;;( TI0109 ) OU ( TL0020 )
+TI0139;Introdução à Engenharia de Computação;32;DISCIPLINE;;;
+TL0015;Fundamentos e Expressão Gráfica de Projetos;64;DISCIPLINE;;;( TL0617 )
+CB0705;Cálculo Fundamental II;64;DISCIPLINE;;( CB0704 );( CB0664 OU TL0006 OU TL0701 OU TL0018 )
+CB0706;Álgebra Linear;64;DISCIPLINE;;;( CB0702 OU TL0010 )
+CD0382;Fundamentos de Física II;64;DISCIPLINE;;( CD0381 );( CD0327 ) OU ( TL0024 )
+CD0384;Experimentos de Física;32;DISCIPLINE;;;( CD0328 )
+CK0181;Fundamentos Matemáticos da Computação;64;DISCIPLINE;;;
+CK0282;Programação Orientada a Objetos;64;DISCIPLINE;;( CK0211 );( TI0142 OU CK0112 OU CK0235 OU SMD0017 )
+CB0707;Cálculo Fundamental III;64;DISCIPLINE;;( CB0705 );( CB0669 ) OU ( TL0023 )
+CK0180;Estruturas de Dados;64;DISCIPLINE;;( CK0211 E CK0181 );( TI0140 OU SMD0033 )
+TI0166;Eletromagnetismo Básico;64;DISCIPLINE;;( CB0705 E CD0382 );
+TI0167;Eletrônica Digital;96;DISCIPLINE;;( CK0211 );
+TI0168;Circuitos Elétricos;64;DISCIPLINE;;( CB0706 );( TI0054 )
+TI0169;Projeto Integrador I: Circuitos Elétricos e Digitais;32;DISCIPLINE;;( CB0706 );( TI0054 )
+CK0203;Construção e Análise de Algoritmos;64;DISCIPLINE;;( CK0180 );( CK0183 )
+TI0111;Estatística para Engenharia;64;DISCIPLINE;;( CB0707 );( TL0011 )
+TI0116;Sinais e Sistemas;64;DISCIPLINE;;( CB0705 E CB0706 );( TI0143 )
+TI0170;Microprocessadores;96;DISCIPLINE;;( TI0167 );
+TI0171;Circuitos Eletrônicos;64;DISCIPLINE;;( TI0168 );( TI0057 )
+TI0172;Projeto Integrador II: Circuitos Eletrônicos e Sinais;48;DISCIPLINE;;( TI0169 );( TI0057 )
+CK0182;Métodos Numéricos;64;DISCIPLINE;;( CB0704 E CK0211 );( CK0047 OU TI0117 OU TL0020 OU CK0175 )
+TD0921;Engenharia Ambiental;48;DISCIPLINE;;( CE0900 );( TF0335 )
+TI0145;Redes de Computadores I;64;DISCIPLINE;;( CK0211 );( CK0249 OU SMD0037 )
+TI0150;Engenharia de Software I;64;DISCIPLINE;;( CK0282 );( CK0247 )
+TI0173;Sistemas de Controle;64;DISCIPLINE;;( TI0116 );
+TI0174;Sistemas Operacionais;64;DISCIPLINE;;( TI0170 );( TI0146 OU CK0234 )
+CK0188;Fundamentos de Banco de Dados;64;DISCIPLINE;;( CK0211 );( CK0114 OU SMD0099 OU CK0443 )
+TI0091;Introdução à Robótica;64;DISCIPLINE;;( TI0173 );( TE0252 )
+TI0175;Inteligência Computacional Aplicada;64;DISCIPLINE;;( CB0706 );
+TI0176;Introdução ao Processamento Digital de Imagens;64;DISCIPLINE;;( TI0116 );( TI0147 )
+TI0177;Acionamento e Controle Hidráulico e Pneumático;64;DISCIPLINE;;( CB0705 E CD0382 );( TD0943 )
+TK0294;Fundamentos de Administração e Economia;32;DISCIPLINE;;( TI0139 );( TK0134 E TK0143 )
+TI0178;Projeto Integrador III;64;DISCIPLINE;;( TI0172 );
+TI0179;Projeto Integrador IV;64;DISCIPLINE;;( TI0178 );
+TI0180;Redação Científica;64;DISCIPLINE;;( TI0179 );
+TI0181;Projeto Final de Curso I;64;ACTIVITY;FINAL_PROJECT;( TI0179 );( TI0152 )
+TI0182;Projeto Final de Curso II;64;ACTIVITY;FINAL_PROJECT;( TI0181 );( TI0153 )
+TI0134;Estágio Supervisionado;160;ACTIVITY;INTERNSHIP;( TI0091 E TI0175 E TI0176 E CK0188 E TI0177 E TK0294 );( TI0010 )
+ECP0002;Atividades Complementares;136;ACTIVITY;COMPLEMENTARY;;
+EXT0042;Unidade Curricular Especial de Extensão;264;ACTIVITY;EXTENSION;;
+CB0681;Séries e Equações Diferenciais;64;DISCIPLINE;;;
+CB0699;Álgebra Aplicada I;64;DISCIPLINE;;;
+CB0700;Análise Aplicada I;64;DISCIPLINE;;( CB0699 );
+CC0263;Programação Linear;64;DISCIPLINE;;( CB0706 );
+CK0048;Métodos Numéricos II;64;DISCIPLINE;;( CB0706 E CK0182 );
+CK0111;Algoritmos em Grafos;64;DISCIPLINE;;( CK0180 );
+CK0115;Linguagens de Programação I;96;DISCIPLINE;;( CK0211 );
+CK0117;Sistemas de Gerenciamento de Bancos de Dados;96;DISCIPLINE;;( CK0188 );
+CK0118;Autômatos e Linguagens Formais;64;DISCIPLINE;;( CK0181 );( CK0187 )
+CK0125;Teoria dos Grafos;64;DISCIPLINE;;( CK0181 );
+CK0132;Algoritmos Aproximativos;64;DISCIPLINE;;( CK0203 );
+CK0148;Computação de Alto Desempenho;64;DISCIPLINE;;( CK0203 E TI0174 );
+CK0154;Sistemas Distribuídos;64;DISCIPLINE;;( TI0174 E TI0145 );( TI0151 OU SMD0050 )
+CK0191;Algoritmos Probabilísticos;64;DISCIPLINE;;( CK0203 );
+CK0193;Aprendizagem de Máquina;64;DISCIPLINE;;;
+CK0198;Complexidade Computacional;64;DISCIPLINE;;;
+CK0202;Construção de Compiladores;96;DISCIPLINE;;( TI0174 E CK0282 E CK0203 );( CK0017 )
+CK0205;Desenvolvimento de Software para Nuvem;64;DISCIPLINE;;( CK0282 );
+CK0206;Desenvolvimento de Software para Plataformas Móveis;64;DISCIPLINE;;( CK0282 E TI0174 );
+CK0212;Informática e Sociedade;32;DISCIPLINE;;( TI0139 );
+CK0215;Laboratório de Programação;64;DISCIPLINE;;( CK0282 E CK0180 );
+CK0221;Manutenção e Evolução de Software;64;DISCIPLINE;;;
+CK0223;Mineração de Dados;64;DISCIPLINE;;( CK0188 );
+CK0224;Padrões de Projeto de Software;64;DISCIPLINE;;( TI0150 );
+CK0227;Programação Concorrente;64;DISCIPLINE;;;
+CK0231;Qualidade de Software;64;DISCIPLINE;;( TI0150 );
+CK0233;Redes Móveis e Sem Fio;64;DISCIPLINE;;;
+CK0241;Verificação, Validação e Teste de Software;64;DISCIPLINE;;( TI0150 );
+CK0245;Computação Gráfica I;64;DISCIPLINE;;( CB0706 E CK0180 );
+CK0252;Segurança em Redes;64;DISCIPLINE;;;
+CK0255;Tópicos Avançados em Aprendizagem de Máquina;64;DISCIPLINE;;;
+CK0257;Tópicos Avançados em Combinatória;64;DISCIPLINE;;;
+CK0260;Tópicos Avançados em Engenharia de Software;64;DISCIPLINE;;;
+CK0266;Visualização de Dados;64;DISCIPLINE;;( CK0282 );( CK0242 )
+CK0269;Privacidade de Dados;64;DISCIPLINE;;( CK0188 );
+CK0280;Segurança Cibernética;64;DISCIPLINE;;;
+CK0285;Engenharia de Requisitos;64;DISCIPLINE;;( TI0150 );
+CK0441;Laboratório de Ciência de Dados;64;DISCIPLINE;;( CK0211 E TI0111 );
+CK0475;Aprendizagem de Máquina Probabilística;64;DISCIPLINE;;;
+HLL0077;Língua Brasileira de Sinais - Libras;64;DISCIPLINE;;;
+TD0982;Segurança e Saúde Ocupacional;32;DISCIPLINE;;( TI0139 );( TD0922 )
+TH0235;Eletrotécnica Residencial;32;DISCIPLINE;;( CB0705 E TL0015 );( TH0230 )
+TH0236;Laboratório de Eletrotécnica Residencial;32;DISCIPLINE;;( CB0705 E TL0015 );( TH0231 )
+TI0066;Laboratório de PDS;32;DISCIPLINE;;( TI0116 );
+TI0074;Sistemas Microprogramados;64;DISCIPLINE;;( TI0170 );
+TI0076;Sistemas de Tempo Real;64;DISCIPLINE;;( TI0174 );
+TI0092;Modelagem e Controle de Robôs Móveis;64;DISCIPLINE;;( TI0173 );
+TI0093;Aquisição de Biossinais;64;DISCIPLINE;;( TI0171 E TI0172 );
+TI0097;Introdução ao Reconhecimento de Padrões;64;DISCIPLINE;;( CB0706 E TI0111 );
+TI0099;Redes Industriais;64;DISCIPLINE;;( TI0145 );
+TI0112;Processos Estocásticos;64;DISCIPLINE;;( TI0111 );
+TI0119;Processamento Digital de Sinais;64;DISCIPLINE;;( TI0116 );
+TI0148;Sistemas Embarcados;64;DISCIPLINE;;( TI0170 E TI0174 );
+TI0154;Introdução aos Circuitos Integrados;64;DISCIPLINE;;( TI0170 E TI0171 );
+TI0155;Redes de Computadores II;64;DISCIPLINE;;( TI0145 );
+TI0156;Engenharia de Software II;64;DISCIPLINE;;( TI0150 );
+TI0157;Computação Móvel;64;DISCIPLINE;;( TI0145 );
+TI0158;Sistemas Eletrônicos Digitais Reconfiguráveis;64;DISCIPLINE;;( TI0170 );
+TI0161;Desenvolvimento de Aplicações Distribuídas;64;DISCIPLINE;;( TI0145 );
+TI0162;Internet das Coisas;64;DISCIPLINE;;( TI0145 );
+TI0164;Empreendedorismo e Inovação;64;DISCIPLINE;;( TI0139 );
+TI0183;Desenvolvimento de Aplicações para Web;64;DISCIPLINE;;( TI0145 E TI0150 );( TI0080 )
+TI0184;Sistemas de Controle Digital: Análise e Projeto;64;DISCIPLINE;;( CB0706 E TI0116 E TI0173 );
+TI0185;Sistemas Inteligentes em Controle e Automação de Processos;64;DISCIPLINE;;( TI0175 E TI0173 );
+TI0186;Avaliação de Desempenho de Sistemas de Computação;64;DISCIPLINE;;( TI0111 );( TI0159 )
+TI0187;Computação Quântica I;64;DISCIPLINE;;( CK0211 E CB0706 );
+TI0188;Processamento e Análise de Sinais Biomédicos em Tempo Real;64;DISCIPLINE;;( TI0116 E TI0176 E TI0175 );
+TI0189;Tópicos em Engenharia de Computação I;64;DISCIPLINE;;;( TI0160 )
+TI0190;Tópicos em Engenharia de Computação II;64;DISCIPLINE;;;( TI0163 )
+TI0236;Tópicos em Acessibilidade Digital para Pessoas com Transtornos Cognitivos e de Aprendizagem;64;DISCIPLINE;;;( TI0142 ) OU ( CK0112 ) OU ( TI0080 )
+TL0002;Tecnologia e Sociedade;32;DISCIPLINE;;( TI0139 );
