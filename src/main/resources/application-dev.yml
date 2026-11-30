@@ -1,0 +1,12 @@
+# Perfil de desenvolvimento (serviço "dev" do compose): templates Pug e CSS lidos do código montado,
+# sem cache, para editar e ver na hora.
+spring:
+  web:
+    resources:
+      static-locations: file:/app/src/main/resources/static/
+      cache:
+        cachecontrol:
+          no-cache: true
+  pug4j:
+    cache: false
+    prefix: file:/app/src/main/resources/templates/

@@ -1,0 +1,8 @@
+Planejador de Curso - Trabalho final de Programação Orientada a Objetos (SMD0017) - UFC
+
+Equipe
+Nome                          Matrícula     Papel
+(a preencher)
+
+Quem implementou o quê
+(a preencher)

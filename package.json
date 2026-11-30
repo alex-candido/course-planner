@@ -1,0 +1,13 @@
+{
+  "name": "course-planner-assets",
+  "private": true,
+  "description": "Build do CSS do Planejador de Curso: Tailwind v4 compila src/main/resources/assets/app.tailwind.css para src/main/resources/static/css/app.css.",
+  "scripts": {
+    "build": "tailwindcss -i src/main/resources/assets/app.tailwind.css -o src/main/resources/static/css/app.css --minify",
+    "watch": "tailwindcss -i src/main/resources/assets/app.tailwind.css -o src/main/resources/static/css/app.css --watch=always"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.1.11",
+    "tailwindcss": "4.1.11"
+  }
+}

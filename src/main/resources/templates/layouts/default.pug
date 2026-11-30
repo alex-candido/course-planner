@@ -1,0 +1,19 @@
+//- Layout de todas as páginas: cada página faz "extends ../layouts/default" e preenche os blocks.
+include ../components/ui
+doctype html
+html(lang="pt-BR")
+  head
+    meta(charset="utf-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    title
+      block title
+        | Planejador de Curso
+    link(rel="stylesheet" href="/css/app.css")
+  body(class="flex min-h-screen flex-col bg-canvas text-ink antialiased")
+    header(class="border-b border-line bg-white")
+      div(class="container-page flex h-14 items-center")
+        a(href="/" class="font-bold text-brand") Planejador de Curso
+    main(class="flex-1")
+      block content
+    footer(class="container-page py-8 text-center text-sm text-muted")
+      | Trabalho final de Programação Orientada a Objetos (SMD0017) · UFC

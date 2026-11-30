@@ -1,0 +1,7 @@
+//- Componentes reutilizáveis (mixins) das páginas. Inclua com "include ../components/ui".
+
+//- Título de página com subtítulo opcional
+mixin pageTitle(title, subtitle)
+  h1(class="text-3xl font-bold tracking-tight sm:text-4xl")= title
+  if subtitle
+    p(class="mt-2 max-w-2xl text-muted")= subtitle

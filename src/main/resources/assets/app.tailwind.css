@@ -1,0 +1,22 @@
+/*
+ * Fonte do CSS: Tailwind v4 + tokens do Planejador de Curso.
+ * Compilado para src/main/resources/static/css/app.css (gerado, fora do git) e servido em /css/app.css.
+ * Edite só este arquivo.
+ */
+@import "tailwindcss";
+
+/* O Tailwind procura as classes usadas nos templates Pug */
+@source "../templates";
+
+/* Tokens: viram utilitários (bg-canvas, text-ink, text-brand, border-line...) */
+@theme {
+  --color-canvas: #f7f7f5;
+  --color-ink: #1d1d1b;
+  --color-muted: #6b6b66;
+  --color-line: #dcdcd6;
+  --color-brand: #1f5fbf;
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-5xl px-4 sm:px-6; }
+}
