@@ -1,0 +1,65 @@
+extends ../layouts/default
+
+block title
+  | Design system · Rumo
+
+block content
+  section(class="container-page space-y-12 py-12")
+    +pageTitle('Design system', 'A identidade do Rumo (o caminho até a formatura) e os componentes usados nas telas. O símbolo é uma rota com três marcos; o último, maior e laranja, é a formatura.')
+
+    div(class="grid gap-6 sm:grid-cols-3")
+      div(class="card flex flex-col items-center justify-center gap-3 py-10")
+        +logoMark("block h-18 w-18")
+        span(class="text-sm text-muted") Símbolo
+      div(class="card flex items-center justify-center py-10")
+        +logo
+      div(class="flex items-center justify-center rounded-xl bg-brand py-10")
+        span(class="inline-flex items-center gap-2 rounded-lg bg-white px-3 py-2")
+          +logo
+
+    div
+      h2(class="mb-4 font-display text-xl font-bold") Cores
+      div(class="grid grid-cols-2 gap-4 sm:grid-cols-4")
+        each c in [['Azul-petróleo', 'bg-brand', '#0f4c5c', 'marca, botões'], ['Laranja', 'bg-accent', '#f28c28', 'pode cursar, destaque'], ['Verde', 'bg-success', '#2a9d8f', 'concluído, progresso'], ['Cinza', 'bg-blocked', '#9aa7ab', 'bloqueado']]
+          div(class="card p-0 overflow-hidden")
+            div(class=["h-20", c[1]])
+            div(class="p-3")
+              div(class="font-semibold")= c[0]
+              div(class="font-mono text-xs text-muted")= c[2]
+              div(class="text-xs text-muted")= c[3]
+
+    div
+      h2(class="mb-4 font-display text-xl font-bold") Tipografia
+      div(class="card space-y-3")
+        p(class="font-display text-4xl font-bold tracking-tight") Space Grotesk · títulos
+        p(class="text-lg") Inter · textos da interface, tabelas e formulários. 0123456789
+        p(class="text-sm text-muted") Inter pequeno · legendas e detalhes
+
+    div
+      h2(class="mb-4 font-display text-xl font-bold") Componentes
+      div(class="grid gap-6 sm:grid-cols-2")
+        div(class="card space-y-4")
+          h3(class="font-display font-bold") Progresso
+          +progressBar('Obrigatórias', 1856, 2400)
+          +progressBar('Optativas', 192, 512)
+          +progressBar('Atividades', 136, 688)
+        div(class="card space-y-3")
+          h3(class="font-display font-bold") Situação das cadeiras
+          each d in [['CK0211', 'Fundamentos de Programação', 'done'], ['CK0180', 'Estruturas de Dados', 'done'], ['CK0282', 'Programação Orientada a Objetos', 'available'], ['TI0150', 'Engenharia de Software I', 'blocked']]
+            div(class="flex items-center justify-between gap-3 border-b border-line pb-2 last:border-0")
+              div
+                div(class="font-mono text-xs text-muted")= d[0]
+                div(class="text-sm font-medium")= d[1]
+              +statusBadge(d[2])
+        div(class="card space-y-3")
+          h3(class="font-display font-bold") Card de curso
+          div(class="flex items-center gap-3 rounded-lg border border-line p-4 hover:border-brand")
+            span(class="flex h-11 w-11 items-center justify-center rounded-lg text-white", style="background:#1f5fbf") ⌘
+            div
+              div(class="font-semibold") Engenharia de Computação
+              div(class="text-sm text-muted") Estrutura 2024.1 · vigente
+          span(class="badge bg-brand-soft text-brand") Trilha: Software
+        div(class="card flex flex-wrap items-center gap-3")
+          h3(class="w-full font-display font-bold") Botões
+          a(class="btn-primary" href="#") Ver meu plano
+          a(class="btn-secondary" href="#") Voltar

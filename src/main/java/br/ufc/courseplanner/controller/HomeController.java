@@ -9,4 +9,9 @@ public class HomeController {
 	public String index() {
 		return "pages/index";
 	}
+
+	@GetMapping("/design-system")
+	public String designSystem() {
+		return "pages/design-system";
+	}
 }

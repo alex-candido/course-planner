@@ -1,5 +1,6 @@
 //- Layout de todas as páginas: cada página faz "extends ../layouts/default" e preenche os blocks.
 include ../components/ui
+include ../components/brand
 doctype html
 html(lang="pt-BR")
   head
@@ -7,12 +8,17 @@ html(lang="pt-BR")
     meta(name="viewport" content="width=device-width, initial-scale=1")
     title
       block title
-        | Planejador de Curso
+        | Rumo · Planejador de Curso
+    link(rel="preconnect" href="https://fonts.googleapis.com")
+    link(rel="preconnect" href="https://fonts.gstatic.com" crossorigin)
+    link(rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap")
     link(rel="stylesheet" href="/css/app.css")
-  body(class="flex min-h-screen flex-col bg-canvas text-ink antialiased")
+  body(class="flex min-h-screen flex-col bg-canvas font-sans text-ink antialiased")
     header(class="border-b border-line bg-white")
-      div(class="container-page flex h-14 items-center")
-        a(href="/" class="font-bold text-brand") Planejador de Curso
+      div(class="container-page flex h-16 items-center justify-between")
+        a(href="/")
+          +logo
+        span(class="hidden text-sm text-muted sm:block") Planejador de Curso
     main(class="flex-1")
       block content
     footer(class="container-page py-8 text-center text-sm text-muted")
