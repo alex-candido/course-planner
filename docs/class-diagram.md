@@ -14,6 +14,13 @@ classDiagram
     +hashCode() int
   }
 
+  class Institution {
+    -String slug
+    -String acronym
+    -String name
+    +addCourse(slug, name, icon, color) Course
+  }
+
   class Course {
     +String DEFAULT_ICON$
     -String slug
@@ -153,6 +160,7 @@ classDiagram
     #connector() String
   }
 
+  BaseEntity <|-- Institution
   BaseEntity <|-- Course
   BaseEntity <|-- Curriculum
   BaseEntity <|-- CurricularComponent
@@ -166,6 +174,7 @@ classDiagram
   RequirementGroup <|-- AllOfRequirement
   RequirementGroup <|-- AnyOfRequirement
 
+  Institution "1" *-- "*" Course : composição
   Course "1" *-- "1..*" Curriculum : composição
   Curriculum *-- HourLimits
   Curriculum "1" *-- "*" CurriculumComponent : composição
@@ -185,7 +194,8 @@ classDiagram
     -CourseRepository courses
     -CurriculumRepository curricula
     +listCourses() List~CourseOption~
-    +simulate(course, code, transcript, track, maxHours) Optional~Simulation~
+    +find(institution, course, code) Optional~Curriculum~
+    +simulate(institution, course, code, transcript, track, maxHours) Optional~Simulation~
   }
   class ProgressService {
     +calculate(curriculum, transcript, track) ProgressReport

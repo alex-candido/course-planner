@@ -17,21 +17,25 @@ import br.ufc.courseplanner.model.Course;
 import br.ufc.courseplanner.model.CurricularComponent;
 import br.ufc.courseplanner.model.Curriculum;
 import br.ufc.courseplanner.model.Discipline;
+import br.ufc.courseplanner.model.Institution;
 import br.ufc.courseplanner.model.Nature;
 import br.ufc.courseplanner.repository.CourseRepository;
 import br.ufc.courseplanner.repository.CurricularComponentRepository;
+import br.ufc.courseplanner.repository.InstitutionRepository;
 
 @Component
 public class CurriculumSeeder implements ApplicationRunner {
 	private static final Logger log = LoggerFactory.getLogger(CurriculumSeeder.class);
 
 	private final PlannerProperties properties;
+	private final InstitutionRepository institutions;
 	private final CourseRepository courses;
 	private final CurricularComponentRepository components;
 
-	public CurriculumSeeder(PlannerProperties properties, CourseRepository courses,
-			CurricularComponentRepository components) {
+	public CurriculumSeeder(PlannerProperties properties, InstitutionRepository institutions,
+			CourseRepository courses, CurricularComponentRepository components) {
 		this.properties = properties;
+		this.institutions = institutions;
 		this.courses = courses;
 		this.components = components;
 	}
@@ -47,13 +51,14 @@ public class CurriculumSeeder implements ApplicationRunner {
 			return;
 		}
 		Map<String, CurricularComponent> catalog = seedComponents();
-		Map<String, Course> coursesBySlug = seedCourses();
-		Map<String, Curriculum> curricula = seedCurricula(coursesBySlug);
+		Map<String, Institution> institutionsBySlug = seedInstitutions();
+		Map<String, Course> coursesByKey = seedCourses(institutionsBySlug);
+		Map<String, Curriculum> curricula = seedCurricula(coursesByKey);
 		seedCurriculumItems(curricula, catalog);
 		seedTracks(curricula, catalog);
-		courses.saveAll(coursesBySlug.values());
-		log.info("CurriculumSeeder: {} cadeiras, {} cursos e {} estruturas curriculares carregados",
-				catalog.size(), coursesBySlug.size(), curricula.size());
+		institutions.saveAll(institutionsBySlug.values());
+		log.info("CurriculumSeeder: {} cadeiras, {} instituições, {} cursos e {} estruturas curriculares carregados",
+				catalog.size(), institutionsBySlug.size(), coursesByKey.size(), curricula.size());
 	}
 
 	private Map<String, CurricularComponent> seedComponents() {
@@ -72,20 +77,30 @@ public class CurriculumSeeder implements ApplicationRunner {
 		return catalog;
 	}
 
-	private Map<String, Course> seedCourses() {
-		Map<String, Course> bySlug = new HashMap<>();
-		for (var row : CsvFile.read("seed/courses.csv")) {
-			String color = row.get("color");
-			bySlug.put(row.get("slug"), new Course(row.get("slug"), row.get("name"), row.get("icon"),
-					color.isEmpty() ? null : color));
+	private Map<String, Institution> seedInstitutions() {
+		Map<String, Institution> bySlug = new HashMap<>();
+		for (var row : CsvFile.read("seed/institutions.csv")) {
+			bySlug.put(row.get("slug"), new Institution(row.get("slug"), row.get("acronym"), row.get("name")));
 		}
 		return bySlug;
 	}
 
-	private Map<String, Curriculum> seedCurricula(Map<String, Course> coursesBySlug) {
+	private Map<String, Course> seedCourses(Map<String, Institution> institutionsBySlug) {
+		Map<String, Course> byKey = new HashMap<>();
+		for (var row : CsvFile.read("seed/courses.csv")) {
+			Institution institution = required(institutionsBySlug, row.get("institution_slug"), "courses.csv: instituição");
+			String color = row.get("color");
+			byKey.put(key(row.get("institution_slug"), row.get("slug")),
+					institution.addCourse(row.get("slug"), row.get("name"), row.get("icon"), color.isEmpty() ? null : color));
+		}
+		return byKey;
+	}
+
+	private Map<String, Curriculum> seedCurricula(Map<String, Course> coursesByKey) {
 		Map<String, Curriculum> curricula = new HashMap<>();
 		for (var row : CsvFile.read("seed/curricula.csv")) {
-			Course course = required(coursesBySlug, row.get("course_slug"), "curricula.csv: curso");
+			Course course = required(coursesByKey, key(row.get("institution_slug"), row.get("course_slug")),
+					"curricula.csv: curso");
 			var limits = new Curriculum.HourLimits(
 					Integer.parseInt(row.get("total_min_hours")),
 					Integer.parseInt(row.get("mandatory_hours")),
@@ -97,14 +112,14 @@ public class CurriculumSeeder implements ApplicationRunner {
 			if (Boolean.parseBoolean(row.get("current"))) {
 				curriculum.markAsCurrent();
 			}
-			curricula.put(key(row.get("course_slug"), row.get("code")), curriculum);
+			curricula.put(key(row.get("institution_slug"), row.get("course_slug"), row.get("code")), curriculum);
 		}
 		return curricula;
 	}
 
 	private void seedCurriculumItems(Map<String, Curriculum> curricula, Map<String, CurricularComponent> catalog) {
 		for (var row : CsvFile.read("seed/curriculum-components.csv")) {
-			Curriculum curriculum = required(curricula, key(row.get("course_slug"), row.get("curriculum_code")),
+			Curriculum curriculum = required(curricula, key(row.get("institution_slug"), row.get("course_slug"), row.get("curriculum_code")),
 					"curriculum-components.csv: estrutura");
 			CurricularComponent component = required(catalog, row.get("component_code"), "curriculum-components.csv: cadeira");
 			String term = row.get("suggested_term");
@@ -114,7 +129,7 @@ public class CurriculumSeeder implements ApplicationRunner {
 
 	private void seedTracks(Map<String, Curriculum> curricula, Map<String, CurricularComponent> catalog) {
 		for (var row : CsvFile.read("seed/tracks.csv")) {
-			Curriculum curriculum = required(curricula, key(row.get("course_slug"), row.get("curriculum_code")),
+			Curriculum curriculum = required(curricula, key(row.get("institution_slug"), row.get("course_slug"), row.get("curriculum_code")),
 					"tracks.csv: estrutura");
 			var track = curriculum.addTrack(row.get("slug"), row.get("name"), row.get("description"));
 			for (String code : row.get("components").split("\\s+")) {
@@ -123,8 +138,8 @@ public class CurriculumSeeder implements ApplicationRunner {
 		}
 	}
 
-	private static String key(String courseSlug, String curriculumCode) {
-		return courseSlug + "/" + curriculumCode;
+	private static String key(String... parts) {
+		return String.join("/", parts);
 	}
 
 	private static <T> T required(Map<String, T> map, String key, String what) {

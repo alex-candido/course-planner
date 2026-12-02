@@ -20,6 +20,7 @@ import br.ufc.courseplanner.support.CleanDatabaseConfig;
 @Import(CleanDatabaseConfig.class)
 @Transactional
 class CurriculumServiceTest {
+	static final String INSTITUTION = "ufc";
 	static final String COURSE = "engenharia-de-computacao";
 
 	@Autowired
@@ -28,19 +29,22 @@ class CurriculumServiceTest {
 	@Test
 	void shouldListTheSeededCourse() {
 		assertThat(service.listCourses()).singleElement()
-				.satisfies(course -> assertThat(course.currentCurriculum()).isEqualTo("2024.1"));
+				.satisfies(course -> {
+					assertThat(course.institutionAcronym()).isEqualTo("UFC");
+					assertThat(course.currentCurriculum()).isEqualTo("2024.1");
+				});
 	}
 
 	@Test
 	void shouldPlanTheWholeCourseFromScratch() {
-		var simulation = service.simulate(COURSE, "2024.1", Transcript.empty(), null, null).orElseThrow();
+		var simulation = service.simulate(INSTITUTION, COURSE, "2024.1", Transcript.empty(), null, null).orElseThrow();
 		var plan = simulation.plan();
 
 		assertThat(plan.isComplete()).isTrue();
 		assertThat(plan.terms()).allMatch(term -> term.hours() <= 448);
 		assertThat(plan.alongTheWay()).extracting(ComponentView::code).containsExactlyInAnyOrder("ECP0002", "EXT0042");
 
-		var curriculum = service.find(COURSE, "2024.1").orElseThrow();
+		var curriculum = service.find(INSTITUTION, COURSE, "2024.1").orElseThrow();
 		Set<String> done = new HashSet<>();
 		for (var term : plan.terms()) {
 			for (var view : term.components()) {
@@ -58,7 +62,7 @@ class CurriculumServiceTest {
 
 	@Test
 	void shouldUnlockByEquivalence() {
-		var simulation = service.simulate(COURSE, "2024.1", Transcript.of(Set.of("SMD0017"), Map.of()), null, null)
+		var simulation = service.simulate(INSTITUTION, COURSE, "2024.1", Transcript.of(Set.of("SMD0017"), Map.of()), null, null)
 				.orElseThrow();
 
 		assertThat(simulation.availability().available()).extracting(ComponentView::code)
@@ -67,7 +71,7 @@ class CurriculumServiceTest {
 
 	@Test
 	void shouldKeepTheHourLimitInsideTheCurriculumRange() {
-		var simulation = service.simulate(COURSE, "2024.1", Transcript.empty(), "hardware", 10_000).orElseThrow();
+		var simulation = service.simulate(INSTITUTION, COURSE, "2024.1", Transcript.empty(), "hardware", 10_000).orElseThrow();
 
 		assertThat(simulation.plan().maxHoursPerTerm()).isEqualTo(448);
 		assertThat(simulation.selectedTrack()).isEqualTo("hardware");
@@ -76,6 +80,6 @@ class CurriculumServiceTest {
 
 	@Test
 	void shouldReturnEmptyForAnUnknownCurriculum() {
-		assertThat(service.simulate(COURSE, "1999.1", Transcript.empty(), null, null)).isEmpty();
+		assertThat(service.simulate(INSTITUTION, COURSE, "1999.1", Transcript.empty(), null, null)).isEmpty();
 	}
 }

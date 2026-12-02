@@ -3,6 +3,8 @@ package br.ufc.courseplanner.repository;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import java.util.List;
+
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
@@ -18,6 +20,7 @@ import br.ufc.courseplanner.model.CurricularComponent;
 import br.ufc.courseplanner.model.Curriculum;
 import br.ufc.courseplanner.model.CurriculumComponent;
 import br.ufc.courseplanner.model.Discipline;
+import br.ufc.courseplanner.model.Institution;
 import br.ufc.courseplanner.model.Nature;
 
 @DataJpaTest
@@ -25,6 +28,7 @@ import br.ufc.courseplanner.model.Nature;
 class CurriculumRepositoryTest {
 	static final Curriculum.HourLimits LIMITS = new Curriculum.HourLimits(3600, 2728, 512, 688, 128, 448);
 
+	@Autowired InstitutionRepository institutions;
 	@Autowired CourseRepository courses;
 	@Autowired CurriculumRepository curricula;
 	@Autowired CurricularComponentRepository components;
@@ -36,17 +40,20 @@ class CurriculumRepositoryTest {
 		var embedded = components.save(new Discipline("XX0148", "Sistemas Embarcados", 64));
 		var internship = components.save(new Activity("XX0134", "Estágio Supervisionado", 160, ActivityType.INTERNSHIP));
 
-		var course = new Course("curso-de-teste", "Curso de Teste", "cpu", "#1f5fbf");
+		var institution = new Institution("inst-teste", "IT", "Instituição de Teste");
+		var course = institution.addCourse("curso-de-teste", "Curso de Teste", "cpu", "#1f5fbf");
 		var curriculum = course.addCurriculum("2024.1", LIMITS);
 		curriculum.markAsCurrent();
 		curriculum.include(poo, Nature.MANDATORY, 2);
 		curriculum.include(embedded, Nature.ELECTIVE, null);
 		curriculum.include(internship, Nature.MANDATORY, 10);
 		curriculum.addTrack("hardware", "Hardware", "Sistemas embarcados e eletrônica").add(embedded);
-		courses.saveAndFlush(course);
+		institutions.saveAndFlush(institution);
 		em.clear();
 
-		var found = curricula.findByCourseSlugAndCode("curso-de-teste", "2024.1").orElseThrow();
+		var found = curricula.findByCourseInstitutionSlugAndCourseSlugAndCode("inst-teste", "curso-de-teste", "2024.1")
+				.orElseThrow();
+		assertThat(found.getCourse().getInstitution().getAcronym()).isEqualTo("IT");
 		assertThat(found.isCurrent()).isTrue();
 		assertThat(found.getLimits().maxHoursPerTerm()).isEqualTo(448);
 		assertThat(found.getCourse().getIcon()).isEqualTo("cpu");
@@ -86,9 +93,23 @@ class CurriculumRepositoryTest {
 
 	@Test
 	void shouldUseTheDefaultIconWhenNoneIsGiven() {
-		var course = courses.saveAndFlush(new Course("outro-curso", "Direito", null, null));
+		var course = new Institution("inst-icone", "II", "Outra").addCourse("outro-curso", "Direito", null, null);
 
 		assertThat(course.getIcon()).isEqualTo(Course.DEFAULT_ICON);
+	}
+
+	@Test
+	void shouldAllowTheSameCourseSlugOnlyOncePerInstitution() {
+		var first = new Institution("inst-a", "A", "Instituição A");
+		first.addCourse("direito", "Direito", null, null);
+		var second = new Institution("inst-b", "B", "Instituição B");
+		second.addCourse("direito", "Direito", null, null);
+		institutions.saveAllAndFlush(List.of(first, second));
+
+		assertThat(courses.findByInstitutionSlugAndSlug("inst-b", "direito")).isPresent();
+
+		first.addCourse("direito", "Direito de novo", null, null);
+		assertThatThrownBy(() -> institutions.saveAndFlush(first)).isInstanceOf(DataIntegrityViolationException.class);
 	}
 
 	@Test

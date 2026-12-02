@@ -33,23 +33,23 @@ public class CurriculumService {
 	}
 
 	public List<CourseOption> listCourses() {
-		return courses.findAllByOrderByName().stream().map(CourseOption::of).toList();
+		return courses.findAllByOrderByInstitutionAcronymAscNameAsc().stream().map(CourseOption::of).toList();
 	}
 
-	public Optional<Curriculum> find(String courseSlug, String curriculumCode) {
-		return curricula.findByCourseSlugAndCode(courseSlug, curriculumCode);
+	public Optional<Curriculum> find(String institutionSlug, String courseSlug, String curriculumCode) {
+		return curricula.findByCourseInstitutionSlugAndCourseSlugAndCode(institutionSlug, courseSlug, curriculumCode);
 	}
 
-	public Optional<Simulation> simulate(String courseSlug, String curriculumCode, Transcript informed,
-			String trackSlug, Integer maxHoursPerTerm) {
-		return find(courseSlug, curriculumCode).map(curriculum -> {
+	public Optional<Simulation> simulate(String institutionSlug, String courseSlug, String curriculumCode,
+			Transcript informed, String trackSlug, Integer maxHoursPerTerm) {
+		return find(institutionSlug, courseSlug, curriculumCode).map(curriculum -> {
 			Optional<Track> track = trackSlug == null ? Optional.empty() : curriculum.findTrack(trackSlug);
 			Transcript transcript = curriculum.resolve(informed);
 			var limits = curriculum.getLimits();
 			int maxHours = maxHoursPerTerm == null ? limits.maxHoursPerTerm()
 					: Math.clamp(maxHoursPerTerm, limits.minHoursPerTerm(), limits.maxHoursPerTerm());
 			var course = curriculum.getCourse();
-			return new Simulation(course.getName(), course.getIcon(), course.getColor(), curriculum.getCode(),
+			return new Simulation(course.getInstitution().getAcronym(), course.getName(), course.getIcon(), course.getColor(), curriculum.getCode(),
 					curriculum.getTracks().stream()
 							.map(t -> new Simulation.TrackOption(t.getSlug(), t.getName(), t.getDescription()))
 							.toList(),

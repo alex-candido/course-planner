@@ -6,10 +6,10 @@ import java.util.Set;
 
 import br.ufc.courseplanner.model.Activity;
 import br.ufc.courseplanner.model.ActivityType;
-import br.ufc.courseplanner.model.Course;
 import br.ufc.courseplanner.model.CurricularComponent;
 import br.ufc.courseplanner.model.Curriculum;
 import br.ufc.courseplanner.model.Discipline;
+import br.ufc.courseplanner.model.Institution;
 import br.ufc.courseplanner.model.Nature;
 import br.ufc.courseplanner.model.Track;
 import br.ufc.courseplanner.model.support.Transcript;
@@ -19,7 +19,7 @@ public final class SampleCurriculum {
 	public final Track hardware;
 
 	public SampleCurriculum() {
-		var course = new Course("curso-exemplo", "Curso Exemplo", "cpu", null);
+		var course = new Institution("exemplo", "EX", "Universidade Exemplo").addCourse("curso-exemplo", "Curso Exemplo", "cpu", null);
 		curriculum = course.addCurriculum("2024.1",
 				new Curriculum.HourLimits(548, 256, 128, 164, 64, 192));
 		mandatory(discipline("A1", null, null), 1);

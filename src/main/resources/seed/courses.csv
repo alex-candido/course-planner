@@ -1,4 +1,4 @@
 # Cursos de graduação. Separador: ponto e vírgula.
 # icon: nome de um ícone do Lucide (https://lucide.dev); color: hex com 6 dígitos minúsculos.
-slug;name;icon;color
-engenharia-de-computacao;Engenharia de Computação;cpu;#1f5fbf
+institution_slug;slug;name;icon;color
+ufc;engenharia-de-computacao;Engenharia de Computação;cpu;#1f5fbf

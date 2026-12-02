@@ -31,7 +31,7 @@ class CurriculumSeederTest {
 	CourseRepository courses;
 
 	Curriculum engComp() {
-		var course = courses.findBySlug("engenharia-de-computacao").orElseThrow();
+		var course = courses.findByInstitutionSlugAndSlug("ufc", "engenharia-de-computacao").orElseThrow();
 		assertThat(course.getIcon()).isEqualTo("cpu");
 		return course.currentCurriculum().orElseThrow();
 	}

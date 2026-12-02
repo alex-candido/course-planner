@@ -1,5 +1,5 @@
 # Estruturas curriculares (fonte: estrutura curricular publicada pela UFC, Eng. Comp. 2024.1).
 # mandatory_hours = disciplinas obrigatórias; activity_hours = atividades (TCC 128h, estágio 160h,
 # complementares 136h, extensão 264h); 2400 + 512 + 688 = 3600h.
-course_slug;code;current;total_min_hours;mandatory_hours;elective_min_hours;activity_hours;min_hours_per_term;max_hours_per_term
-engenharia-de-computacao;2024.1;true;3600;2400;512;688;128;448
+institution_slug;course_slug;code;current;total_min_hours;mandatory_hours;elective_min_hours;activity_hours;min_hours_per_term;max_hours_per_term
+ufc;engenharia-de-computacao;2024.1;true;3600;2400;512;688;128;448

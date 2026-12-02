@@ -1,6 +1,6 @@
 # Estado do projeto e próximos passos
 
-Atualizado em 2026-11-30. Branch de trabalho: `feature/model` (o `main` tem só o esqueleto).
+Atualizado em 2026-12-02. Branch de trabalho: `main`.
 
 ## O que já está pronto
 
@@ -11,8 +11,10 @@ Atualizado em 2026-11-30. Branch de trabalho: `feature/model` (o `main` tem só 
 | Seed | `b15485f` | Matriz de Eng. Comp. 2024.1 em CSV (115 cadeiras, 44 obrigatórias, 71 optativas) e 4 trilhas sugeridas |
 | Services | `e86487d` | Progresso, o que posso cursar, plano semestre a semestre; `CurriculumService.simulate` junta tudo |
 | Requisitos + annotate | `2dc0ead` | Pré-requisitos e equivalências como árvore no banco (tabela `requirement`, V2); schema no topo de cada `@Entity`; código sem excesso de comentários |
+| Design system | — | Identidade **Rumo** aplicada (tokens no Tailwind, logo, mixins de progresso e situação); página `/design-system` |
+| Instituição | — | `Institution 1 ◆ N Course` (V3); slug do curso único dentro da instituição; seed com a UFC |
 
-44 testes passando (`docker compose run --rm test`). Ainda não há tela além da página inicial.
+45 testes passando (`docker compose run --rm test`). Telas: só a inicial (placeholder) e `/design-system`.
 
 ## Decisões já tomadas
 
@@ -26,9 +28,13 @@ Atualizado em 2026-11-30. Branch de trabalho: `feature/model` (o `main` tem só 
 
 ## Próximos passos (em ordem)
 
-### 1. Identidade visual (decidir)
+### 1. Identidade visual — feito (A, Rumo)
 
-Três direções propostas; sugestão: **A**.
+Escolhida a **A** e implementada em `/design-system`. Falta só o ícone do curso (Lucide) no card, que entra com a tela inicial.
+
+**Decisão pendente:** o código da cadeira é único no sistema todo. Se entrar outra universidade com códigos que colidam, ligar `CurricularComponent` à `Institution` (código único por instituição). Por ora fica como está (só UFC).
+
+Direções que estavam em discussão:
 
 | | A) Rumo | B) Integra | C) Grade |
 |---|---|---|---|
@@ -37,15 +43,15 @@ Três direções propostas; sugestão: **A**.
 | Cores | azul-petróleo `#0f4c5c`, laranja `#f28c28`, verde `#2a9d8f` | índigo `#3730a3`, verde-limão `#a3e635` | grafite `#1f2937`, amarelo `#facc15` |
 | Fonte | Space Grotesk + Inter | Plus Jakarta Sans | IBM Plex Sans + Plex Mono |
 
-Em qualquer uma: cores fixas no resultado (concluído = verde, pode cursar = destaque, bloqueado = cinza, trilha = selo na cor do curso) e uma página `/brand` com logo, paleta, tipografia e componentes.
+Em qualquer uma: cores fixas no resultado (concluído = verde, pode cursar = destaque, bloqueado = cinza, trilha = selo na cor do curso) e uma página `/design-system` com logo, paleta, tipografia e componentes.
 
 ### 2. As 3 telas (controller + Pug + Tailwind)
 
 | Rota | Tela | Conteúdo |
 |---|---|---|
-| `GET /` | Início | Cards dos cursos (ícone + cor) e escolha da estrutura curricular (a vigente pré-selecionada) |
-| `GET /courses/{slug}/curricula/{code}` | Marcar o que cursei | Matriz por semestre com checkbox nas disciplinas, campo de horas nas atividades, optativas, select de trilha e de horas por semestre |
-| `GET /courses/{slug}/curricula/{code}/result?done=...&hours=...&track=...&maxHours=...` | Resultado | Barras de progresso, "pode cursar agora" (com o que falta nas bloqueadas) e o plano semestre a semestre |
+| `GET /` | Início | Cards dos cursos agrupados por instituição (ícone + cor) e escolha da estrutura curricular (a vigente pré-selecionada) |
+| `GET /{instituição}/{curso}/{estrutura}` | Marcar o que cursei | Matriz por semestre com checkbox nas disciplinas, campo de horas nas atividades, optativas, select de trilha e de horas por semestre |
+| `GET /{instituição}/{curso}/{estrutura}/result?done=...&hours=...&track=...&maxHours=...` | Resultado | Barras de progresso, "pode cursar agora" (com o que falta nas bloqueadas) e o plano semestre a semestre |
 
 - Tudo vem de `CurriculumService.listCourses()` e `CurriculumService.simulate(...)`.
 - O resultado na URL permite salvar nos favoritos e compartilhar.
@@ -78,6 +84,6 @@ Em qualquer uma: cores fixas no resultado (concluído = verde, pode cursar = des
 | 3 heranças genuínas | `CurricularComponent` → `Discipline`, `Activity`; `Requirement` → `ComponentRequirement`, `RequirementGroup` → `AllOfRequirement`, `AnyOfRequirement` |
 | 2 abstratas/interfaces | `CurricularComponent`, `Requirement`, `RequirementGroup`, `BaseEntity` |
 | Polimorfismo | `completedHours`, `hourGroup`, `isScheduledInTerms`, `kindLabel`; `isSatisfiedBy`, `missingFor`, `describe` |
-| Associações | composição `Course ◆ Curriculum ◆ CurriculumComponent`, `RequirementGroup ◆ Requirement`; agregação `Track ◇ CurricularComponent`; simples `CurriculumComponent → CurricularComponent`; dependência services ..> `Curriculum`, `Transcript` |
+| Associações | composição `Institution ◆ Course ◆ Curriculum ◆ CurriculumComponent`, `RequirementGroup ◆ Requirement`; agregação `Track ◇ CurricularComponent`; simples `CurriculumComponent → CurricularComponent`; dependência services ..> `Curriculum`, `Transcript` |
 | public/protected/private | campos `protected` em `CurricularComponent`, construtores `protected` (JPA), campos `private` |
 | Estáticos | `CurricularComponent.HOURS_PER_CREDIT`, `Course.DEFAULT_ICON`; `Requirement.parse`, `Transcript.of` |
