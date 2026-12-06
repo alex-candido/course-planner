@@ -33,7 +33,7 @@ public class StudyPlanService {
 			if (chosen.isEmpty()) {
 				break;
 			}
-			terms.add(new PlannedTerm(terms.size() + 1, views(chosen, priority)));
+			terms.add(PlannedTerm.of(terms.size() + 1, views(chosen, priority)));
 		}
 
 		return new PlanResult(maxHoursPerTerm, terms, alongTheWay(curriculum, transcript),

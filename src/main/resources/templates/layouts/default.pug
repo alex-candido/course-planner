@@ -1,6 +1,10 @@
 //- Layout de todas as páginas: cada página faz "extends ../layouts/default" e preenche os blocks.
 include ../components/ui
+include ../components/layout
 include ../components/brand
+include ../components/course
+include ../components/curriculum
+include ../components/result
 doctype html
 html(lang="pt-BR")
   head
@@ -8,18 +12,16 @@ html(lang="pt-BR")
     meta(name="viewport" content="width=device-width, initial-scale=1")
     title
       block title
-        | Rumo · Planejador de Curso
+        | Integra · Planejador de Curso
     link(rel="preconnect" href="https://fonts.googleapis.com")
     link(rel="preconnect" href="https://fonts.gstatic.com" crossorigin)
     link(rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap")
     link(rel="stylesheet" href="/css/app.css")
+    //- htmx (trocar pedaços da página pelo servidor) e Alpine.js (estado na tela), disponíveis em todas as páginas
+    script(src="/js/htmx.min.js" defer)
+    script(src="/js/alpine.min.js" defer)
   body(class="flex min-h-screen flex-col bg-canvas font-sans text-ink antialiased")
-    header(class="border-b border-line bg-white")
-      div(class="container-page flex h-16 items-center justify-between")
-        a(href="/")
-          +logo
-        span(class="hidden text-sm text-muted sm:block") Planejador de Curso
+    +siteHeader
     main(class="flex-1")
       block content
-    footer(class="container-page py-8 text-center text-sm text-muted")
-      | Trabalho final de Programação Orientada a Objetos (SMD0017) · UFC
+    +siteFooter

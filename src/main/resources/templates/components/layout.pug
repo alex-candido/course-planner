@@ -1,0 +1,30 @@
+//- Componentes de layout. Rótulo na raiz: integra-layout-<mixin>; estilos em assets/components/layout.css.
+
+//- Cabeçalho do site: logo (link para o início) e o nome do produto
+mixin siteHeader
+  header.integra-layout-site-header
+    +container("site-header-bar")
+      a.site-header-home(href="/" aria-label="Integra, página inicial")
+        +logo
+      span.site-header-tagline Planejador de Curso
+
+//- Rodapé do site
+mixin siteFooter
+  footer.integra-layout-site-footer
+    +container
+      p.site-footer-text Trabalho final de Programação Orientada a Objetos (SMD0017) · UFC
+
+//- Contêiner centralizado na largura da página; classes extras são opcionais
+mixin container(extraClass)
+  div.integra-layout-container(class=extraClass)
+    block
+
+//- Seção da página: título e subtítulo opcionais; o conteúdo vem no bloco indentado
+mixin section(title, subtitle)
+  section.integra-layout-section
+    +container
+      if title
+        h2.section-title= title
+        if subtitle
+          p.section-subtitle= subtitle
+      block

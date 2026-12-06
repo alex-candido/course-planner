@@ -7,3 +7,5 @@ target/
 node_modules/
 # CSS compilado pelo Tailwind (estágio "assets" do Dockerfile, serviço "assets" no dev)
 src/main/resources/static/css/app.css
+# Alpine.js e htmx copiados de node_modules pelo "npm run vendor" (gerados)
+src/main/resources/static/js/

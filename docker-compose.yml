@@ -23,7 +23,7 @@ services:
       timeout: 3s
       retries: 20
 
-  # A aplicação (Spring Boot + Thymeleaf)
+  # A aplicação (Spring Boot + Pug)
   app:
     build: .
     environment:

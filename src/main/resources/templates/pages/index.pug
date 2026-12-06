@@ -1,9 +1,16 @@
 extends ../layouts/default
 
 block title
-  | Início · Planejador de Curso
+  | Integra · Planejador de Curso
 
 block content
-  section(class="container-page py-12")
+  +container("integra-page-index py-12")
     +pageTitle('Quanto falta para você se formar?', 'Escolha o seu curso, marque o que já cursou e veja o que pode cursar agora e um plano até a formatura.')
-    //- A escolha do curso e do currículo entra quando o modelo e o seed estiverem prontos.
+    each institution in groups
+      section.integra-institution
+        header.institution-head
+          h2.institution-title
+            span.institution-acronym= institution.acronym
+            span.institution-name= institution.name
+        each campus in institution.campuses
+          +courseGroup(campus)

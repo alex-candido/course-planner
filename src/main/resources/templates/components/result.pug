@@ -1,0 +1,69 @@
+//- Tela de resultado. Rótulo: integra-result-<mixin>; estilos em assets/components/result.css.
+
+//- Quanto falta: resumo, barra do total, uma por grupo de horas e o andamento da trilha escolhida
+mixin progressSummary(progress)
+  section.integra-result-progress
+    h2.result-section-title Quanto falta
+    p.result-progress-headline= progress.total.percent() + "% integralizado · faltam " + progress.total.missingHours() + " h"
+    div.result-progress-total
+      +progressBar(progress.total.label, progress.total.doneHours, progress.total.requiredHours)
+    div.result-progress-groups
+      each bar in progress.groups
+        +progressBar(bar.label, bar.doneHours, bar.requiredHours)
+    if progress.track
+      p.result-progress-track= "Trilha " + progress.track.name + ": " + progress.track.completed + " de " + progress.track.total + " cadeiras concluídas"
+
+//- Lista de cadeiras: as que pode cursar agora ou as bloqueadas (com o que falta para liberar)
+mixin componentList(title, items, status, collapsible)
+  if collapsible
+    details.integra-result-components
+      summary.result-section-title= title
+      +componentItems(items, status)
+  else
+    section.integra-result-components
+      h2.result-section-title= title
+      +componentItems(items, status)
+
+mixin componentItems(items, status)
+  ul.result-components-list
+    each item in items
+      li.result-component(class=item.inTrack ? "is-track" : null)
+        span.result-component-text
+          span.result-component-name= item.name
+          span.result-component-meta= item.code + " · " + item.workloadHours + " h · " + item.nature
+        if status == 'blocked'
+          span.result-component-missing
+            | Falta:
+            each missing in item.missing
+              span.result-component-missing-item= missing
+        else
+          +statusBadge(status)
+    else
+      li.result-components-empty Nenhuma cadeira aqui.
+
+//- Plano semestre a semestre até a formatura
+mixin studyPlan(plan)
+  details.integra-result-plan
+    summary.result-section-title
+      | Plano até a formatura
+      span.result-plan-summary= " · " + plan.terms.size() + " semestres"
+    p.result-plan-hint= "Até " + plan.maxHoursPerTerm + " h por semestre, respeitando os pré-requisitos."
+    div.result-plan-terms
+      each term in plan.terms
+        article.result-plan-term
+          header.result-plan-term-head
+            span.result-plan-term-title= term.number + "º semestre"
+            span.result-plan-term-hours= term.hours + " h"
+          ul.result-plan-items
+            each component in term.components
+              li.result-plan-item(class=component.inTrack ? "is-track" : null)
+                span.result-plan-item-name= component.name
+                span.result-plan-item-code= component.code
+      else
+        p.result-plan-done Não há mais disciplinas a cursar.
+    if plan.missingElectiveHours > 0
+      p.result-plan-warning= "Ainda faltam " + plan.missingElectiveHours + " h de optativas que não couberam no plano."
+    each component in plan.unplanned
+      p.result-plan-warning= "Não coube no plano: " + component.name
+    each activity in plan.alongTheWay
+      p.result-plan-along= "Ao longo do curso: " + activity.name + " (" + activity.workloadHours + " h)"

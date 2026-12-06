@@ -1,0 +1,16 @@
+extends ../layouts/default
+
+block title
+  | #{page.course.courseName} · Integra
+
+block content
+  +container("integra-page-curriculum py-10")
+    +curriculumHeader(page)
+    //- Alpine só soma as horas marcadas; sem JavaScript o formulário funciona igual
+    form.curriculum-form(action=page.path + "/result" method="get" x-data="{ marked: 0, update() { const checked = [...this.$root.querySelectorAll('input[name=done]:checked')].reduce((sum, input) => sum + Number(input.dataset.hours), 0); const activities = [...this.$root.querySelectorAll('input[data-activity]')].reduce((sum, input) => sum + Number(input.value || 0), 0); this.marked = checked + activities } }" x-init="update()" x-on:change="update()" x-on:input="update()")
+      +planOptions(page)
+      each term in page.terms
+        +termCard(term)
+      +electivesCard(page.electives)
+      +activitiesCard(page.activities)
+      +submitBar

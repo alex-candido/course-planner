@@ -3,11 +3,7 @@ package br.ufc.courseplanner.dto;
 import java.util.List;
 
 public record Simulation(
-		String institutionAcronym,
-		String campusName,
-		String courseName,
-		String courseIcon,
-		String courseColor,
+		CourseInfo course,
 		String curriculumCode,
 		List<TrackOption> tracks,
 		String selectedTrack,

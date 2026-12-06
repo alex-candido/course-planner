@@ -1,0 +1,92 @@
+//- Tela "marcar o que cursei". Rótulo: integra-curriculum-<mixin>; estilos em assets/components/curriculum.css.
+
+//- Cabeçalho: instituição, campus, curso e a ficha resumida da matriz
+mixin curriculumHeader(page)
+  header.integra-curriculum-header
+    nav.curriculum-breadcrumb(aria-label="Você está em")
+      a(href="/") Início
+      span.curriculum-breadcrumb-sep /
+      span= page.course.institutionAcronym
+      span.curriculum-breadcrumb-sep /
+      span= page.course.campusName
+      span.curriculum-breadcrumb-sep /
+      span= page.course.courseName
+    p.curriculum-header-meta= page.course.institutionName + " · " + page.course.campusLocation() + " · estrutura " + page.curriculumCode
+    h1.curriculum-header-title= page.course.courseName
+    p.curriculum-header-facts= page.course.facts() + " · " + page.course.totalHours + " h · " + page.course.duration()
+    p.curriculum-header-hint Marque as cadeiras que você já cursou e as horas de atividades. Depois veja quanto falta, o que pode cursar agora e um plano até a formatura.
+
+//- Trilha e horas por semestre do plano
+mixin planOptions(page)
+  div.integra-curriculum-options
+    label.curriculum-options-field
+      span.curriculum-options-label Trilha
+      select.curriculum-options-select(name="track")
+        option(value="") Sem trilha
+        each track in page.tracks
+          option(value=track.slug selected=track.slug == page.selectedTrack)= track.name
+    label.curriculum-options-field
+      span.curriculum-options-label Horas por semestre no plano
+      select.curriculum-options-select(name="maxHours")
+        each hours in page.hourOptions
+          option(value=hours selected=hours == page.selectedMaxHours)= hours + " h"
+
+//- Uma cadeira com checkbox (o valor vai para done=CÓDIGO na URL)
+mixin componentCheck(item)
+  label.integra-curriculum-check
+    input.curriculum-check-input(type="checkbox" name="done" value=item.code checked=item.done data-hours=item.workloadHours)
+    span.curriculum-check-text
+      span.curriculum-check-name= item.name
+      span.curriculum-check-meta= item.code + " · " + item.workloadHours + " h"
+
+//- Obrigatórias de um semestre, com o atalho "marcar todas"
+mixin termCard(term)
+  details.integra-curriculum-term(open=term.number == 1)
+    summary.curriculum-term-summary
+      span.curriculum-term-title= term.number + "º semestre"
+      span.curriculum-term-count= term.items.size() + " cadeiras"
+    fieldset.curriculum-term-body
+      legend.sr-only= term.number + "º semestre"
+      div.curriculum-term-head
+        span.curriculum-term-hint Marque as que você já cursou
+        button.curriculum-term-all(type="button" x-on:click="$el.closest('fieldset').querySelectorAll('input[type=checkbox]').forEach(i => i.checked = true); update()") Marcar todas
+      div.curriculum-term-items
+        each item in term.items
+          +componentCheck(item)
+
+//- Optativas (sem semestre). Ficam recolhidas quando não há nenhuma marcada.
+mixin electivesCard(items)
+  - var done = 0
+  each item in items
+    if item.done
+      - done = done + 1
+  details.integra-curriculum-electives(open=done > 0)
+    summary.curriculum-electives-summary
+      span.curriculum-electives-title Optativas
+      span.curriculum-electives-count= done + " de " + items.size() + " marcadas"
+    fieldset.curriculum-electives-body
+      legend.sr-only Optativas
+      p.curriculum-electives-hint As optativas contam para as horas mínimas de optativas da estrutura.
+      div.curriculum-electives-items
+        each item in items
+          +componentCheck(item)
+
+//- Atividades (TCC, estágio, complementares, extensão): horas cumpridas (vão para h.CÓDIGO na URL)
+mixin activitiesCard(items)
+  fieldset.integra-curriculum-activities
+    legend.curriculum-activities-title Atividades
+    div.curriculum-activities-items
+      each item in items
+        label.curriculum-activity
+          span.curriculum-activity-text
+            span.curriculum-activity-name= item.name
+            span.curriculum-activity-meta= item.kind + " · exige " + item.workloadHours + " h"
+          input.curriculum-activity-hours(type="number" min="0" max=item.workloadHours name="h." + item.code value=item.informedHours > 0 ? item.informedHours : null placeholder="0" data-activity="")
+
+//- Barra fixa no rodapé: horas marcadas (Alpine) e o botão do resultado
+mixin submitBar
+  div.integra-curriculum-submit-bar
+    span.submit-bar-count
+      span(x-text="marked") 0
+      |  h marcadas
+    button.btn-primary(type="submit") Ver meu plano

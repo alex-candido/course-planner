@@ -1,13 +1,18 @@
 {
   "name": "course-planner-assets",
   "private": true,
-  "description": "Build do CSS do Planejador de Curso: Tailwind v4 compila src/main/resources/assets/app.tailwind.css para src/main/resources/static/css/app.css.",
+  "description": "Build do front do Planejador de Curso: Tailwind v4 compila o CSS e o vendor copia o Alpine.js e o htmx para src/main/resources/static/js (sem bundler).",
   "scripts": {
-    "build": "tailwindcss -i src/main/resources/assets/app.tailwind.css -o src/main/resources/static/css/app.css --minify",
-    "watch": "tailwindcss -i src/main/resources/assets/app.tailwind.css -o src/main/resources/static/css/app.css --watch=always"
+    "build": "tailwindcss -i src/main/resources/assets/app.tailwind.css -o src/main/resources/static/css/app.css --minify && npm run vendor",
+    "watch": "npm run vendor && tailwindcss -i src/main/resources/assets/app.tailwind.css -o src/main/resources/static/css/app.css --watch=always",
+    "vendor": "mkdir -p src/main/resources/static/js && cp node_modules/alpinejs/dist/cdn.min.js src/main/resources/static/js/alpine.min.js && cp node_modules/htmx.org/dist/htmx.min.js src/main/resources/static/js/htmx.min.js"
   },
   "devDependencies": {
     "@tailwindcss/cli": "4.1.11",
     "tailwindcss": "4.1.11"
+  },
+  "dependencies": {
+    "alpinejs": "3.14.9",
+    "htmx.org": "2.0.4"
   }
 }

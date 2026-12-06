@@ -1,0 +1,12 @@
+/* Estilos de templates/pages/result.pug, sob o rótulo da página. */
+@layer components {
+  .integra-page-result {
+    .result-page-header { @apply flex flex-wrap items-end justify-between gap-4; }
+    .result-breadcrumb { @apply mb-3 flex flex-wrap items-center gap-1 text-sm text-muted; }
+    .result-breadcrumb a { @apply font-medium text-brand hover:underline; }
+    .result-breadcrumb-sep { @apply text-line; }
+    .result-page-meta { @apply text-sm font-medium text-muted; }
+    .result-page-title { @apply mt-1 font-display text-3xl font-bold tracking-tight; }
+    .result-page-facts { @apply mt-1 text-sm font-semibold text-ink; }
+  }
+}

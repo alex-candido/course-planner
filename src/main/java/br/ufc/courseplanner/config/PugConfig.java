@@ -12,6 +12,7 @@ public class PugConfig {
 	public PugViewResolver pugViewResolver(PugEngine engine) {
 		PugViewResolver resolver = new PugViewResolver();
 		resolver.setEngine(engine);
+		resolver.setContentType("text/html;charset=UTF-8");
 		resolver.setOrder(0);
 		return resolver;
 	}

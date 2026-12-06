@@ -1,0 +1,21 @@
+/* Estilos de templates/components/ui.pug, aninhados sob o rótulo de cada componente. */
+@layer components {
+  .integra-ui-page-title {
+    .page-title-heading { @apply font-display text-3xl font-bold tracking-tight sm:text-4xl; }
+    .page-title-subtitle { @apply mt-2 max-w-2xl text-muted; }
+  }
+
+  .integra-ui-progress-bar {
+    .progress-bar-head { @apply mb-1 flex justify-between text-sm; }
+    .progress-bar-label { @apply font-medium; }
+    .progress-bar-hours { @apply text-muted; }
+    .progress-bar-track { @apply h-2.5 overflow-hidden rounded-full bg-brand-soft; }
+    .progress-bar-fill { @apply h-full rounded-full bg-success; }
+  }
+
+  .integra-ui-status-badge {
+    &.is-done { @apply bg-success-soft text-success; }
+    &.is-available { @apply bg-accent-soft text-accent; }
+    &.is-blocked { @apply bg-blocked-soft text-blocked; }
+  }
+}

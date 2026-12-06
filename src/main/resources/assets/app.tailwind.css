@@ -1,11 +1,20 @@
 /*
- * Fonte do CSS: Tailwind v4 + tokens da identidade Rumo.
+ * Fonte do CSS: Tailwind v4 + tokens da identidade Integra.
  * Compilado para src/main/resources/static/css/app.css (gerado, fora do git) e servido em /css/app.css.
- * Edite só este arquivo.
+ * Aqui ficam os tokens e as primitivas (card, badge, btn-*). O estilo de cada componente fica em
+ * assets/components/<arquivo>.css, ao lado do templates/components/<arquivo>.pug, sob o rótulo integra-*.
  */
 @import "tailwindcss";
+@import "./components/layout.css";
+@import "./components/ui.css";
+@import "./components/brand.css";
+@import "./components/course.css";
+@import "./components/curriculum.css";
+@import "./components/result.css";
+@import "./pages/result.css";
 
 @source "../templates";
+
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -26,11 +35,9 @@
   --color-blocked-soft: #eef1f2;
 }
 
-@layer components {
-  .container-page { @apply mx-auto w-full max-w-5xl px-4 sm:px-6; }
-  .card { @apply rounded-xl border border-line bg-white p-5; }
-  .badge { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium; }
-  .btn-primary, .btn-secondary { @apply inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition; }
-  .btn-primary { @apply bg-brand text-white hover:bg-brand/90; }
-  .btn-secondary { @apply border border-line bg-white text-ink hover:border-brand; }
-}
+/* primitivas (@utility para poderem ser usadas com @apply nos componentes) */
+@utility card { @apply rounded-xl border border-line bg-white p-5; }
+@utility badge { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium; }
+@utility btn { @apply inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition; }
+@utility btn-primary { @apply btn bg-brand text-white hover:bg-brand/90; }
+@utility btn-secondary { @apply btn border border-line bg-white text-ink hover:border-brand; }

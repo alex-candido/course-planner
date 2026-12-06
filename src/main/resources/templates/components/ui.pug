@@ -1,26 +1,28 @@
-//- Componentes reutilizáveis (mixins) das páginas. Inclua com "include ../components/ui".
+//- Componentes de interface. Rótulo na raiz: integra-ui-<mixin>; estilos em assets/components/ui.css.
 
 //- Título de página com subtítulo opcional
 mixin pageTitle(title, subtitle)
-  h1(class="font-display text-3xl font-bold tracking-tight sm:text-4xl")= title
-  if subtitle
-    p(class="mt-2 max-w-2xl text-muted")= subtitle
+  div.integra-ui-page-title
+    h1.page-title-heading= title
+    if subtitle
+      p.page-title-subtitle= subtitle
 
 //- Barra de progresso: rótulo, horas feitas e horas exigidas
 mixin progressBar(label, done, required)
   - var percent = required <= 0 || done >= required ? 100 : done * 100 / required
-  div
-    div(class="mb-1 flex justify-between text-sm")
-      span(class="font-medium")= label
-      span(class="text-muted") #{done} / #{required} h
-    div(class="h-2.5 overflow-hidden rounded-full bg-brand-soft")
-      div(class="h-full rounded-full bg-success", style="width: " + percent + "%")
+  div.integra-ui-progress-bar
+    div.progress-bar-head
+      span.progress-bar-label= label
+      span.progress-bar-hours #{done} / #{required} h
+    div.progress-bar-track
+      div.progress-bar-fill(style="width: " + percent + "%")
 
 //- Selo de situação de uma cadeira: done, available ou blocked
 mixin statusBadge(status)
-  if status == 'done'
-    span(class="badge bg-success-soft text-success") ✓ Concluída
-  else if status == 'available'
-    span(class="badge bg-accent-soft text-accent") ● Pode cursar
-  else
-    span(class="badge bg-blocked-soft text-blocked") ○ Bloqueada
+  span.integra-ui-status-badge.badge(class="is-" + status)
+    if status == 'done'
+      | ✓ Concluída
+    else if status == 'available'
+      | ● Pode cursar
+    else
+      | ○ Bloqueada

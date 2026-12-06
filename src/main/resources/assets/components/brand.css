@@ -1,0 +1,11 @@
+/* Estilos de templates/components/brand.pug, aninhados sob o rótulo de cada componente. */
+@layer components {
+  .integra-brand-logo {
+    @apply inline-flex items-center gap-2;
+    .brand-logo-name { @apply font-display text-xl font-bold tracking-tight text-brand; }
+  }
+
+  .integra-brand-logo-mark {
+    svg { @apply h-full w-full; }
+  }
+}

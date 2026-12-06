@@ -1,0 +1,33 @@
+/* Estilos de templates/components/course.pug, aninhados sob o rótulo de cada componente. */
+@layer components {
+  .integra-institution {
+    @apply mt-12;
+    .institution-head { @apply mb-2 border-b border-line pb-2; }
+    .institution-title { @apply flex flex-wrap items-baseline gap-x-2 font-display text-xl font-bold; }
+    .institution-acronym { @apply text-brand; }
+    .institution-name { @apply text-base font-medium text-muted; }
+  }
+
+  .integra-course-group {
+    @apply mt-8;
+    .course-group-title { @apply mb-4 flex flex-wrap items-baseline gap-x-2; }
+    .course-group-campus { @apply font-display text-lg font-bold; }
+    .course-group-location { @apply text-sm font-medium text-muted; }
+    .course-group-grid { @apply grid gap-4 sm:grid-cols-2 lg:grid-cols-3; }
+  }
+
+  .integra-course-card {
+    @apply card flex flex-col gap-4 transition hover:border-brand;
+    .course-card-main { @apply flex items-center gap-3; }
+    .course-card-icon { @apply flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-brand text-white; }
+    .course-card-icon svg { @apply h-6 w-6; }
+    .course-card-text { @apply flex flex-col; }
+    .course-card-name { @apply font-semibold text-ink; }
+    .course-card-meta { @apply text-sm text-muted; }
+    .course-card-curricula { @apply flex flex-wrap gap-2; }
+    .course-card-curriculum {
+      @apply badge bg-blocked-soft text-muted hover:text-ink;
+      &.is-current { @apply bg-brand-soft text-brand; }
+    }
+  }
+}

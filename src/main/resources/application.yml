@@ -17,6 +17,15 @@ spring:
       hibernate.default_batch_fetch_size: 100
   flyway:
     locations: classpath:db/migration
+  # CSS e JS têm nome fixo (app.css, htmx.min.js): o navegador revalida a cada visita pelo ETag
+  # (config/StaticResourcesConfig) e só baixa de novo quando o arquivo mudou, em vez de usar uma versão
+  # antiga do cache depois de um deploy. A data do jar é fixa, por isso o Last-Modified fica desligado.
+  web:
+    resources:
+      cache:
+        use-last-modified: false
+        cachecontrol:
+          no-cache: true
 
 planner:
   seed:

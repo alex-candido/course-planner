@@ -1,4 +1,4 @@
-# Estágio 1: compila o CSS (Tailwind) em src/main/resources/static/css/app.css
+# Estágio 1: compila o CSS (Tailwind) e copia o Alpine.js e o htmx para src/main/resources/static/
 FROM node:22-alpine AS assets
 WORKDIR /app
 COPY package.json package-lock.json ./
@@ -14,6 +14,7 @@ COPY pom.xml .
 RUN mvn -B -q dependency:go-offline
 COPY src ./src
 COPY --from=assets /app/src/main/resources/static/css/app.css ./src/main/resources/static/css/app.css
+COPY --from=assets /app/src/main/resources/static/js ./src/main/resources/static/js
 RUN mvn -B -q package -DskipTests
 
 # Estágio 3: roda só com o JRE 21

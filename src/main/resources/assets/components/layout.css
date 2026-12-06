@@ -1,0 +1,21 @@
+/* Estilos de templates/components/layout.pug, aninhados sob o rótulo de cada componente. */
+@layer components {
+  .integra-layout-container { @apply mx-auto w-full max-w-5xl px-4 sm:px-6; }
+
+  .integra-layout-site-header {
+    @apply border-b border-line bg-white;
+    .site-header-bar { @apply flex h-16 items-center justify-between; }
+    .site-header-tagline { @apply hidden text-sm text-muted sm:block; }
+  }
+
+  .integra-layout-site-footer {
+    @apply py-8 text-center text-sm text-muted;
+  }
+
+  .integra-layout-section {
+    @apply py-12;
+    .section-title { @apply font-display text-xl font-bold; }
+    .section-subtitle { @apply mt-1 text-muted; }
+    .section-title + *, .section-subtitle + * { @apply mt-6; }
+  }
+}
