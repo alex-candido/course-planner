@@ -105,6 +105,10 @@ public class Curriculum extends BaseEntity {
 		return transcript.withPassed(completed);
 	}
 
+	public List<CurriculumComponent> pendingFor(Transcript transcript) {
+		return components.stream().filter(item -> !item.getComponent().isCompletedBy(transcript)).toList();
+	}
+
 	public void markAsCurrent() {
 		this.current = true;
 	}

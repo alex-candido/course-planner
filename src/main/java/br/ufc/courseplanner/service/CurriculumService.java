@@ -45,18 +45,26 @@ public class CurriculumService {
 		return find(institutionSlug, courseSlug, curriculumCode).map(curriculum -> {
 			Optional<Track> track = trackSlug == null ? Optional.empty() : curriculum.findTrack(trackSlug);
 			Transcript transcript = curriculum.resolve(informed);
-			var limits = curriculum.getLimits();
-			int maxHours = maxHoursPerTerm == null ? limits.maxHoursPerTerm()
-					: Math.clamp(maxHoursPerTerm, limits.minHoursPerTerm(), limits.maxHoursPerTerm());
 			var course = curriculum.getCourse();
-			return new Simulation(course.getInstitution().getAcronym(), course.getName(), course.getIcon(), course.getColor(), curriculum.getCode(),
-					curriculum.getTracks().stream()
-							.map(t -> new Simulation.TrackOption(t.getSlug(), t.getName(), t.getDescription()))
-							.toList(),
+			return new Simulation(course.getInstitution().getAcronym(), course.getName(), course.getIcon(),
+					course.getColor(), curriculum.getCode(), trackOptions(curriculum),
 					track.map(Track::getSlug).orElse(null),
 					progress.calculate(curriculum, transcript, track),
 					availability.check(curriculum, transcript, track),
-					studyPlan.plan(curriculum, transcript, track, maxHours));
+					studyPlan.plan(curriculum, transcript, track, maxHoursFor(curriculum, maxHoursPerTerm)));
 		});
+	}
+
+	// o pedido do aluno, dentro dos limites da matriz; sem pedido, o máximo
+	private static int maxHoursFor(Curriculum curriculum, Integer requested) {
+		var limits = curriculum.getLimits();
+		return requested == null ? limits.maxHoursPerTerm()
+				: Math.clamp(requested, limits.minHoursPerTerm(), limits.maxHoursPerTerm());
+	}
+
+	private static List<Simulation.TrackOption> trackOptions(Curriculum curriculum) {
+		return curriculum.getTracks().stream()
+				.map(track -> new Simulation.TrackOption(track.getSlug(), track.getName(), track.getDescription()))
+				.toList();
 	}
 }

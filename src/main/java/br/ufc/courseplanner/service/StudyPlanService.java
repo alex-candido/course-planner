@@ -1,7 +1,6 @@
 package br.ufc.courseplanner.service;
 
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Optional;
 
@@ -12,67 +11,69 @@ import br.ufc.courseplanner.dto.PlanResult;
 import br.ufc.courseplanner.dto.PlannedTerm;
 import br.ufc.courseplanner.model.Curriculum;
 import br.ufc.courseplanner.model.CurriculumComponent;
-import br.ufc.courseplanner.model.support.HourGroup;
 import br.ufc.courseplanner.model.Track;
+import br.ufc.courseplanner.model.support.HourGroup;
 import br.ufc.courseplanner.model.support.Transcript;
+import br.ufc.courseplanner.service.support.StudyPriority;
+import br.ufc.courseplanner.service.support.TermPlanner;
 
+// Plano semestre a semestre até a formatura.
 @Service
 public class StudyPlanService {
 	static final int MAX_TERMS = 20;
 
 	public PlanResult plan(Curriculum curriculum, Transcript transcript, Optional<Track> track, int maxHoursPerTerm) {
-		var pending = new ArrayList<CurriculumComponent>();
-		var alongTheWay = new ArrayList<ComponentView>();
-		int electiveDone = 0;
-		for (var item : curriculum.getComponents()) {
-			var component = item.getComponent();
-			if (item.hourGroup() == HourGroup.ELECTIVE) {
-				electiveDone += component.completedHours(transcript);
-			}
-			if (component.isCompletedBy(transcript)) {
-				continue;
-			}
-			if (!component.isScheduledInTerms()) {
-				alongTheWay.add(ComponentView.of(item, false, List.of()));
-			} else {
-				pending.add(item);
-			}
-		}
-		pending.sort(AvailabilityService.priority(track));
-		int missingElective = Math.max(0, curriculum.getLimits().electiveMinHours() - electiveDone);
+		var priority = new StudyPriority(track);
+		var planner = new TermPlanner(scheduledInTerms(curriculum, transcript, priority), transcript,
+				maxHoursPerTerm, missingElectiveHours(curriculum, transcript));
 
 		var terms = new ArrayList<PlannedTerm>();
-		Transcript planned = transcript;
 		while (terms.size() < MAX_TERMS) {
-			var chosen = new ArrayList<CurriculumComponent>();
-			int load = 0;
-			for (Iterator<CurriculumComponent> it = pending.iterator(); it.hasNext();) {
-				var item = it.next();
-				int hours = item.getComponent().getWorkloadHours();
-				boolean elective = !item.isMandatory();
-				if (elective && missingElective <= 0) continue;
-				if (load + hours > maxHoursPerTerm) continue;
-				// pré-requisitos têm de estar cumpridos em semestres anteriores
-				if (!item.getComponent().prerequisite().isSatisfiedBy(planned)) continue;
-				chosen.add(item);
-				load += hours;
-				if (elective) missingElective -= hours;
-				it.remove();
-			}
+			var chosen = planner.nextTerm();
 			if (chosen.isEmpty()) {
 				break;
 			}
-			terms.add(new PlannedTerm(terms.size() + 1, chosen.stream()
-					.map(item -> ComponentView.of(item, AvailabilityService.inTrack(track, item), List.of()))
-					.toList()));
-			planned = planned.withPassed(chosen.stream().map(item -> item.getComponent().getCode()).toList());
+			terms.add(new PlannedTerm(terms.size() + 1, views(chosen, priority)));
 		}
 
-		var unplanned = pending.stream()
-				.filter(CurriculumComponent::isMandatory)
-				.map(item -> ComponentView.of(item, false,
-						item.getComponent().prerequisite().missingFor(transcript)))
+		return new PlanResult(maxHoursPerTerm, terms, alongTheWay(curriculum, transcript),
+				unplanned(planner.remaining(), transcript), planner.missingElectiveHours());
+	}
+
+	// o que falta e entra em semestres (disciplinas, TCC, estágio), na ordem de prioridade
+	private static List<CurriculumComponent> scheduledInTerms(Curriculum curriculum, Transcript transcript,
+			StudyPriority priority) {
+		return curriculum.pendingFor(transcript).stream()
+				.filter(item -> item.getComponent().isScheduledInTerms())
+				.sorted(priority)
 				.toList();
-		return new PlanResult(maxHoursPerTerm, terms, alongTheWay, unplanned, Math.max(0, missingElective));
+	}
+
+	// o que falta e se faz ao longo do curso (complementares, extensão)
+	private static List<ComponentView> alongTheWay(Curriculum curriculum, Transcript transcript) {
+		return curriculum.pendingFor(transcript).stream()
+				.filter(item -> !item.getComponent().isScheduledInTerms())
+				.map(item -> ComponentView.of(item, false, List.of()))
+				.toList();
+	}
+
+	private static int missingElectiveHours(Curriculum curriculum, Transcript transcript) {
+		int done = curriculum.getComponents().stream()
+				.filter(item -> item.hourGroup() == HourGroup.ELECTIVE)
+				.mapToInt(item -> item.getComponent().completedHours(transcript))
+				.sum();
+		return Math.max(0, curriculum.getLimits().electiveMinHours() - done);
+	}
+
+	// obrigatórias que não couberam no plano, com o que as bloqueia
+	private static List<ComponentView> unplanned(List<CurriculumComponent> remaining, Transcript transcript) {
+		return remaining.stream()
+				.filter(CurriculumComponent::isMandatory)
+				.map(item -> ComponentView.of(item, false, item.getComponent().prerequisite().missingFor(transcript)))
+				.toList();
+	}
+
+	private static List<ComponentView> views(List<CurriculumComponent> items, StudyPriority priority) {
+		return items.stream().map(item -> ComponentView.of(item, priority.inTrack(item), List.of())).toList();
 	}
 }

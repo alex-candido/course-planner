@@ -39,6 +39,7 @@ classDiagram
     +addTrack(slug, name, description) Track
     +findTrack(slug) Optional~Track~
     +resolve(Transcript) Transcript
+    +pendingFor(Transcript) List~CurriculumComponent~
   }
 
   class HourLimits {
@@ -212,6 +213,26 @@ classDiagram
     ~int MAX_TERMS$
     +plan(curriculum, transcript, track, maxHours) PlanResult
   }
+  class StudyPriority {
+    <<record>>
+    -Optional~Track~ track
+    +compare(first, second) int
+    +inTrack(CurriculumComponent) bool
+  }
+  class TermPlanner {
+    -List~CurriculumComponent~ pending
+    -int maxHoursPerTerm
+    -int missingElectiveHours
+    -Transcript planned
+    +nextTerm() List~CurriculumComponent~
+    +remaining() List~CurriculumComponent~
+    +missingElectiveHours() int
+  }
+  class ComponentNames {
+    <<record>>
+    +of(Curriculum)$ ComponentNames
+    +namesOf(codes) List~String~
+  }
 
   CurriculumService --> ProgressService : associação
   CurriculumService --> AvailabilityService : associação
@@ -219,6 +240,10 @@ classDiagram
   ProgressService ..> Curriculum : dependência
   AvailabilityService ..> Curriculum : dependência
   StudyPlanService ..> Curriculum : dependência
+  AvailabilityService ..> StudyPriority : dependência
+  AvailabilityService ..> ComponentNames : dependência
+  StudyPlanService ..> StudyPriority : dependência
+  StudyPlanService ..> TermPlanner : dependência (cria)
 ```
 
 Os services devolvem *records* de `dto/` (`Simulation`, `ProgressReport`, `ProgressBar`, `AvailabilityReport`, `ComponentView`, `PlanResult`, `PlannedTerm`), que não aparecem no diagrama para não poluí-lo.

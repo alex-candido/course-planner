@@ -41,7 +41,7 @@ class AvailabilityServiceTest {
 	void shouldPutTrackElectivesFirst() {
 		var report = service.check(sample.curriculum, sample.passed("A1", "B1"), Optional.of(sample.hardware));
 
-		assertThat(report.available()).filteredOn(view -> !view.isMandatory())
+		assertThat(report.available()).filteredOn(view -> !view.mandatory())
 				.extracting(ComponentView::code).containsExactly("E1", "E2", "E3");
 		assertThat(report.available()).filteredOn(ComponentView::inTrack)
 				.extracting(ComponentView::code).containsExactly("E1", "E2");

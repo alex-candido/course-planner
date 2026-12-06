@@ -56,7 +56,7 @@ class CurriculumServiceTest {
 			term.components().forEach(view -> done.add(view.code()));
 		}
 		long mandatoryPlanned = plan.terms().stream().flatMap(t -> t.components().stream())
-				.filter(ComponentView::isMandatory).count();
+				.filter(ComponentView::mandatory).count();
 		assertThat(mandatoryPlanned).isEqualTo(44 - 2);
 	}
 
