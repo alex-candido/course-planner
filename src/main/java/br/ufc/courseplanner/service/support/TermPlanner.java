@@ -49,7 +49,7 @@ public class TermPlanner {
 		boolean electiveNotNeeded = !item.isMandatory() && missingElectiveHours <= 0;
 		return !electiveNotNeeded
 				&& load + hours(item) <= maxHoursPerTerm
-				&& item.getComponent().prerequisite().isSatisfiedBy(planned);
+				&& item.prerequisite().isSatisfiedBy(planned);
 	}
 
 	private static int hours(CurriculumComponent item) {

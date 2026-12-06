@@ -7,6 +7,8 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
@@ -30,10 +32,19 @@ class CurriculumSeederTest {
 	@Autowired
 	CourseRepository courses;
 
+	Curriculum current(String courseSlug) {
+		return courses.findByInstitutionSlugAndSlug("ufc", courseSlug).orElseThrow().currentCurriculum().orElseThrow();
+	}
+
 	Curriculum engComp() {
-		var course = courses.findByInstitutionSlugAndSlug("ufc", "engenharia-de-computacao").orElseThrow();
-		assertThat(course.getIcon()).isEqualTo("cpu");
-		return course.currentCurriculum().orElseThrow();
+		var curriculum = current("engenharia-de-computacao");
+		assertThat(curriculum.getCourse().getIcon()).isEqualTo("cpu");
+		return curriculum;
+	}
+
+	static CurriculumComponent item(Curriculum curriculum, String code) {
+		return curriculum.getComponents().stream()
+				.filter(item -> item.getComponent().getCode().equals(code)).findFirst().orElseThrow();
 	}
 
 	@Test
@@ -45,15 +56,25 @@ class CurriculumSeederTest {
 		assertThat(curriculum.getComponents().stream().filter(CurriculumComponent::isMandatory)).hasSize(44);
 	}
 
-	@Test
-	void shouldMatchThePublishedWorkload() {
-		var curriculum = engComp();
+	@ParameterizedTest
+	@CsvSource({
+			"engenharia-de-computacao, 115, 3600",
+			"engenharia-eletrica, 94, 3788",
+			"engenharia-de-telecomunicacoes, 86, 3600" })
+	void shouldMatchThePublishedWorkloadOfEachEngineering(String courseSlug, int components, int totalHours) {
+		var curriculum = current(courseSlug);
 		var limits = curriculum.getLimits();
-
-		assertThat(mandatoryHours(curriculum, Discipline.class)).isEqualTo(limits.mandatoryHours()).isEqualTo(2400);
-		assertThat(mandatoryHours(curriculum, Activity.class)).isEqualTo(limits.activityHours()).isEqualTo(688);
+		assertThat(curriculum.getComponents()).hasSize(components);
+		assertThat(mandatoryHours(curriculum, Discipline.class)).isEqualTo(limits.mandatoryHours());
+		assertThat(mandatoryHours(curriculum, Activity.class)).isEqualTo(limits.activityHours());
 		assertThat(limits.mandatoryHours() + limits.activityHours() + limits.electiveMinHours())
-				.isEqualTo(limits.totalMinHours());
+				.isEqualTo(limits.totalMinHours()).isEqualTo(totalHours);
+	}
+
+	@Test
+	void shouldKeepPrerequisitesOfEachCurriculum() {
+		assertThat(item(current("engenharia-de-computacao"), "CB0707").prerequisite().describe()).isEqualTo("CB0705");
+		assertThat(item(current("engenharia-eletrica"), "CB0707").prerequisite().describe()).isEqualTo("TL0018");
 	}
 
 	@Test
@@ -63,7 +84,7 @@ class CurriculumSeederTest {
 				.map(item -> item.getComponent().getCode()).collect(Collectors.toSet());
 
 		for (var item : curriculum.getComponents()) {
-			String prerequisites = item.getComponent().prerequisite().describe();
+			String prerequisites = item.prerequisite().describe();
 			CODE.matcher(prerequisites).results().map(match -> match.group())
 					.forEach(code -> assertThat(codes).as("pré-requisito de " + item.getComponent().getCode()).contains(code));
 		}
@@ -71,11 +92,12 @@ class CurriculumSeederTest {
 
 	@Test
 	void shouldLoadPrerequisitesAndEquivalencesFromTheLists() {
-		var components = engComp().getComponents().stream().map(CurriculumComponent::getComponent)
-				.collect(Collectors.toMap(CurricularComponent::getCode, component -> component));
-		assertThat(components.get("CB0705").prerequisite().describe()).isEqualTo("CB0704");
-		assertThat(components.get("TK0294").equivalence().describe()).isEqualTo("TK0134 E TK0143");
-		assertThat(components.get("CB0704").equivalence().describe()).contains(" OU ");
+		var items = engComp().getComponents().stream()
+				.collect(Collectors.toMap(item -> item.getComponent().getCode(), item -> item));
+		assertThat(items.get("CB0705").prerequisite().describe()).isEqualTo("CB0704");
+		assertThat(items.get("TK0294").getComponent().equivalence().describe())
+				.isEqualTo("(TK0134 E TK0143) OU (TK0133 E TK0134)");
+		assertThat(items.get("CB0704").getComponent().equivalence().describe()).contains(" OU ");
 	}
 
 	@Test

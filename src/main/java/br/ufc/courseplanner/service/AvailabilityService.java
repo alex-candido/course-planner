@@ -24,7 +24,7 @@ public class AvailabilityService {
 		List<ComponentView> blocked = new ArrayList<>();
 
 		for (var item : curriculum.pendingFor(transcript).stream().sorted(priority).toList()) {
-			var missing = names.namesOf(item.getComponent().prerequisite().missingFor(transcript));
+			var missing = names.namesOf(item.prerequisite().missingFor(transcript));
 			var view = ComponentView.of(item, priority.inTrack(item), missing);
 			(missing.isEmpty() ? available : blocked).add(view);
 		}

@@ -58,17 +58,13 @@ classDiagram
     #String code
     #String name
     #int workloadHours
-    -Set~CurricularComponent~ prerequisites
     -Set~Equivalence~ equivalences
     +completedHours(Transcript)* int
     +kindLabel()* String
     +isScheduledInTerms()* bool
     +hourGroup(Nature)* HourGroup
     +isCompletedBy(Transcript) bool
-    +canBeTakenBy(Transcript) bool
-    +prerequisite() Requirement
     +equivalence() Requirement
-    +addPrerequisite(CurricularComponent)
     +addEquivalence(alternative, code)
     +credits() int
   }
@@ -91,8 +87,12 @@ classDiagram
   class CurriculumComponent {
     -Nature nature
     -Integer suggestedTerm
+    -Set~CurricularComponent~ prerequisites
     +isMandatory() bool
     +hourGroup() HourGroup
+    +prerequisite() Requirement
+    +addPrerequisite(CurricularComponent)
+    +canBeTakenBy(Transcript) bool
   }
 
   class Track {
@@ -189,9 +189,10 @@ classDiagram
   Activity --> ActivityType
   Track "*" o-- "*" CurricularComponent : agregação
   RequirementGroup "1" *-- "*" Requirement : composição (filhos)
-  CurricularComponent "*" o-- "*" CurricularComponent : agregação (pré-requisitos)
+  CurriculumComponent "*" o-- "*" CurricularComponent : agregação (pré-requisitos, por matriz)
   CurricularComponent "1" *-- "*" Equivalence : composição (equivalências)
   CurricularComponent ..> Requirement : dependência (cria)
+  CurriculumComponent ..> Requirement : dependência (cria)
   CurricularComponent ..> Transcript : dependência
   Requirement ..> Transcript : dependência
   CurricularComponent ..> HourGroup : dependência

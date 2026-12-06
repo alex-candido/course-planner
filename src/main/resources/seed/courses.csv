@@ -2,3 +2,5 @@
 # icon: nome de um ícone do Lucide (https://lucide.dev); color: hex com 6 dígitos minúsculos.
 institution_slug;slug;name;icon;color
 ufc;engenharia-de-computacao;Engenharia de Computação;cpu;#1f5fbf
+ufc;engenharia-eletrica;Engenharia Elétrica;zap;#d97706
+ufc;engenharia-de-telecomunicacoes;Engenharia de Telecomunicações;radio-tower;#0f8a7e

@@ -16,6 +16,7 @@ import br.ufc.courseplanner.model.ActivityType;
 import br.ufc.courseplanner.model.Course;
 import br.ufc.courseplanner.model.CurricularComponent;
 import br.ufc.courseplanner.model.Curriculum;
+import br.ufc.courseplanner.model.CurriculumComponent;
 import br.ufc.courseplanner.model.Discipline;
 import br.ufc.courseplanner.model.Institution;
 import br.ufc.courseplanner.model.Nature;
@@ -51,12 +52,12 @@ public class CurriculumSeeder implements ApplicationRunner {
 			return;
 		}
 		Map<String, CurricularComponent> catalog = seedComponents();
-		seedPrerequisites(catalog);
 		seedEquivalences(catalog);
 		Map<String, Institution> institutionsBySlug = seedInstitutions();
 		Map<String, Course> coursesByKey = seedCourses(institutionsBySlug);
 		Map<String, Curriculum> curricula = seedCurricula(coursesByKey);
-		seedCurriculumItems(curricula, catalog);
+		Map<String, CurriculumComponent> items = seedCurriculumItems(curricula, catalog);
+		seedPrerequisites(items, catalog);
 		seedTracks(curricula, catalog);
 		components.saveAll(catalog.values());
 		institutions.saveAll(institutionsBySlug.values());
@@ -79,10 +80,11 @@ public class CurriculumSeeder implements ApplicationRunner {
 		return catalog;
 	}
 
-	private void seedPrerequisites(Map<String, CurricularComponent> catalog) {
+	private void seedPrerequisites(Map<String, CurriculumComponent> items, Map<String, CurricularComponent> catalog) {
 		for (var row : CsvFile.read("seed/prerequisites.csv")) {
-			var component = required(catalog, row.get("component_code"), "prerequisites.csv: cadeira");
-			component.addPrerequisite(required(catalog, row.get("prerequisite_code"), "prerequisites.csv: pré-requisito"));
+			var item = required(items, key(row.get("institution_slug"), row.get("course_slug"), row.get("curriculum_code"),
+					row.get("component_code")), "prerequisites.csv: cadeira da estrutura");
+			item.addPrerequisite(required(catalog, row.get("prerequisite_code"), "prerequisites.csv: pré-requisito"));
 		}
 	}
 
@@ -133,14 +135,18 @@ public class CurriculumSeeder implements ApplicationRunner {
 		return curricula;
 	}
 
-	private void seedCurriculumItems(Map<String, Curriculum> curricula, Map<String, CurricularComponent> catalog) {
+	private Map<String, CurriculumComponent> seedCurriculumItems(Map<String, Curriculum> curricula,
+			Map<String, CurricularComponent> catalog) {
+		Map<String, CurriculumComponent> items = new HashMap<>();
 		for (var row : CsvFile.read("seed/curriculum-components.csv")) {
-			Curriculum curriculum = required(curricula, key(row.get("institution_slug"), row.get("course_slug"), row.get("curriculum_code")),
-					"curriculum-components.csv: estrutura");
+			String curriculumKey = key(row.get("institution_slug"), row.get("course_slug"), row.get("curriculum_code"));
+			Curriculum curriculum = required(curricula, curriculumKey, "curriculum-components.csv: estrutura");
 			CurricularComponent component = required(catalog, row.get("component_code"), "curriculum-components.csv: cadeira");
 			String term = row.get("suggested_term");
-			curriculum.include(component, Nature.valueOf(row.get("nature")), term.isEmpty() ? null : Integer.valueOf(term));
+			var item = curriculum.include(component, Nature.valueOf(row.get("nature")), term.isEmpty() ? null : Integer.valueOf(term));
+			items.put(key(curriculumKey, component.getCode()), item);
 		}
+		return items;
 	}
 
 	private void seedTracks(Map<String, Curriculum> curricula, Map<String, CurricularComponent> catalog) {

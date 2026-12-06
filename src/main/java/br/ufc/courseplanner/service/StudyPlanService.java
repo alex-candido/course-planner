@@ -69,7 +69,7 @@ public class StudyPlanService {
 	private static List<ComponentView> unplanned(List<CurriculumComponent> remaining, Transcript transcript) {
 		return remaining.stream()
 				.filter(CurriculumComponent::isMandatory)
-				.map(item -> ComponentView.of(item, false, item.getComponent().prerequisite().missingFor(transcript)))
+				.map(item -> ComponentView.of(item, false, item.prerequisite().missingFor(transcript)))
 				.toList();
 	}
 

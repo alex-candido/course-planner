@@ -12,7 +12,6 @@ import org.junit.jupiter.api.Test;
 class CurricularComponentTest {
 	static Discipline poo() {
 		var poo = new Discipline("CK0282", "Programação Orientada a Objetos", 64);
-		poo.addPrerequisite(new Discipline("CK0211", "Fundamentos de Programação", 64));
 		int alternative = 1;
 		for (String code : List.of("TI0142", "CK0112", "CK0235", "SMD0017")) {
 			poo.addEquivalence(alternative++, code);
@@ -53,13 +52,6 @@ class CurricularComponentTest {
 		assertThat(total).isEqualTo(64 + 40);
 		assertThat(components).extracting(CurricularComponent::kindLabel)
 				.containsExactly("Disciplina", "Atividades Complementares");
-	}
-
-	@Test
-	void shouldBeTakenOnlyWhenNotCompletedAndPrerequisitesAreMet() {
-		assertThat(poo().canBeTakenBy(Transcript.empty())).isFalse();
-		assertThat(poo().canBeTakenBy(Transcript.of(Set.of("CK0211"), Map.of()))).isTrue();
-		assertThat(poo().canBeTakenBy(Transcript.of(Set.of("CK0211", "CK0282"), Map.of()))).isFalse();
 	}
 
 	@Test

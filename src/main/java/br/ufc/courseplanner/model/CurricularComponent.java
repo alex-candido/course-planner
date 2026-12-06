@@ -22,8 +22,6 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Inheritance;
 import jakarta.persistence.InheritanceType;
 import jakarta.persistence.JoinColumn;
-import jakarta.persistence.JoinTable;
-import jakarta.persistence.ManyToMany;
 import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
 
@@ -48,9 +46,8 @@ import jakarta.persistence.Table;
 //
 // Referenced by:
 //  component_equivalence (component_equivalence_component_id_fkey)
-//  component_prerequisite (component_prerequisite_component_id_fkey)
-//  component_prerequisite (component_prerequisite_prerequisite_id_fkey)
 //  curriculum_component (curriculum_component_component_id_fkey)
+//  curriculum_component_prerequisite (curriculum_component_prerequisite_prerequisite_id_fkey)
 //  track_component (track_component_component_id_fkey)
 //
 // == End of Schema Information ==
@@ -72,14 +69,6 @@ public abstract class CurricularComponent extends BaseEntity {
 
 	@Column(name = "workload_hours", nullable = false)
 	protected int workloadHours;
-
-	// todas as da lista são exigidas
-	@ManyToMany
-	@JoinTable(name = "component_prerequisite",
-			joinColumns = @JoinColumn(name = "component_id"),
-			inverseJoinColumns = @JoinColumn(name = "prerequisite_id"))
-	@OrderBy("code")
-	private Set<CurricularComponent> prerequisites = new LinkedHashSet<>();
 
 	@ElementCollection
 	@CollectionTable(name = "component_equivalence", joinColumns = @JoinColumn(name = "component_id"))
@@ -107,15 +96,6 @@ public abstract class CurricularComponent extends BaseEntity {
 		return completedHours(transcript) >= workloadHours;
 	}
 
-	public boolean canBeTakenBy(Transcript transcript) {
-		return !isCompletedBy(transcript) && prerequisite().isSatisfiedBy(transcript);
-	}
-
-	public Requirement prerequisite() {
-		return prerequisites.isEmpty() ? Requirement.none()
-				: Requirement.allOf(prerequisites.stream().map(CurricularComponent::getCode).sorted().toList());
-	}
-
 	// cada alternativa substitui a cadeira; os códigos de uma alternativa são exigidos juntos
 	public Requirement equivalence() {
 		Map<Integer, List<String>> alternatives = equivalences.stream().collect(Collectors.groupingBy(
@@ -125,10 +105,6 @@ public abstract class CurricularComponent extends BaseEntity {
 
 	public boolean hasEquivalences() {
 		return !equivalences.isEmpty();
-	}
-
-	public void addPrerequisite(CurricularComponent component) {
-		prerequisites.add(component);
 	}
 
 	public void addEquivalence(int alternative, String code) {
@@ -142,6 +118,5 @@ public abstract class CurricularComponent extends BaseEntity {
 	public String getCode() { return code; }
 	public String getName() { return name; }
 	public int getWorkloadHours() { return workloadHours; }
-	public Set<CurricularComponent> getPrerequisites() { return Collections.unmodifiableSet(prerequisites); }
 	public Set<Equivalence> getEquivalences() { return Collections.unmodifiableSet(equivalences); }
 }

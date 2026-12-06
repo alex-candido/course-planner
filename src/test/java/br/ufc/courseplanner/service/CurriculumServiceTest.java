@@ -1,6 +1,7 @@
 package br.ufc.courseplanner.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.tuple;
 
 import java.util.HashSet;
 import java.util.Map;
@@ -12,6 +13,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.transaction.annotation.Transactional;
 
+import br.ufc.courseplanner.dto.CourseOption;
 import br.ufc.courseplanner.dto.ComponentView;
 import br.ufc.courseplanner.model.support.Transcript;
 import br.ufc.courseplanner.support.CleanDatabaseConfig;
@@ -27,12 +29,13 @@ class CurriculumServiceTest {
 	CurriculumService service;
 
 	@Test
-	void shouldListTheSeededCourse() {
-		assertThat(service.listCourses()).singleElement()
-				.satisfies(course -> {
-					assertThat(course.institutionAcronym()).isEqualTo("UFC");
-					assertThat(course.currentCurriculum()).isEqualTo("2024.1");
-				});
+	void shouldListTheSeededEngineerings() {
+		assertThat(service.listCourses())
+				.extracting(CourseOption::slug, CourseOption::currentCurriculum)
+				.containsExactly(
+						tuple("engenharia-de-computacao", "2024.1"),
+						tuple("engenharia-de-telecomunicacoes", "2024.1"),
+						tuple("engenharia-eletrica", "2023.1"));
 	}
 
 	@Test
@@ -50,7 +53,7 @@ class CurriculumServiceTest {
 			for (var view : term.components()) {
 				var item = curriculum.getComponents().stream()
 						.filter(i -> i.getComponent().getCode().equals(view.code())).findFirst().orElseThrow();
-				assertThat(item.getComponent().prerequisite().isSatisfiedBy(Transcript.of(done, Map.of())))
+				assertThat(item.prerequisite().isSatisfiedBy(Transcript.of(done, Map.of())))
 						.as("pré-requisitos de %s antes do semestre %d", view.code(), term.number()).isTrue();
 			}
 			term.components().forEach(view -> done.add(view.code()));

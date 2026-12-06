@@ -1,5 +1,10 @@
-# Estruturas curriculares (fonte: estrutura curricular publicada pela UFC, Eng. Comp. 2024.1).
-# mandatory_hours = disciplinas obrigatórias; activity_hours = atividades (TCC 128h, estágio 160h,
-# complementares 136h, extensão 264h); 2400 + 512 + 688 = 3600h.
+# Estruturas curriculares (fonte: estruturas curriculares publicadas pela UFC; detalhes em
+# docs/research/ufc-engineering). mandatory_hours = disciplinas obrigatórias; activity_hours = atividades
+# (TCC, estágio, complementares, extensão). mandatory + elective_min + activity = total_min:
+#   Eng. Comp. 2024.1: 2400 + 512 + 688 = 3600h
+#   Eng. Elétrica 2023.1: 2624 + 576 + 588 = 3788h
+#   Eng. de Telecomunicações 2024.1: 2128 + 768 + 704 = 3600h
 institution_slug;course_slug;code;current;total_min_hours;mandatory_hours;elective_min_hours;activity_hours;min_hours_per_term;max_hours_per_term
 ufc;engenharia-de-computacao;2024.1;true;3600;2400;512;688;128;448
+ufc;engenharia-eletrica;2023.1;true;3788;2624;576;588;192;480
+ufc;engenharia-de-telecomunicacoes;2024.1;true;3600;2128;768;704;224;640

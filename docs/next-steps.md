@@ -15,8 +15,9 @@ Atualizado em 2026-12-02. Branch de trabalho: `main`.
 | Instituição | `677f0f3` | `Institution 1 ◆ N Course` (V3); slug do curso único dentro da instituição; seed com a UFC |
 
 | Requisitos como listas | — | Pré-requisito = auto-associação de `CurricularComponent` (`component_prerequisite`); equivalência = lista de alternativas (`component_equivalence`); V4 converte bancos antigos e remove a árvore; sai o `RequirementParser`; as regras (`Requirement` e subclasses) viram classes Java em `model/support/`, montadas das listas |
+| Pré-requisito por matriz | — | O pré-requisito sai da cadeira e vai para o item da matriz (`CurriculumComponent`, V5 `curriculum_component_prerequisite`): a mesma cadeira exige coisas diferentes em cada curso (CB0707: CB0705 em Eng. Comp., TL0018 em Elétrica). A equivalência continua na cadeira |
 
-44 testes passando (`docker compose run --rm test`). Telas: só a inicial (placeholder) e `/design-system`.
+48 testes passando (`docker compose run --rm test`). Telas: só a inicial (placeholder) e `/design-system`.
 
 ## Decisões já tomadas
 
@@ -30,7 +31,7 @@ Atualizado em 2026-12-02. Branch de trabalho: `main`.
 
 ## Coleta de mais cursos
 
-Engenharia Elétrica (2023.1, completa) e Engenharia de Telecomunicações (2024.1, parcial) foram coletadas das fontes públicas da UFC, mas ainda não estão no seed. Fontes, CSVs e achados (inclusive o de pré-requisito por matriz) estão em [research/ufc-engineering/](research/ufc-engineering/README.md).
+Engenharia Elétrica (2023.1) e Engenharia de Telecomunicações (2024.1) foram coletadas das fontes públicas da UFC e estão no seed, junto com Eng. Comp. 2024.1: 3 engenharias, 259 cadeiras no catálogo, os totais de cada curso conferidos no teste do seed. Fontes, CSVs e achados (inclusive o de pré-requisito por matriz) estão em [research/ufc-engineering/](research/ufc-engineering/README.md).
 
 ## Próximos passos (em ordem)
 
@@ -90,6 +91,6 @@ Em qualquer uma: cores fixas no resultado (concluído = verde, pode cursar = des
 | 3 heranças genuínas | `CurricularComponent` → `Discipline`, `Activity`; `Requirement` → `ComponentRequirement`, `RequirementGroup` → `AllOfRequirement`, `AnyOfRequirement` (as regras de requisito agora são classes Java em `model/support/`, sem JPA) |
 | 2 abstratas/interfaces | `CurricularComponent`, `Requirement`, `RequirementGroup`, `BaseEntity` |
 | Polimorfismo | `completedHours`, `hourGroup`, `isScheduledInTerms`, `kindLabel`; `isSatisfiedBy`, `missingFor`, `describe` |
-| Associações | composição `Institution ◆ Course ◆ Curriculum ◆ CurriculumComponent`, `RequirementGroup ◆ Requirement`, `CurricularComponent ◆ Equivalence`; agregação `Track ◇ CurricularComponent`, `CurricularComponent ◇ CurricularComponent` (pré-requisitos); simples `CurriculumComponent → CurricularComponent`; dependência services ..> `Curriculum`, `Transcript` |
+| Associações | composição `Institution ◆ Course ◆ Curriculum ◆ CurriculumComponent`, `RequirementGroup ◆ Requirement`, `CurricularComponent ◆ Equivalence`; agregação `Track ◇ CurricularComponent`, `CurriculumComponent ◇ CurricularComponent` (pré-requisitos por matriz); simples `CurriculumComponent → CurricularComponent`; dependência services ..> `Curriculum`, `Transcript` |
 | public/protected/private | campos `protected` em `CurricularComponent`, construtores `protected` (JPA), campos `private` |
 | Estáticos | `CurricularComponent.HOURS_PER_CREDIT`, `Course.DEFAULT_ICON`; `Requirement.allOf`/`anyOf`, `Transcript.of` |

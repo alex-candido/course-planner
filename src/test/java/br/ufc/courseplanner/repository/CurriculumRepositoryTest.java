@@ -75,23 +75,28 @@ class CurriculumRepositoryTest {
 	}
 
 	@Test
-	void shouldPersistPrerequisitesAndEquivalencesAsLists() {
+	void shouldPersistPrerequisitesPerCurriculumAndEquivalencesAsLists() {
 		var programming = components.save(new Discipline("XX0211", "Programação", 64));
 		var calculus = components.save(new Discipline("XX0181", "Cálculo", 64));
 		var component = new Discipline("XX0300", "Com requisitos", 64);
-		component.addPrerequisite(programming);
-		component.addPrerequisite(calculus);
 		component.addEquivalence(1, "OLD01");
 		component.addEquivalence(1, "OLD02");
 		component.addEquivalence(2, "OLD03");
-		components.saveAndFlush(component);
+		components.save(component);
+		var curriculum = new Institution("inst-req", "IR", "Instituição").addCourse("curso-req", "Curso", null, null)
+				.addCurriculum("2024.1", LIMITS);
+		var item = curriculum.include(component, Nature.MANDATORY, 2);
+		item.addPrerequisite(programming);
+		item.addPrerequisite(calculus);
+		institutions.saveAndFlush(curriculum.getCourse().getInstitution());
 		em.clear();
 
-		var found = components.findByCode("XX0300").orElseThrow();
+		var found = curricula.findByCourseInstitutionSlugAndCourseSlugAndCode("inst-req", "curso-req", "2024.1")
+				.orElseThrow().getComponents().getFirst();
 		assertThat(found.prerequisite().describe()).isEqualTo("XX0181 E XX0211");
-		assertThat(found.equivalence().describe()).isEqualTo("(OLD01 E OLD02) OU OLD03");
+		assertThat(found.getComponent().equivalence().describe()).isEqualTo("(OLD01 E OLD02) OU OLD03");
 		assertThat(em.getEntityManager()
-				.createNativeQuery("select count(*) from component_prerequisite where component_id = :id")
+				.createNativeQuery("select count(*) from curriculum_component_prerequisite where curriculum_component_id = :id")
 				.setParameter("id", found.getId())
 				.getSingleResult()).isEqualTo(2L);
 	}
