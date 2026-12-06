@@ -28,6 +28,10 @@ Atualizado em 2026-12-02. Branch de trabalho: `main`.
 - **`Course`** tem `icon` (nome de ícone do Lucide) e `color`.
 - **`StudyPlan` salvo** (simulação com link curto `/s/{code}`) fica para depois.
 
+## Coleta de mais cursos
+
+Engenharia Elétrica (2023.1, completa) e Engenharia de Telecomunicações (2024.1, parcial) foram coletadas das fontes públicas da UFC, mas ainda não estão no seed. Fontes, CSVs e achados (inclusive o de pré-requisito por matriz) estão em [research/ufc-engineering/](research/ufc-engineering/README.md).
+
 ## Próximos passos (em ordem)
 
 ### 1. Identidade visual — feito (A, Rumo)

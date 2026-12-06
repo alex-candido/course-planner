@@ -1,0 +1,6 @@
+component_code;prerequisite_code;already_in_repo;repo_prerequisites_for_component
+CD0382;CD0381;yes;CD0381
+CB0707;TL0018;no;CB0705
+TI0076;TH0248;no;TI0174
+TI0076;TH0249;no;TI0174
+TI0119;TH0174;no;TI0116
