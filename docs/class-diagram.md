@@ -1,6 +1,6 @@
 # Diagrama de classes
 
-Sempre igual ao código entregue. O modelo (`br.ufc.courseplanner.model`; o que não é entidade fica em `model.support`, como o `Transcript`, o `HourGroup`, a `Equivalence` e as regras de requisito, montadas em memória a partir das listas do banco) e os services (`br.ufc.courseplanner.service`); os controllers entram quando forem criados.
+Sempre igual ao código entregue. O modelo (`br.ufc.courseplanner.model`; o que não é entidade fica em `model.support`, como o `Transcript`, o `HourGroup`, a `Equivalence` e as regras de requisito, montadas em memória a partir das listas do banco), os services (`br.ufc.courseplanner.service`) e os controllers (`br.ufc.courseplanner.controller`).
 
 ```mermaid
 classDiagram
@@ -212,8 +212,10 @@ classDiagram
     -CourseRepository courses
     -CurriculumRepository curricula
     +listCourses() List~CourseOption~
-    +find(institution, course, code) Optional~Curriculum~
-    +simulate(institution, course, code, transcript, track, maxHours) Optional~Simulation~
+    +groupedCourses() List~InstitutionGroup~
+    +page(institution, campus, course, code, transcript, track, maxHours) Optional~CurriculumPage~
+    +find(institution, campus, course, code) Optional~Curriculum~
+    +simulate(institution, campus, course, code, transcript, track, maxHours) Optional~Simulation~
   }
   class ProgressService {
     +calculate(curriculum, transcript, track) ProgressReport
@@ -245,6 +247,18 @@ classDiagram
     +of(Curriculum)$ ComponentNames
     +namesOf(codes) List~String~
   }
+  class TranscriptQuery {
+    +from(done, params)$ Transcript
+    +blankToNull(value)$ String
+  }
+  class HomeController {
+    +index(model) String
+    +designSystem() String
+  }
+  class CurriculumController {
+    +show(institution, campus, course, curriculum, done, track, maxHours, params, model) String
+    +result(institution, campus, course, curriculum, done, track, maxHours, params, request, model) String
+  }
 
   CurriculumService --> ProgressService : associação
   CurriculumService --> AvailabilityService : associação
@@ -256,9 +270,12 @@ classDiagram
   AvailabilityService ..> ComponentNames : dependência
   StudyPlanService ..> StudyPriority : dependência
   StudyPlanService ..> TermPlanner : dependência (cria)
+  HomeController ..> CurriculumService : dependência
+  CurriculumController ..> CurriculumService : dependência
+  CurriculumController ..> TranscriptQuery : dependência
 ```
 
-Os services devolvem *records* de `dto/` (`Simulation`, `ProgressReport`, `ProgressBar`, `AvailabilityReport`, `ComponentView`, `PlanResult`, `PlannedTerm`), que não aparecem no diagrama para não poluí-lo.
+Os services devolvem *records* de `dto/` (`CourseOption`, `InstitutionGroup`, `CampusGroup`, `CourseInfo`, `CurriculumPage`, `Simulation`, `ProgressReport`, `ProgressBar`, `AvailabilityReport`, `ComponentView`, `PlanResult`, `PlannedTerm`), que não aparecem no diagrama para não poluí-lo.
 
 ## Legenda
 

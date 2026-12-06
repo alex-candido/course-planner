@@ -28,6 +28,8 @@ docker compose run --rm test mvn -B test -Dtest=SchemaAnnotationTest -Dannotate=
 
 - Pacotes por camada em `br.ufc.courseplanner`: `model`, `repository`, `service`, `dto`, `controller`, `config`.
 - **`model/`**: na raiz só entidades e os enums das colunas delas; o que não é entidade fica em `model/support/` (`BaseEntity`, `Transcript`, `HourGroup`, `Equivalence`, as regras de `Requirement`). `support/` vale para qualquer camada: em `service/support/` ficam os passos que os services usam (`StudyPriority`, `TermPlanner`, `ComponentNames`), para os services ficarem curtos.
+- **Rótulo nos componentes** (como o `fb-` do gandalf, com o prefixo do produto): a raiz de cada mixin Pug tem a classe `integra-<arquivo>-<mixin>` (`components/ui.pug` + `progressBar` → `integra-ui-progress-bar`); as páginas, `integra-page-<nome>`. Elementos internos com nome curto e composto (`progress-bar-track`), estados com `is-*`. O estilo fica em `assets/components/<arquivo>.css`, aninhado sob o rótulo; o `app.tailwind.css` só tem tokens e primitivas (`card`, `badge`, `btn-*`).
+- **Layout:** `+siteHeader`, `+siteFooter`, `+container` e `+section` em `components/layout.pug`. **htmx e Alpine.js** já carregados em todas as páginas, para usar quando precisar.
 - **Nomes em inglês** no código; textos da interface em português.
 - **Enums gravados como número fixo** (como o `enum` do Rails): campo `int value` com `@EnumeratedValue` no enum e `@Enumerated(EnumType.ORDINAL)` na entidade; coluna `SMALLINT` com CHECK e comentário na migration dizendo o que cada número significa. Discriminador de herança também numérico (`INTEGER`).
 - **Sem excesso de comentários**: nada de Javadoc em tudo; comentário de uma linha só onde a regra não é óbvia.

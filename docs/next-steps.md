@@ -1,6 +1,6 @@
 # Estado do projeto e próximos passos
 
-Atualizado em 2026-12-02. Branch de trabalho: `main`.
+Atualizado em 2026-12-06. Branch de trabalho: `main`.
 
 ## O que já está pronto
 
@@ -11,14 +11,15 @@ Atualizado em 2026-12-02. Branch de trabalho: `main`.
 | Seed | `b15485f` | Matriz de Eng. Comp. 2024.1 em CSV (115 cadeiras, 44 obrigatórias, 71 optativas) e 4 trilhas sugeridas |
 | Services | `e86487d` | Progresso, o que posso cursar, plano semestre a semestre; `CurriculumService.simulate` junta tudo |
 | Requisitos + annotate | `2dc0ead` | Pré-requisitos e equivalências como árvore no banco (tabela `requirement`, V2); schema no topo de cada `@Entity`; código sem excesso de comentários |
-| Design system | `c0231e6` | Identidade **Rumo** aplicada (tokens no Tailwind, logo, mixins de progresso e situação); página `/design-system` |
+| Design system | `c0231e6` | Base da identidade visual (tokens no Tailwind, logo, mixins de progresso e situação); a marca atual é **Integra**. Página `/design-system` |
 | Instituição | `677f0f3` | `Institution 1 ◆ N Course` (V3); slug do curso único dentro da instituição; seed com a UFC |
-
 | Requisitos como listas | — | Pré-requisito = auto-associação de `CurricularComponent` (`component_prerequisite`); equivalência = lista de alternativas (`component_equivalence`); V4 converte bancos antigos e remove a árvore; sai o `RequirementParser`; as regras (`Requirement` e subclasses) viram classes Java em `model/support/`, montadas das listas |
 | Pré-requisito por matriz | — | O pré-requisito sai da cadeira e vai para o item da matriz (`CurriculumComponent`, V5 `curriculum_component_prerequisite`): a mesma cadeira exige coisas diferentes em cada curso (CB0707: CB0705 em Eng. Comp., TL0018 em Elétrica). A equivalência continua na cadeira |
 | Campus e catálogo por instituição | — | `Institution ◆ Campus ◆ Course` (V6): o campus, como na API do SISU (`co_campus`, `no_campus`, município), e o slug do curso é único dentro do campus (Medicina em Fortaleza e em Sobral). O catálogo de cadeiras passa a ser da instituição, com o código único por instituição (UFC e UFRJ podem repetir códigos) |
+| As 3 telas | — | Início com cards por instituição/campus; matriz por semestre com checkboxes, optativas, atividades, trilha e horas por semestre; resultado com progresso, disponibilidade e plano. `HomeController`, `CurriculumController`, `CurriculumPage` e mixins Pug |
+| Campus, curso e trilhas | — | V7: campus é o espaço físico (Campus do Pici, Fortaleza/CE) e não o município; o curso ganha grau, modalidade e turno; a matriz ganha duração mínima/padrão/máxima em semestres. Trilhas sugeridas para os três cursos |
 
-48 testes passando (`docker compose run --rm test`). Telas: só a inicial (placeholder) e `/design-system`.
+60 testes passando (`docker compose run --rm test`). Telas: início, marcar o que cursei, resultado e `/design-system`.
 
 ## Decisões já tomadas
 
@@ -34,17 +35,17 @@ Atualizado em 2026-12-02. Branch de trabalho: `main`.
 
 Engenharia Elétrica (2023.1) e Engenharia de Telecomunicações (2024.1) foram coletadas das fontes públicas da UFC e estão no seed, junto com Eng. Comp. 2024.1: 3 engenharias, 259 cadeiras no catálogo, os totais de cada curso conferidos no teste do seed. Fontes, CSVs e achados (inclusive o de pré-requisito por matriz) estão em [research/ufc-engineering/](research/ufc-engineering/README.md).
 
-## Próximos passos (em ordem)
+## Etapas (em ordem)
 
-### 1. Identidade visual — feito (A, Rumo)
+### 1. Identidade visual — feito (Integra)
 
-Escolhida a **A** e implementada em `/design-system`. Falta só o ícone do curso (Lucide) no card, que entra com a tela inicial.
+A identidade aplicada é **Integra**: símbolo de rota, azul-petróleo, laranja e verde, com Space Grotesk + Inter. A página `/design-system` reúne tokens, logo, tipografia e componentes. A documentação anterior chamava essa direção de "Rumo". Falta só o ícone do curso (Lucide) no card.
 
 **Resolvido (V6):** o código da cadeira é único por instituição, então outra universidade pode repetir códigos.
 
-Direções que estavam em discussão:
+Direções consideradas:
 
-| | A) Rumo | B) Integra | C) Grade |
+| | Rota (aplicada) | "I" segmentado | Grade |
 |---|---|---|---|
 | Ideia | o caminho até a formatura | a integralização do curso | a grade que se vai marcando |
 | Símbolo | rota com 3 marcos, o último maior | barra segmentada formando um "I" | grade 3×3 com casas marcadas |
@@ -53,17 +54,20 @@ Direções que estavam em discussão:
 
 Em qualquer uma: cores fixas no resultado (concluído = verde, pode cursar = destaque, bloqueado = cinza, trilha = selo na cor do curso) e uma página `/design-system` com logo, paleta, tipografia e componentes.
 
-### 2. As 3 telas (controller + Pug + Tailwind)
+### 2. As 3 telas — implementadas (em revisão)
 
 | Rota | Tela | Conteúdo |
 |---|---|---|
-| `GET /` | Início | Cards dos cursos agrupados por instituição (ícone + cor) e escolha da estrutura curricular (a vigente pré-selecionada) |
-| `GET /{instituição}/{curso}/{estrutura}` | Marcar o que cursei | Matriz por semestre com checkbox nas disciplinas, campo de horas nas atividades, optativas, select de trilha e de horas por semestre |
-| `GET /{instituição}/{curso}/{estrutura}/result?done=...&hours=...&track=...&maxHours=...` | Resultado | Barras de progresso, "pode cursar agora" (com o que falta nas bloqueadas) e o plano semestre a semestre |
+| `GET /` | Início | Cards dos cursos agrupados por instituição/campus e escolha da estrutura curricular (a vigente pré-selecionada) |
+| `GET /{instituição}/{campus}/{curso}/{estrutura}` | Marcar o que cursei | Matriz por semestre com checkbox nas disciplinas, campo de horas nas atividades, optativas, select de trilha e de horas por semestre |
+| `GET /{instituição}/{campus}/{curso}/{estrutura}/result?done=...&h.CÓDIGO=...&track=...&maxHours=...` | Resultado | Barras de progresso, "pode cursar agora" (com o que falta nas bloqueadas) e o plano semestre a semestre |
 
-- Tudo vem de `CurriculumService.listCourses()` e `CurriculumService.simulate(...)`.
+- Tudo vem de `CurriculumService.listCourses()`, `groupedCourses()`, `page(...)` e `simulate(...)`.
 - O resultado na URL permite salvar nos favoritos e compartilhar.
-- Criar um controller por recurso (`HomeController`, `CurriculumController`) e mixins Pug reutilizáveis em `templates/components/`.
+- `HomeController` e `CurriculumController` existem; os mixins reutilizáveis ficam em `templates/components/`.
+- Cada curso tem uma ficha no card e no cabeçalho (grau, turno, carga horária, duração e campus com cidade/UF).
+- A matriz e o resultado usam acordeões (`details`) para não despejar 115 itens de uma vez.
+- Falta o ícone do curso (Lucide) no card e uma revisão de acessibilidade da matriz.
 
 ### 3. Refatoração geral (pedida)
 
