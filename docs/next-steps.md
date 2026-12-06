@@ -11,10 +11,12 @@ Atualizado em 2026-12-02. Branch de trabalho: `main`.
 | Seed | `b15485f` | Matriz de Eng. Comp. 2024.1 em CSV (115 cadeiras, 44 obrigatórias, 71 optativas) e 4 trilhas sugeridas |
 | Services | `e86487d` | Progresso, o que posso cursar, plano semestre a semestre; `CurriculumService.simulate` junta tudo |
 | Requisitos + annotate | `2dc0ead` | Pré-requisitos e equivalências como árvore no banco (tabela `requirement`, V2); schema no topo de cada `@Entity`; código sem excesso de comentários |
-| Design system | — | Identidade **Rumo** aplicada (tokens no Tailwind, logo, mixins de progresso e situação); página `/design-system` |
-| Instituição | — | `Institution 1 ◆ N Course` (V3); slug do curso único dentro da instituição; seed com a UFC |
+| Design system | `c0231e6` | Identidade **Rumo** aplicada (tokens no Tailwind, logo, mixins de progresso e situação); página `/design-system` |
+| Instituição | `677f0f3` | `Institution 1 ◆ N Course` (V3); slug do curso único dentro da instituição; seed com a UFC |
 
-45 testes passando (`docker compose run --rm test`). Telas: só a inicial (placeholder) e `/design-system`.
+| Requisitos como listas | — | Pré-requisito = auto-associação de `CurricularComponent` (`component_prerequisite`); equivalência = lista de alternativas (`component_equivalence`); V4 converte bancos antigos e remove a árvore; sai o `RequirementParser`; as regras (`Requirement` e subclasses) viram classes Java em `model/support/`, montadas das listas |
+
+44 testes passando (`docker compose run --rm test`). Telas: só a inicial (placeholder) e `/design-system`.
 
 ## Decisões já tomadas
 
@@ -81,9 +83,9 @@ Em qualquer uma: cores fixas no resultado (concluído = verde, pode cursar = des
 | Critério | Onde |
 |---|---|
 | 7+ classes | ~30 classes (model, services, dto) |
-| 3 heranças genuínas | `CurricularComponent` → `Discipline`, `Activity`; `Requirement` → `ComponentRequirement`, `RequirementGroup` → `AllOfRequirement`, `AnyOfRequirement` |
+| 3 heranças genuínas | `CurricularComponent` → `Discipline`, `Activity`; `Requirement` → `ComponentRequirement`, `RequirementGroup` → `AllOfRequirement`, `AnyOfRequirement` (as regras de requisito agora são classes Java em `model/support/`, sem JPA) |
 | 2 abstratas/interfaces | `CurricularComponent`, `Requirement`, `RequirementGroup`, `BaseEntity` |
 | Polimorfismo | `completedHours`, `hourGroup`, `isScheduledInTerms`, `kindLabel`; `isSatisfiedBy`, `missingFor`, `describe` |
-| Associações | composição `Institution ◆ Course ◆ Curriculum ◆ CurriculumComponent`, `RequirementGroup ◆ Requirement`; agregação `Track ◇ CurricularComponent`; simples `CurriculumComponent → CurricularComponent`; dependência services ..> `Curriculum`, `Transcript` |
+| Associações | composição `Institution ◆ Course ◆ Curriculum ◆ CurriculumComponent`, `RequirementGroup ◆ Requirement`, `CurricularComponent ◆ Equivalence`; agregação `Track ◇ CurricularComponent`, `CurricularComponent ◇ CurricularComponent` (pré-requisitos); simples `CurriculumComponent → CurricularComponent`; dependência services ..> `Curriculum`, `Transcript` |
 | public/protected/private | campos `protected` em `CurricularComponent`, construtores `protected` (JPA), campos `private` |
-| Estáticos | `CurricularComponent.HOURS_PER_CREDIT`, `Course.DEFAULT_ICON`; `Requirement.parse`, `Transcript.of` |
+| Estáticos | `CurricularComponent.HOURS_PER_CREDIT`, `Course.DEFAULT_ICON`; `Requirement.allOf`/`anyOf`, `Transcript.of` |

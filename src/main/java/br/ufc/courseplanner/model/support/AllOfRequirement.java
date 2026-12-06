@@ -1,17 +1,8 @@
-package br.ufc.courseplanner.model;
+package br.ufc.courseplanner.model.support;
 
 import java.util.List;
 
-import br.ufc.courseplanner.model.support.Transcript;
-import jakarta.persistence.DiscriminatorValue;
-import jakarta.persistence.Entity;
-
-@Entity
-@DiscriminatorValue(Requirement.ALL_OF)
 public class AllOfRequirement extends RequirementGroup {
-	protected AllOfRequirement() {
-	}
-
 	public AllOfRequirement(List<Requirement> children) {
 		super(children);
 	}

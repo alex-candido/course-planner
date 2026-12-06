@@ -1,6 +1,6 @@
 # Diagrama de classes
 
-Sempre igual ao código entregue. O modelo (`br.ufc.courseplanner.model`; o que não é entidade fica em `model.support`, como o `Transcript`, o `HourGroup` e o `RequirementParser`, usado só pelo seed) e os services (`br.ufc.courseplanner.service`); os controllers entram quando forem criados.
+Sempre igual ao código entregue. O modelo (`br.ufc.courseplanner.model`; o que não é entidade fica em `model.support`, como o `Transcript`, o `HourGroup`, a `Equivalence` e as regras de requisito, montadas em memória a partir das listas do banco) e os services (`br.ufc.courseplanner.service`); os controllers entram quando forem criados.
 
 ```mermaid
 classDiagram
@@ -57,8 +57,8 @@ classDiagram
     #String code
     #String name
     #int workloadHours
-    -Requirement prerequisite
-    -Requirement equivalence
+    -Set~CurricularComponent~ prerequisites
+    -Set~Equivalence~ equivalences
     +completedHours(Transcript)* int
     +kindLabel()* String
     +isScheduledInTerms()* bool
@@ -67,6 +67,8 @@ classDiagram
     +canBeTakenBy(Transcript) bool
     +prerequisite() Requirement
     +equivalence() Requirement
+    +addPrerequisite(CurricularComponent)
+    +addEquivalence(alternative, code)
     +credits() int
   }
 
@@ -131,17 +133,20 @@ classDiagram
     +withPassed(codes) Transcript
   }
 
+  class Equivalence {
+    <<record>>
+    alternative
+    code
+  }
+
   class Requirement {
     <<abstract>>
-    +String COMPONENT$
-    +String ALL_OF$
-    +String ANY_OF$
-    -RequirementGroup parent
     +isSatisfiedBy(Transcript)* bool
     +missingFor(Transcript)* List~String~
     +describe()* String
-    +parse(expression)$ Requirement
     +none()$ Requirement
+    +allOf(codes)$ Requirement
+    +anyOf(alternatives)$ Requirement
   }
 
   class RequirementGroup {
@@ -168,7 +173,6 @@ classDiagram
   BaseEntity <|-- Track
   CurricularComponent <|-- Discipline
   CurricularComponent <|-- Activity
-  BaseEntity <|-- Requirement
   Requirement <|-- ComponentRequirement
   Requirement <|-- RequirementGroup
   RequirementGroup <|-- AllOfRequirement
@@ -184,8 +188,9 @@ classDiagram
   Activity --> ActivityType
   Track "*" o-- "*" CurricularComponent : agregação
   RequirementGroup "1" *-- "*" Requirement : composição (filhos)
-  CurricularComponent "1" *-- "0..1" Requirement : composição (pré-requisito)
-  CurricularComponent "1" *-- "0..1" Requirement : composição (equivalência)
+  CurricularComponent "*" o-- "*" CurricularComponent : agregação (pré-requisitos)
+  CurricularComponent "1" *-- "*" Equivalence : composição (equivalências)
+  CurricularComponent ..> Requirement : dependência (cria)
   CurricularComponent ..> Transcript : dependência
   Requirement ..> Transcript : dependência
   CurricularComponent ..> HourGroup : dependência

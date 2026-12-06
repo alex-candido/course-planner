@@ -13,7 +13,6 @@ import org.springframework.boot.jpa.test.autoconfigure.TestEntityManager;
 import org.springframework.dao.DataIntegrityViolationException;
 
 import br.ufc.courseplanner.model.Activity;
-import br.ufc.courseplanner.model.AnyOfRequirement;
 import br.ufc.courseplanner.model.ActivityType;
 import br.ufc.courseplanner.model.Course;
 import br.ufc.courseplanner.model.CurricularComponent;
@@ -76,19 +75,25 @@ class CurriculumRepositoryTest {
 	}
 
 	@Test
-	void shouldPersistTheRequirementTree() {
+	void shouldPersistPrerequisitesAndEquivalencesAsLists() {
+		var programming = components.save(new Discipline("XX0211", "Programação", 64));
+		var calculus = components.save(new Discipline("XX0181", "Cálculo", 64));
 		var component = new Discipline("XX0300", "Com requisitos", 64);
-		component.setRequirements("( XX0211 E XX0181 ) OU XX0112", "( OLD01 )");
+		component.addPrerequisite(programming);
+		component.addPrerequisite(calculus);
+		component.addEquivalence(1, "OLD01");
+		component.addEquivalence(1, "OLD02");
+		component.addEquivalence(2, "OLD03");
 		components.saveAndFlush(component);
 		em.clear();
 
 		var found = components.findByCode("XX0300").orElseThrow();
-		assertThat(found.prerequisite()).isInstanceOf(AnyOfRequirement.class);
-		assertThat(found.prerequisite().describe()).isEqualTo("(XX0211 E XX0181) OU XX0112");
-		assertThat(found.equivalence().describe()).isEqualTo("OLD01");
+		assertThat(found.prerequisite().describe()).isEqualTo("XX0181 E XX0211");
+		assertThat(found.equivalence().describe()).isEqualTo("(OLD01 E OLD02) OU OLD03");
 		assertThat(em.getEntityManager()
-				.createNativeQuery("select count(*) from requirement where kind = 0 and code like 'XX0%'")
-				.getSingleResult()).isEqualTo(3L);
+				.createNativeQuery("select count(*) from component_prerequisite where component_id = :id")
+				.setParameter("id", found.getId())
+				.getSingleResult()).isEqualTo(2L);
 	}
 
 	@Test

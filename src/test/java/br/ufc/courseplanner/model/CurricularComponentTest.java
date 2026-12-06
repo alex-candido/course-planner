@@ -12,7 +12,11 @@ import org.junit.jupiter.api.Test;
 class CurricularComponentTest {
 	static Discipline poo() {
 		var poo = new Discipline("CK0282", "Programação Orientada a Objetos", 64);
-		poo.setRequirements("( CK0211 )", "( TI0142 OU CK0112 OU CK0235 OU SMD0017 )");
+		poo.addPrerequisite(new Discipline("CK0211", "Fundamentos de Programação", 64));
+		int alternative = 1;
+		for (String code : List.of("TI0142", "CK0112", "CK0235", "SMD0017")) {
+			poo.addEquivalence(alternative++, code);
+		}
 		return poo;
 	}
 

@@ -22,20 +22,25 @@ public final class SampleCurriculum {
 		var course = new Institution("exemplo", "EX", "Universidade Exemplo").addCourse("curso-exemplo", "Curso Exemplo", "cpu", null);
 		curriculum = course.addCurriculum("2024.1",
 				new Curriculum.HourLimits(548, 256, 128, 164, 64, 192));
-		mandatory(discipline("A1", null, null), 1);
-		mandatory(discipline("A2", null, null), 1);
-		var b1 = discipline("B1", "( A1 )", null);
+		var a1 = discipline("A1");
+		var a2 = discipline("A2");
+		mandatory(a1, 1);
+		mandatory(a2, 1);
+		var b1 = discipline("B1", a1);
 		mandatory(b1, 2);
-		mandatory(discipline("B2", "( A1 E A2 )", "( OLD1 )"), 2);
+		var b2 = discipline("B2", a1, a2);
+		b2.addEquivalence(1, "OLD1");
+		mandatory(b2, 2);
 		var tcc = new Activity("T1", "TCC", 64, ActivityType.FINAL_PROJECT);
-		tcc.setRequirements("( B1 E B2 )", null);
+		tcc.addPrerequisite(b1);
+		tcc.addPrerequisite(b2);
 		mandatory(tcc, 3);
 		mandatory(new Activity("C1", "Complementares", 100, ActivityType.COMPLEMENTARY), 3);
-		var e1 = discipline("E1", null, null);
-		var e2 = discipline("E2", "( B1 )", null);
+		var e1 = discipline("E1");
+		var e2 = discipline("E2", b1);
 		curriculum.include(e1, Nature.ELECTIVE, null);
 		curriculum.include(e2, Nature.ELECTIVE, null);
-		curriculum.include(discipline("E3", null, null), Nature.ELECTIVE, null);
+		curriculum.include(discipline("E3"), Nature.ELECTIVE, null);
 		hardware = curriculum.addTrack("hw", "Hardware", null);
 		hardware.add(e1);
 		hardware.add(e2);
@@ -53,9 +58,11 @@ public final class SampleCurriculum {
 		return transcript(Set.of(codes), Map.of());
 	}
 
-	private static Discipline discipline(String code, String prerequisites, String equivalences) {
+	private static Discipline discipline(String code, CurricularComponent... prerequisites) {
 		var discipline = new Discipline(code, "Disciplina " + code, 64);
-		discipline.setRequirements(prerequisites, equivalences);
+		for (var prerequisite : prerequisites) {
+			discipline.addPrerequisite(prerequisite);
+		}
 		return discipline;
 	}
 

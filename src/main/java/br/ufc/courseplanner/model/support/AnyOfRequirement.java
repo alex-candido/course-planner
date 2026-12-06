@@ -1,18 +1,9 @@
-package br.ufc.courseplanner.model;
+package br.ufc.courseplanner.model.support;
 
 import java.util.Comparator;
 import java.util.List;
 
-import br.ufc.courseplanner.model.support.Transcript;
-import jakarta.persistence.DiscriminatorValue;
-import jakarta.persistence.Entity;
-
-@Entity
-@DiscriminatorValue(Requirement.ANY_OF)
 public class AnyOfRequirement extends RequirementGroup {
-	protected AnyOfRequirement() {
-	}
-
 	public AnyOfRequirement(List<Requirement> children) {
 		super(children);
 	}
@@ -22,6 +13,7 @@ public class AnyOfRequirement extends RequirementGroup {
 		return getChildren().stream().anyMatch(child -> child.isSatisfiedBy(transcript));
 	}
 
+	// a alternativa que falta menos
 	@Override
 	public List<String> missingFor(Transcript transcript) {
 		if (isSatisfiedBy(transcript)) {

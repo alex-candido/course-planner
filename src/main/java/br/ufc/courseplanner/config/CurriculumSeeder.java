@@ -51,11 +51,14 @@ public class CurriculumSeeder implements ApplicationRunner {
 			return;
 		}
 		Map<String, CurricularComponent> catalog = seedComponents();
+		seedPrerequisites(catalog);
+		seedEquivalences(catalog);
 		Map<String, Institution> institutionsBySlug = seedInstitutions();
 		Map<String, Course> coursesByKey = seedCourses(institutionsBySlug);
 		Map<String, Curriculum> curricula = seedCurricula(coursesByKey);
 		seedCurriculumItems(curricula, catalog);
 		seedTracks(curricula, catalog);
+		components.saveAll(catalog.values());
 		institutions.saveAll(institutionsBySlug.values());
 		log.info("CurriculumSeeder: {} cadeiras, {} instituições, {} cursos e {} estruturas curriculares carregados",
 				catalog.size(), institutionsBySlug.size(), coursesByKey.size(), curricula.size());
@@ -71,10 +74,23 @@ public class CurriculumSeeder implements ApplicationRunner {
 				case "ACTIVITY" -> new Activity(code, row.get("name"), hours, ActivityType.valueOf(row.get("activity_type")));
 				default -> throw new IllegalStateException("components.csv: kind desconhecido em " + code);
 			};
-			component.setRequirements(row.get("prerequisites"), row.get("equivalences"));
-			catalog.put(code, components.save(component));
+			catalog.put(code, component);
 		}
 		return catalog;
+	}
+
+	private void seedPrerequisites(Map<String, CurricularComponent> catalog) {
+		for (var row : CsvFile.read("seed/prerequisites.csv")) {
+			var component = required(catalog, row.get("component_code"), "prerequisites.csv: cadeira");
+			component.addPrerequisite(required(catalog, row.get("prerequisite_code"), "prerequisites.csv: pré-requisito"));
+		}
+	}
+
+	private void seedEquivalences(Map<String, CurricularComponent> catalog) {
+		for (var row : CsvFile.read("seed/equivalences.csv")) {
+			var component = required(catalog, row.get("component_code"), "equivalences.csv: cadeira");
+			component.addEquivalence(Integer.parseInt(row.get("alternative")), row.get("code"));
+		}
 	}
 
 	private Map<String, Institution> seedInstitutions() {

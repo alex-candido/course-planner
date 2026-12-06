@@ -70,6 +70,15 @@ class CurriculumSeederTest {
 	}
 
 	@Test
+	void shouldLoadPrerequisitesAndEquivalencesFromTheLists() {
+		var components = engComp().getComponents().stream().map(CurriculumComponent::getComponent)
+				.collect(Collectors.toMap(CurricularComponent::getCode, component -> component));
+		assertThat(components.get("CB0705").prerequisite().describe()).isEqualTo("CB0704");
+		assertThat(components.get("TK0294").equivalence().describe()).isEqualTo("TK0134 E TK0143");
+		assertThat(components.get("CB0704").equivalence().describe()).contains(" OU ");
+	}
+
+	@Test
 	void shouldLoadTheSuggestedTracks() {
 		var curriculum = engComp();
 

@@ -1,30 +1,12 @@
-package br.ufc.courseplanner.model;
+package br.ufc.courseplanner.model.support;
 
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Entity;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.OrderBy;
-
-@Entity
 public abstract class RequirementGroup extends Requirement {
-	@OneToMany(mappedBy = "parent", cascade = CascadeType.ALL, orphanRemoval = true)
-	@OrderBy("id")
-	private List<Requirement> children = new ArrayList<>();
-
-	protected RequirementGroup() {
-	}
+	private final List<Requirement> children;
 
 	protected RequirementGroup(List<Requirement> children) {
-		children.forEach(this::add);
-	}
-
-	private void add(Requirement child) {
-		child.attachTo(this);
-		children.add(child);
+		this.children = List.copyOf(children);
 	}
 
 	protected abstract String connector();
@@ -40,6 +22,6 @@ public abstract class RequirementGroup extends Requirement {
 	}
 
 	public List<Requirement> getChildren() {
-		return Collections.unmodifiableList(children);
+		return children;
 	}
 }

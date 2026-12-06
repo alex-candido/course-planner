@@ -1,20 +1,9 @@
-package br.ufc.courseplanner.model;
+package br.ufc.courseplanner.model.support;
 
 import java.util.List;
 
-import br.ufc.courseplanner.model.support.Transcript;
-import jakarta.persistence.Column;
-import jakarta.persistence.DiscriminatorValue;
-import jakarta.persistence.Entity;
-
-@Entity
-@DiscriminatorValue(Requirement.COMPONENT)
 public class ComponentRequirement extends Requirement {
-	@Column(name = "code")
-	private String code;
-
-	protected ComponentRequirement() {
-	}
+	private final String code;
 
 	public ComponentRequirement(String code) {
 		this.code = code;
