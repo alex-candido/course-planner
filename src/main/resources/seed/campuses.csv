@@ -1,4 +1,5 @@
-# Campi: onde a instituição oferece os cursos, como o campus da API do SISU (nome e município).
-# Na UFC, é a coluna "Sede" da lista de cursos do SIGAA.
-institution_slug;slug;name;city
-ufc;fortaleza;Fortaleza;Fortaleza
+# Campi: onde a instituição oferece os cursos. O campus é o espaço físico (ex.: Pici), não o município;
+# city/state são o município e a UF. Na UFC, o nome do campus vem da página "Onde estamos"/PPC — a coluna
+# "Sede" do SIGAA é o município, não o campus.
+institution_slug;slug;name;city;state;country
+ufc;pici;Campus do Pici;Fortaleza;CE;BR

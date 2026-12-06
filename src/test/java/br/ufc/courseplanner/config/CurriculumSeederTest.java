@@ -33,7 +33,7 @@ class CurriculumSeederTest {
 	CourseRepository courses;
 
 	Curriculum current(String courseSlug) {
-		return courses.findByCampusInstitutionSlugAndCampusSlugAndSlug("ufc", "fortaleza", courseSlug).orElseThrow().currentCurriculum().orElseThrow();
+		return courses.findByCampusInstitutionSlugAndCampusSlugAndSlug("ufc", "pici", courseSlug).orElseThrow().currentCurriculum().orElseThrow();
 	}
 
 	Curriculum engComp() {
@@ -108,6 +108,36 @@ class CurriculumSeederTest {
 				.containsExactlyInAnyOrder("hardware", "software", "redes", "ia-dados");
 		assertThat(curriculum.findTrack("hardware").orElseThrow().getComponents())
 				.extracting(CurricularComponent::getCode).contains("TI0148");
+	}
+
+	@Test
+	void shouldGiveEveryCourseAtLeastOneTrack() {
+		for (var course : courses.findAll()) {
+			for (var curriculum : course.getCurricula()) {
+				assertThat(curriculum.getTracks())
+						.as("trilhas de " + course.getSlug() + " " + curriculum.getCode())
+						.isNotEmpty();
+			}
+		}
+	}
+
+	@ParameterizedTest
+	@CsvSource({
+			"engenharia-de-computacao, hardware software redes ia-dados",
+			"engenharia-eletrica, sistemas-de-energia energias-renovaveis controle-e-automacao eletronica-e-sinais",
+			"engenharia-de-telecomunicacoes, redes comunicacoes fotonica sinais-e-ia gestao-e-inovacao" })
+	void shouldLoadTheSuggestedTracksOfEachCourse(String courseSlug, String trackSlugs) {
+		var curriculum = current(courseSlug);
+		var expected = Set.of(trackSlugs.split(" "));
+
+		assertThat(curriculum.getTracks()).extracting(Track::getSlug).containsExactlyInAnyOrderElementsOf(expected);
+		var codes = curriculum.getComponents().stream()
+				.map(item -> item.getComponent().getCode()).collect(Collectors.toSet());
+		for (var track : curriculum.getTracks()) {
+			assertThat(track.getComponents()).as("trilha " + track.getSlug()).isNotEmpty();
+			assertThat(track.getComponents()).as("cadeiras da trilha " + track.getSlug())
+					.extracting(CurricularComponent::getCode).isSubsetOf(codes);
+		}
 	}
 
 	private static int mandatoryHours(Curriculum curriculum, Class<? extends CurricularComponent> kind) {

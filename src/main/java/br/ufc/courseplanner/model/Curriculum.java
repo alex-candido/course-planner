@@ -32,6 +32,9 @@ import jakarta.persistence.Table;
 //  activity_hours      integer                not null
 //  min_hours_per_term  integer                not null
 //  max_hours_per_term  integer                not null
+//  min_semesters       integer                not null, default 10
+//  max_semesters       integer                not null, default 15
+//  standard_semesters  integer                not null, default 10
 //
 // Indexes:
 //  curriculum_pkey: UNIQUE btree (id)
@@ -42,6 +45,7 @@ import jakarta.persistence.Table;
 //
 // Checks:
 //  ck_curriculum_hours: CHECK (((total_min_hours > 0) AND (mandatory_hours >= 0) AND (elective_min_hours >= 0) AND (activity_hours >= 0)))
+//  ck_curriculum_semesters: CHECK (((min_semesters > 0) AND (max_semesters >= min_semesters) AND ((standard_semesters >= min_semesters) AND (standard_semesters <= max_semesters))))
 //  ck_curriculum_term_hours: CHECK (((min_hours_per_term > 0) AND (max_hours_per_term >= min_hours_per_term)))
 //
 // Referenced by:
@@ -65,6 +69,15 @@ public class Curriculum extends BaseEntity {
 	@Embedded
 	private HourLimits limits;
 
+	@Column(nullable = false)
+	private int minSemesters;
+
+	@Column(nullable = false)
+	private int maxSemesters;
+
+	@Column(nullable = false)
+	private int standardSemesters;
+
 	@OneToMany(mappedBy = "curriculum", cascade = CascadeType.ALL, orphanRemoval = true)
 	private List<CurriculumComponent> components = new ArrayList<>();
 
@@ -74,10 +87,14 @@ public class Curriculum extends BaseEntity {
 	protected Curriculum() {
 	}
 
-	Curriculum(Course course, String code, HourLimits limits) {
+	Curriculum(Course course, String code, HourLimits limits, int minSemesters, int maxSemesters,
+			int standardSemesters) {
 		this.course = course;
 		this.code = code;
 		this.limits = limits;
+		this.minSemesters = minSemesters;
+		this.maxSemesters = maxSemesters;
+		this.standardSemesters = standardSemesters;
 	}
 
 	public CurriculumComponent include(CurricularComponent component, Nature nature, Integer suggestedTerm) {
@@ -117,6 +134,9 @@ public class Curriculum extends BaseEntity {
 	public String getCode() { return code; }
 	public boolean isCurrent() { return current; }
 	public HourLimits getLimits() { return limits; }
+	public int getMinSemesters() { return minSemesters; }
+	public int getMaxSemesters() { return maxSemesters; }
+	public int getStandardSemesters() { return standardSemesters; }
 	public List<CurriculumComponent> getComponents() { return Collections.unmodifiableList(components); }
 	public List<Track> getTracks() { return Collections.unmodifiableList(tracks); }
 

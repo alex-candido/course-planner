@@ -24,6 +24,8 @@ import jakarta.persistence.Table;
 //  slug            character varying(40)   not null
 //  name            character varying(100)  not null
 //  city            character varying(100)  not null
+//  state           character varying(2)    not null, default 'CE'::character varying
+//  country         character varying(2)    not null, default 'BR'::character varying
 //
 // Indexes:
 //  campus_pkey: UNIQUE btree (id)
@@ -33,13 +35,15 @@ import jakarta.persistence.Table;
 //  campus_institution_id_fkey: FOREIGN KEY (institution_id) REFERENCES institution(id)
 //
 // Checks:
+//  ck_campus_country: CHECK (((country)::text ~ '^[A-Z]{2}$'::text))
 //  ck_campus_slug: CHECK (((slug)::text ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text))
+//  ck_campus_state: CHECK (((state)::text ~ '^[A-Z]{2}$'::text))
 //
 // Referenced by:
 //  course (course_campus_id_fkey)
 //
 // == End of Schema Information ==
-/** Onde a instituição oferece o curso (como o campus da API do SISU: nome e município). */
+/** Onde a instituição oferece o curso (como o campus da API do SISU: nome, município e UF). */
 @Entity
 @Table(name = "campus")
 public class Campus extends BaseEntity {
@@ -56,6 +60,11 @@ public class Campus extends BaseEntity {
 	@Column(nullable = false)
 	private String city;
 
+	@Column(nullable = false, length = 2)
+	private String state;
+
+	@Column(nullable = false, length = 2)
+	private String country;
 
 	@OneToMany(mappedBy = "campus", cascade = CascadeType.ALL, orphanRemoval = true)
 	@OrderBy("name")
@@ -64,15 +73,22 @@ public class Campus extends BaseEntity {
 	protected Campus() {
 	}
 
-	Campus(Institution institution, String slug, String name, String city) {
+	Campus(Institution institution, String slug, String name, String city, String state, String country) {
 		this.institution = institution;
 		this.slug = slug;
 		this.name = name;
 		this.city = city;
+		this.state = state;
+		this.country = country;
 	}
 
 	public Course addCourse(String slug, String name, String icon, String color) {
-		var course = new Course(this, slug, name, icon, color);
+		return addCourse(slug, name, icon, color, Degree.BACHELOR, Modality.IN_PERSON, Shift.FULL_TIME);
+	}
+
+	public Course addCourse(String slug, String name, String icon, String color, Degree degree, Modality modality,
+			Shift shift) {
+		var course = new Course(this, slug, name, icon, color, degree, modality, shift);
 		courses.add(course);
 		return course;
 	}
@@ -81,5 +97,7 @@ public class Campus extends BaseEntity {
 	public String getSlug() { return slug; }
 	public String getName() { return name; }
 	public String getCity() { return city; }
+	public String getState() { return state; }
+	public String getCountry() { return country; }
 	public List<Course> getCourses() { return Collections.unmodifiableList(courses); }
 }

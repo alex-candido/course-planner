@@ -18,9 +18,12 @@ import br.ufc.courseplanner.model.Course;
 import br.ufc.courseplanner.model.CurricularComponent;
 import br.ufc.courseplanner.model.Curriculum;
 import br.ufc.courseplanner.model.CurriculumComponent;
+import br.ufc.courseplanner.model.Degree;
 import br.ufc.courseplanner.model.Discipline;
 import br.ufc.courseplanner.model.Institution;
+import br.ufc.courseplanner.model.Modality;
 import br.ufc.courseplanner.model.Nature;
+import br.ufc.courseplanner.model.Shift;
 import br.ufc.courseplanner.repository.CourseRepository;
 import br.ufc.courseplanner.repository.CurricularComponentRepository;
 import br.ufc.courseplanner.repository.InstitutionRepository;
@@ -65,7 +68,7 @@ public class CurriculumSeeder implements ApplicationRunner {
 		Map<String, CurriculumComponent> items = seedCurriculumItems(curricula, catalog);
 		seedPrerequisites(items, catalog);
 		seedTracks(curricula, catalog);
-		log.info("CurriculumSeeder: {} instituições, {} locais de oferta, {} cadeiras, {} cursos e {} estruturas curriculares",
+		log.info("CurriculumSeeder: {} instituições, {} campi, {} cadeiras, {} cursos e {} estruturas curriculares",
 				institutionsBySlug.size(), campuses.size(), catalog.size(), coursesByKey.size(), curricula.size());
 	}
 
@@ -82,7 +85,8 @@ public class CurriculumSeeder implements ApplicationRunner {
 		for (var row : CsvFile.read("seed/campuses.csv")) {
 			var institution = required(institutionsBySlug, row.get("institution_slug"), "campuses.csv: instituição");
 			byKey.put(key(row.get("institution_slug"), row.get("slug")),
-					institution.addCampus(row.get("slug"), row.get("name"), row.get("city")));
+					institution.addCampus(row.get("slug"), row.get("name"), row.get("city"), row.get("state"),
+							row.get("country")));
 		}
 		return byKey;
 	}
@@ -119,7 +123,9 @@ public class CurriculumSeeder implements ApplicationRunner {
 			var campus = required(campuses, campusKey, "courses.csv: campus");
 			String color = row.get("color");
 			byKey.put(key(campusKey, row.get("slug")),
-					campus.addCourse(row.get("slug"), row.get("name"), row.get("icon"), color.isEmpty() ? null : color));
+					campus.addCourse(row.get("slug"), row.get("name"), row.get("icon"), color.isEmpty() ? null : color,
+							Degree.valueOf(row.get("degree")), Modality.valueOf(row.get("modality")),
+							Shift.valueOf(row.get("shift"))));
 		}
 		return byKey;
 	}
@@ -135,7 +141,9 @@ public class CurriculumSeeder implements ApplicationRunner {
 					Integer.parseInt(row.get("activity_hours")),
 					Integer.parseInt(row.get("min_hours_per_term")),
 					Integer.parseInt(row.get("max_hours_per_term")));
-			Curriculum curriculum = course.addCurriculum(row.get("code"), limits);
+			Curriculum curriculum = course.addCurriculum(row.get("code"), limits,
+					Integer.parseInt(row.get("min_semesters")), Integer.parseInt(row.get("max_semesters")),
+					Integer.parseInt(row.get("standard_semesters")));
 			if (Boolean.parseBoolean(row.get("current"))) {
 				curriculum.markAsCurrent();
 			}

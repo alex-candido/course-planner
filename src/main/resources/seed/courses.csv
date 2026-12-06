@@ -1,6 +1,8 @@
 # Cursos de graduação. Separador: ponto e vírgula.
 # icon: nome de um ícone do Lucide (https://lucide.dev); color: hex com 6 dígitos minúsculos.
-institution_slug;campus_slug;slug;name;icon;color
-ufc;fortaleza;engenharia-de-computacao;Engenharia de Computação;cpu;#1f5fbf
-ufc;fortaleza;engenharia-eletrica;Engenharia Elétrica;zap;#d97706
-ufc;fortaleza;engenharia-de-telecomunicacoes;Engenharia de Telecomunicações;radio-tower;#0f8a7e
+# degree/modality/shift: nomes das constantes de Degree/Modality/Shift em model/.
+# Fonte: PPC e página da coordenação.
+institution_slug;campus_slug;slug;name;icon;color;degree;modality;shift
+ufc;pici;engenharia-de-computacao;Engenharia de Computação;cpu;#1f5fbf;BACHELOR;IN_PERSON;FULL_TIME
+ufc;pici;engenharia-eletrica;Engenharia Elétrica;zap;#d97706;BACHELOR;IN_PERSON;FULL_TIME
+ufc;pici;engenharia-de-telecomunicacoes;Engenharia de Telecomunicações;radio-tower;#0f8a7e;BACHELOR;IN_PERSON;FULL_TIME

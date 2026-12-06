@@ -59,7 +59,11 @@ public class Institution extends BaseEntity {
 	}
 
 	public Campus addCampus(String slug, String name, String city) {
-		var campus = new Campus(this, slug, name, city);
+		return addCampus(slug, name, city, "CE", "BR");
+	}
+
+	public Campus addCampus(String slug, String name, String city, String state, String country) {
+		var campus = new Campus(this, slug, name, city, state, country);
 		campuses.add(campus);
 		return campus;
 	}

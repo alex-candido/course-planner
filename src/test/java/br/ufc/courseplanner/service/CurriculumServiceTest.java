@@ -23,7 +23,7 @@ import br.ufc.courseplanner.support.CleanDatabaseConfig;
 @Transactional
 class CurriculumServiceTest {
 	static final String INSTITUTION = "ufc";
-	static final String LOCATION = "fortaleza";
+	static final String LOCATION = "pici";
 	static final String COURSE = "engenharia-de-computacao";
 
 	@Autowired
@@ -34,9 +34,9 @@ class CurriculumServiceTest {
 		assertThat(service.listCourses())
 				.extracting(CourseOption::campusName, CourseOption::slug, CourseOption::currentCurriculum)
 				.containsExactly(
-						tuple("Fortaleza", "engenharia-de-computacao", "2024.1"),
-						tuple("Fortaleza", "engenharia-de-telecomunicacoes", "2024.1"),
-						tuple("Fortaleza", "engenharia-eletrica", "2023.1"));
+						tuple("Campus do Pici", "engenharia-de-computacao", "2024.1"),
+						tuple("Campus do Pici", "engenharia-de-telecomunicacoes", "2024.1"),
+						tuple("Campus do Pici", "engenharia-eletrica", "2023.1"));
 	}
 
 	@Test

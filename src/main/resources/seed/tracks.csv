@@ -1,8 +1,17 @@
-# Trilhas (ênfases). A estrutura 2024.1 de Eng. Comp. não define ênfases oficiais:
-# estas são trilhas SUGERIDAS, montadas a partir das optativas, para demonstração.
+# Trilhas (ênfases) sugeridas. Nenhum dos três PPCs define ênfases oficiais: estas trilhas são montadas a
+# partir das optativas de cada matriz, para orientar a escolha e priorizar as cadeiras no plano.
 # components: códigos separados por espaço.
 institution_slug;campus_slug;course_slug;curriculum_code;slug;name;description;components
-ufc;fortaleza;engenharia-de-computacao;2024.1;hardware;Hardware e Sistemas Embarcados;Microcontroladores, circuitos e sistemas que rodam perto do hardware.;TI0148 TI0074 TI0154 TI0158 TI0076 TI0162
-ufc;fortaleza;engenharia-de-computacao;2024.1;software;Engenharia de Software;Processo, qualidade, arquitetura e desenvolvimento de sistemas.;TI0156 CK0224 CK0231 CK0241 CK0285 TI0183
-ufc;fortaleza;engenharia-de-computacao;2024.1;redes;Redes e Sistemas Distribuídos;Redes, segurança, mobilidade e sistemas que rodam em várias máquinas.;TI0155 CK0154 CK0252 CK0233 TI0161 TI0157
-ufc;fortaleza;engenharia-de-computacao;2024.1;ia-dados;Inteligência Artificial e Dados;Aprendizado de máquina, mineração e visualização de dados.;CK0193 CK0223 TI0097 CK0266 CK0441
+ufc;pici;engenharia-de-computacao;2024.1;hardware;Hardware e Sistemas Embarcados;Microcontroladores, circuitos e sistemas que rodam perto do hardware.;TI0148 TI0074 TI0154 TI0158 TI0076 TI0162
+ufc;pici;engenharia-de-computacao;2024.1;software;Engenharia de Software;Processo, qualidade, arquitetura e desenvolvimento de sistemas.;TI0156 CK0224 CK0231 CK0241 CK0285 TI0183
+ufc;pici;engenharia-de-computacao;2024.1;redes;Redes e Sistemas Distribuídos;Redes, segurança, mobilidade e sistemas que rodam em várias máquinas.;TI0155 CK0154 CK0252 CK0233 TI0161 TI0157
+ufc;pici;engenharia-de-computacao;2024.1;ia-dados;Inteligência Artificial e Dados;Aprendizado de máquina, mineração e visualização de dados.;CK0193 CK0223 TI0097 CK0266 CK0441
+ufc;pici;engenharia-eletrica;2023.1;sistemas-de-energia;Sistemas de Energia Elétrica;Geração, transmissão, distribuição, proteção e estabilidade da rede.;TH0189 TH0192 TH0232 TH0265 TH0266 TH0282 TH0285 TH0281 TH0280 TH0272 TH0233 TH0279
+ufc;pici;engenharia-eletrica;2023.1;energias-renovaveis;Energias Renováveis e Eficiência;Fontes alternativas, projetos solar e eólico, eficiência e planejamento energético.;TH0264 TH0273 TH0269 TH0280 TH0279
+ufc;pici;engenharia-eletrica;2023.1;controle-e-automacao;Controle e Automação;Modelagem, controle, instrumentação e automação de processos e máquinas.;TH0090 TH0201 TH0203 TH0234 TH0267 TH0268 TH0274 TH0204 TH0210 TH0286 TI0076
+ufc;pici;engenharia-eletrica;2023.1;eletronica-e-sinais;Eletrônica, Sinais e Sistemas Digitais;Eletrônica industrial, microprocessadores, materiais e processamento de sinais.;TH0263 TH0283 TH0284 TI0060 TI0119 TH0200 TH0208
+ufc;pici;engenharia-de-telecomunicacoes;2024.1;redes;Redes e Internet;Redes de computadores, gerência, virtualização, mobilidade e Internet das Coisas.;TI0145 TI0223 TI0221 TI0219 TI0220 TI0162
+ufc;pici;engenharia-de-telecomunicacoes;2024.1;comunicacoes;Comunicações e Radiofrequência;Teoria da informação, rádio, satélites, micro-ondas e compatibilidade eletromagnética.;TI0056 TI0070 TI0071 TI0132 TI0100 TI0222
+ufc;pici;engenharia-de-telecomunicacoes;2024.1;fotonica;Fotônica e Comunicações Ópticas;Comunicações ópticas, dispositivos optoeletrônicos, redes ópticas e óptica avançada.;TI0064 TI0068 TI0123 TI0217
+ufc;pici;engenharia-de-telecomunicacoes;2024.1;sinais-e-ia;Sinais, IA e Computação;Processamento de sinais, aprendizado de máquina, computação quântica e científica.;TI0119 TI0124 TI0224 TI0225 TI0226 TI0125 TI0213 TI0214 TI0215 TI0216 TI0227 TI0202
+ufc;pici;engenharia-de-telecomunicacoes;2024.1;gestao-e-inovacao;Gestão, Inovação e Empreendedorismo;Gestão de projetos, serviços e TIC, inovação e startups tecnológicas.;TI0121 TI0129 TI0130 TI0228 TI0229 TI0230

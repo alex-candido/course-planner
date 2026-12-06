@@ -9,6 +9,8 @@ import br.ufc.courseplanner.model.support.BaseEntity;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
@@ -26,6 +28,9 @@ import jakarta.persistence.Table;
 //  icon       character varying(50)   not null, default 'graduation-cap'::character varying
 //  color      character varying(7)    null
 //  campus_id  bigint                  not null
+//  degree     smallint                not null, default 0
+//  modality   smallint                not null, default 0
+//  shift      smallint                not null, default 3
 //
 // Indexes:
 //  course_pkey: UNIQUE btree (id)
@@ -36,6 +41,9 @@ import jakarta.persistence.Table;
 //
 // Checks:
 //  ck_course_color: CHECK (((color)::text ~ '^#[0-9a-f]{6}$'::text))
+//  ck_course_degree: CHECK ((degree = ANY (ARRAY[0, 1, 2])))
+//  ck_course_modality: CHECK ((modality = ANY (ARRAY[0, 1, 2])))
+//  ck_course_shift: CHECK ((shift = ANY (ARRAY[0, 1, 2, 3])))
 //  ck_course_slug: CHECK (((slug)::text ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text))
 //
 // Referenced by:
@@ -62,6 +70,18 @@ public class Course extends BaseEntity {
 
 	private String color;
 
+	@Enumerated(EnumType.ORDINAL)
+	@Column(nullable = false)
+	private Degree degree;
+
+	@Enumerated(EnumType.ORDINAL)
+	@Column(nullable = false)
+	private Modality modality;
+
+	@Enumerated(EnumType.ORDINAL)
+	@Column(nullable = false)
+	private Shift shift;
+
 	@OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true)
 	@OrderBy("code DESC")
 	private List<Curriculum> curricula = new ArrayList<>();
@@ -69,16 +89,25 @@ public class Course extends BaseEntity {
 	protected Course() {
 	}
 
-	Course(Campus campus, String slug, String name, String icon, String color) {
+	Course(Campus campus, String slug, String name, String icon, String color, Degree degree, Modality modality,
+			Shift shift) {
 		this.campus = campus;
 		this.slug = slug;
 		this.name = name;
 		this.icon = icon == null || icon.isBlank() ? DEFAULT_ICON : icon;
 		this.color = color;
+		this.degree = degree == null ? Degree.BACHELOR : degree;
+		this.modality = modality == null ? Modality.IN_PERSON : modality;
+		this.shift = shift == null ? Shift.FULL_TIME : shift;
 	}
 
 	public Curriculum addCurriculum(String code, Curriculum.HourLimits limits) {
-		var curriculum = new Curriculum(this, code, limits);
+		return addCurriculum(code, limits, 10, 15, 10);
+	}
+
+	public Curriculum addCurriculum(String code, Curriculum.HourLimits limits, int minSemesters, int maxSemesters,
+			int standardSemesters) {
+		var curriculum = new Curriculum(this, code, limits, minSemesters, maxSemesters, standardSemesters);
 		curricula.add(curriculum);
 		return curriculum;
 	}
@@ -93,5 +122,8 @@ public class Course extends BaseEntity {
 	public String getName() { return name; }
 	public String getIcon() { return icon; }
 	public String getColor() { return color; }
+	public Degree getDegree() { return degree; }
+	public Modality getModality() { return modality; }
+	public Shift getShift() { return shift; }
 	public List<Curriculum> getCurricula() { return Collections.unmodifiableList(curricula); }
 }
