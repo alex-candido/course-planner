@@ -1,8 +1,10 @@
 package br.ufc.courseplanner.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.groups.Tuple.tuple;
 
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 
 import org.junit.jupiter.api.Test;
@@ -31,9 +33,9 @@ class ProgressServiceTest {
 
 		assertThat(report.groups()).extracting(ProgressBar::label, ProgressBar::doneHours, ProgressBar::requiredHours)
 				.containsExactly(
-						org.assertj.core.groups.Tuple.tuple("Obrigatórias", 128, 256),
-						org.assertj.core.groups.Tuple.tuple("Optativas", 64, 128),
-						org.assertj.core.groups.Tuple.tuple("Atividades", 40, 164));
+						tuple("Obrigatórias", 128, 256),
+						tuple("Optativas", 64, 128),
+						tuple("Atividades", 40, 164));
 		assertThat(report.total().doneHours()).isEqualTo(128 + 64 + 40);
 	}
 
@@ -54,7 +56,7 @@ class ProgressServiceTest {
 
 	@Test
 	void shouldShowTheTrackProgress() {
-		var report = service.calculate(sample.curriculum, sample.passed("E1"), java.util.Optional.of(sample.hardware));
+		var report = service.calculate(sample.curriculum, sample.passed("E1"), Optional.of(sample.hardware));
 
 		assertThat(report.track().completed()).isEqualTo(1);
 		assertThat(report.track().total()).isEqualTo(2);

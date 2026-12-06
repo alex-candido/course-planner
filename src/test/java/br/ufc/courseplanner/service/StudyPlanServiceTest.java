@@ -2,6 +2,7 @@ package br.ufc.courseplanner.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.junit.jupiter.api.Test;
@@ -20,9 +21,9 @@ class StudyPlanServiceTest {
 
 		assertThat(plan.terms()).extracting(term -> term.components().stream().map(ComponentView::code).toList())
 				.containsExactly(
-						java.util.List.of("A1", "A2", "E1"),
-						java.util.List.of("B1", "B2", "E3"),
-						java.util.List.of("T1"));
+						List.of("A1", "A2", "E1"),
+						List.of("B1", "B2", "E3"),
+						List.of("T1"));
 		assertThat(plan.terms()).allMatch(term -> term.hours() <= 192);
 		assertThat(plan.isComplete()).isTrue();
 	}
