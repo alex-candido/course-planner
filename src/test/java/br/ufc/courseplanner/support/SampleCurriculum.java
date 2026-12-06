@@ -19,7 +19,8 @@ public final class SampleCurriculum {
 	public final Track hardware;
 
 	public SampleCurriculum() {
-		var course = new Institution("exemplo", "EX", "Universidade Exemplo").addCourse("curso-exemplo", "Curso Exemplo", "cpu", null);
+		var course = new Institution("exemplo", "EX", "Universidade Exemplo")
+				.addCampus("sede", "Sede", "Cidade").addCourse("curso-exemplo", "Curso Exemplo", "cpu", null);
 		curriculum = course.addCurriculum("2024.1",
 				new Curriculum.HourLimits(548, 256, 128, 164, 64, 192));
 		var a1 = discipline("A1");

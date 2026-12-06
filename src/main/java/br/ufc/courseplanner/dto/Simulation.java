@@ -4,6 +4,7 @@ import java.util.List;
 
 public record Simulation(
 		String institutionAcronym,
+		String campusName,
 		String courseName,
 		String courseIcon,
 		String courseColor,

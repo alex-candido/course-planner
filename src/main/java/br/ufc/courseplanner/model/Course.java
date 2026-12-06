@@ -20,19 +20,19 @@ import jakarta.persistence.Table;
 //
 // Table name: course
 //
-//  id              bigint                  not null, primary key, identity
-//  slug            character varying(80)   not null
-//  name            character varying(150)  not null
-//  icon            character varying(50)   not null, default 'graduation-cap'::character varying
-//  color           character varying(7)    null
-//  institution_id  bigint                  not null
+//  id         bigint                  not null, primary key, identity
+//  slug       character varying(80)   not null
+//  name       character varying(150)  not null
+//  icon       character varying(50)   not null, default 'graduation-cap'::character varying
+//  color      character varying(7)    null
+//  campus_id  bigint                  not null
 //
 // Indexes:
 //  course_pkey: UNIQUE btree (id)
-//  uq_course_slug: UNIQUE btree (institution_id, slug)
+//  uq_course_slug: UNIQUE btree (campus_id, slug)
 //
 // Foreign keys:
-//  course_institution_id_fkey: FOREIGN KEY (institution_id) REFERENCES institution(id)
+//  course_campus_id_fkey: FOREIGN KEY (campus_id) REFERENCES campus(id)
 //
 // Checks:
 //  ck_course_color: CHECK (((color)::text ~ '^#[0-9a-f]{6}$'::text))
@@ -48,8 +48,8 @@ public class Course extends BaseEntity {
 	public static final String DEFAULT_ICON = "graduation-cap";
 
 	@ManyToOne(fetch = FetchType.LAZY, optional = false)
-	@JoinColumn(name = "institution_id", nullable = false, updatable = false)
-	private Institution institution;
+	@JoinColumn(name = "campus_id", nullable = false, updatable = false)
+	private Campus campus;
 
 	@Column(nullable = false)
 	private String slug;
@@ -69,8 +69,8 @@ public class Course extends BaseEntity {
 	protected Course() {
 	}
 
-	Course(Institution institution, String slug, String name, String icon, String color) {
-		this.institution = institution;
+	Course(Campus campus, String slug, String name, String icon, String color) {
+		this.campus = campus;
 		this.slug = slug;
 		this.name = name;
 		this.icon = icon == null || icon.isBlank() ? DEFAULT_ICON : icon;
@@ -87,7 +87,8 @@ public class Course extends BaseEntity {
 		return curricula.stream().filter(Curriculum::isCurrent).findFirst();
 	}
 
-	public Institution getInstitution() { return institution; }
+	public Campus getCampus() { return campus; }
+	public Institution getInstitution() { return campus.getInstitution(); }
 	public String getSlug() { return slug; }
 	public String getName() { return name; }
 	public String getIcon() { return icon; }

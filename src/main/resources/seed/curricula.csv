@@ -4,7 +4,7 @@
 #   Eng. Comp. 2024.1: 2400 + 512 + 688 = 3600h
 #   Eng. Elétrica 2023.1: 2624 + 576 + 588 = 3788h
 #   Eng. de Telecomunicações 2024.1: 2128 + 768 + 704 = 3600h
-institution_slug;course_slug;code;current;total_min_hours;mandatory_hours;elective_min_hours;activity_hours;min_hours_per_term;max_hours_per_term
-ufc;engenharia-de-computacao;2024.1;true;3600;2400;512;688;128;448
-ufc;engenharia-eletrica;2023.1;true;3788;2624;576;588;192;480
-ufc;engenharia-de-telecomunicacoes;2024.1;true;3600;2128;768;704;224;640
+institution_slug;campus_slug;course_slug;code;current;total_min_hours;mandatory_hours;elective_min_hours;activity_hours;min_hours_per_term;max_hours_per_term
+ufc;fortaleza;engenharia-de-computacao;2024.1;true;3600;2400;512;688;128;448
+ufc;fortaleza;engenharia-eletrica;2023.1;true;3788;2624;576;588;192;480
+ufc;fortaleza;engenharia-de-telecomunicacoes;2024.1;true;3600;2128;768;704;224;640

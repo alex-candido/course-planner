@@ -14,6 +14,7 @@ class CurriculumComponentTest {
 
 	static Curriculum curriculum(String courseSlug) {
 		return new Institution("ufc", "UFC", "Universidade Federal do Ceará")
+				.addCampus("fortaleza", "Fortaleza", "Fortaleza")
 				.addCourse(courseSlug, courseSlug, null, null)
 				.addCurriculum("2024.1", LIMITS);
 	}

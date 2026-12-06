@@ -29,7 +29,8 @@ import jakarta.persistence.Table;
 //  ck_institution_slug: CHECK (((slug)::text ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text))
 //
 // Referenced by:
-//  course (course_institution_id_fkey)
+//  campus (campus_institution_id_fkey)
+//  curricular_component (curricular_component_institution_id_fkey)
 //
 // == End of Schema Information ==
 @Entity
@@ -46,7 +47,7 @@ public class Institution extends BaseEntity {
 
 	@OneToMany(mappedBy = "institution", cascade = CascadeType.ALL, orphanRemoval = true)
 	@OrderBy("name")
-	private List<Course> courses = new ArrayList<>();
+	private List<Campus> campuses = new ArrayList<>();
 
 	protected Institution() {
 	}
@@ -57,14 +58,20 @@ public class Institution extends BaseEntity {
 		this.name = name;
 	}
 
-	public Course addCourse(String slug, String name, String icon, String color) {
-		var course = new Course(this, slug, name, icon, color);
-		courses.add(course);
-		return course;
+	public Campus addCampus(String slug, String name, String city) {
+		var campus = new Campus(this, slug, name, city);
+		campuses.add(campus);
+		return campus;
+	}
+
+	// a cadeira entra no catálogo desta instituição (o código é único dentro dela)
+	public <T extends CurricularComponent> T addComponent(T component) {
+		component.belongTo(this);
+		return component;
 	}
 
 	public String getSlug() { return slug; }
 	public String getAcronym() { return acronym; }
 	public String getName() { return name; }
-	public List<Course> getCourses() { return Collections.unmodifiableList(courses); }
+	public List<Campus> getCampuses() { return Collections.unmodifiableList(campuses); }
 }

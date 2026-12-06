@@ -1,0 +1,4 @@
+# Campi: onde a instituição oferece os cursos, como o campus da API do SISU (nome e município).
+# Na UFC, é a coluna "Sede" da lista de cursos do SIGAA.
+institution_slug;slug;name;city
+ufc;fortaleza;Fortaleza;Fortaleza

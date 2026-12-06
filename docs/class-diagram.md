@@ -18,6 +18,14 @@ classDiagram
     -String slug
     -String acronym
     -String name
+    +addCampus(slug, name, city) Campus
+    +addComponent(component) CurricularComponent
+  }
+
+  class Campus {
+    -String slug
+    -String name
+    -String city
     +addCourse(slug, name, icon, color) Course
   }
 
@@ -167,6 +175,7 @@ classDiagram
   }
 
   BaseEntity <|-- Institution
+  BaseEntity <|-- Campus
   BaseEntity <|-- Course
   BaseEntity <|-- Curriculum
   BaseEntity <|-- CurricularComponent
@@ -179,7 +188,9 @@ classDiagram
   RequirementGroup <|-- AllOfRequirement
   RequirementGroup <|-- AnyOfRequirement
 
-  Institution "1" *-- "*" Course : composição
+  Institution "1" *-- "*" Campus : composição
+  Campus "1" *-- "*" Course : composição
+  Institution "1" *-- "*" CurricularComponent : composição (catálogo)
   Course "1" *-- "1..*" Curriculum : composição
   Curriculum *-- HourLimits
   Curriculum "1" *-- "*" CurriculumComponent : composição

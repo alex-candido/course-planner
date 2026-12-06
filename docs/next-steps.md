@@ -16,6 +16,7 @@ Atualizado em 2026-12-02. Branch de trabalho: `main`.
 
 | Requisitos como listas | — | Pré-requisito = auto-associação de `CurricularComponent` (`component_prerequisite`); equivalência = lista de alternativas (`component_equivalence`); V4 converte bancos antigos e remove a árvore; sai o `RequirementParser`; as regras (`Requirement` e subclasses) viram classes Java em `model/support/`, montadas das listas |
 | Pré-requisito por matriz | — | O pré-requisito sai da cadeira e vai para o item da matriz (`CurriculumComponent`, V5 `curriculum_component_prerequisite`): a mesma cadeira exige coisas diferentes em cada curso (CB0707: CB0705 em Eng. Comp., TL0018 em Elétrica). A equivalência continua na cadeira |
+| Campus e catálogo por instituição | — | `Institution ◆ Campus ◆ Course` (V6): o campus, como na API do SISU (`co_campus`, `no_campus`, município), e o slug do curso é único dentro do campus (Medicina em Fortaleza e em Sobral). O catálogo de cadeiras passa a ser da instituição, com o código único por instituição (UFC e UFRJ podem repetir códigos) |
 
 48 testes passando (`docker compose run --rm test`). Telas: só a inicial (placeholder) e `/design-system`.
 
@@ -39,7 +40,7 @@ Engenharia Elétrica (2023.1) e Engenharia de Telecomunicações (2024.1) foram 
 
 Escolhida a **A** e implementada em `/design-system`. Falta só o ícone do curso (Lucide) no card, que entra com a tela inicial.
 
-**Decisão pendente:** o código da cadeira é único no sistema todo. Se entrar outra universidade com códigos que colidam, ligar `CurricularComponent` à `Institution` (código único por instituição). Por ora fica como está (só UFC).
+**Resolvido (V6):** o código da cadeira é único por instituição, então outra universidade pode repetir códigos.
 
 Direções que estavam em discussão:
 

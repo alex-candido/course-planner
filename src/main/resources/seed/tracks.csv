@@ -1,8 +1,8 @@
 # Trilhas (ênfases). A estrutura 2024.1 de Eng. Comp. não define ênfases oficiais:
 # estas são trilhas SUGERIDAS, montadas a partir das optativas, para demonstração.
 # components: códigos separados por espaço.
-institution_slug;course_slug;curriculum_code;slug;name;description;components
-ufc;engenharia-de-computacao;2024.1;hardware;Hardware e Sistemas Embarcados;Microcontroladores, circuitos e sistemas que rodam perto do hardware.;TI0148 TI0074 TI0154 TI0158 TI0076 TI0162
-ufc;engenharia-de-computacao;2024.1;software;Engenharia de Software;Processo, qualidade, arquitetura e desenvolvimento de sistemas.;TI0156 CK0224 CK0231 CK0241 CK0285 TI0183
-ufc;engenharia-de-computacao;2024.1;redes;Redes e Sistemas Distribuídos;Redes, segurança, mobilidade e sistemas que rodam em várias máquinas.;TI0155 CK0154 CK0252 CK0233 TI0161 TI0157
-ufc;engenharia-de-computacao;2024.1;ia-dados;Inteligência Artificial e Dados;Aprendizado de máquina, mineração e visualização de dados.;CK0193 CK0223 TI0097 CK0266 CK0441
+institution_slug;campus_slug;course_slug;curriculum_code;slug;name;description;components
+ufc;fortaleza;engenharia-de-computacao;2024.1;hardware;Hardware e Sistemas Embarcados;Microcontroladores, circuitos e sistemas que rodam perto do hardware.;TI0148 TI0074 TI0154 TI0158 TI0076 TI0162
+ufc;fortaleza;engenharia-de-computacao;2024.1;software;Engenharia de Software;Processo, qualidade, arquitetura e desenvolvimento de sistemas.;TI0156 CK0224 CK0231 CK0241 CK0285 TI0183
+ufc;fortaleza;engenharia-de-computacao;2024.1;redes;Redes e Sistemas Distribuídos;Redes, segurança, mobilidade e sistemas que rodam em várias máquinas.;TI0155 CK0154 CK0252 CK0233 TI0161 TI0157
+ufc;fortaleza;engenharia-de-computacao;2024.1;ia-dados;Inteligência Artificial e Dados;Aprendizado de máquina, mineração e visualização de dados.;CK0193 CK0223 TI0097 CK0266 CK0441

@@ -21,7 +21,9 @@ import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Inheritance;
 import jakarta.persistence.InheritanceType;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
 
@@ -35,10 +37,14 @@ import jakarta.persistence.Table;
 //  name            character varying(200)  not null
 //  workload_hours  integer                 not null
 //  activity_type   smallint                null
+//  institution_id  bigint                  not null
 //
 // Indexes:
 //  curricular_component_pkey: UNIQUE btree (id)
-//  uq_curricular_component_code: UNIQUE btree (code)
+//  uq_curricular_component_code: UNIQUE btree (institution_id, code)
+//
+// Foreign keys:
+//  curricular_component_institution_id_fkey: FOREIGN KEY (institution_id) REFERENCES institution(id)
 //
 // Checks:
 //  ck_curricular_component_kind: CHECK ((((kind = 0) AND (activity_type IS NULL)) OR ((kind = 1) AND ((activity_type >= 0) AND (activity_type <= 3)))))
@@ -61,7 +67,11 @@ public abstract class CurricularComponent extends BaseEntity {
 
 	public static final int HOURS_PER_CREDIT = 16;
 
-	@Column(nullable = false, unique = true)
+	@ManyToOne(fetch = FetchType.LAZY, optional = false)
+	@JoinColumn(name = "institution_id", nullable = false, updatable = false)
+	private Institution institution;
+
+	@Column(nullable = false)
 	protected String code;
 
 	@Column(nullable = false)
@@ -111,10 +121,15 @@ public abstract class CurricularComponent extends BaseEntity {
 		equivalences.add(new Equivalence(alternative, code));
 	}
 
+	void belongTo(Institution institution) {
+		this.institution = institution;
+	}
+
 	public int credits() {
 		return workloadHours / HOURS_PER_CREDIT;
 	}
 
+	public Institution getInstitution() { return institution; }
 	public String getCode() { return code; }
 	public String getName() { return name; }
 	public int getWorkloadHours() { return workloadHours; }

@@ -33,7 +33,7 @@ class CurriculumSeederTest {
 	CourseRepository courses;
 
 	Curriculum current(String courseSlug) {
-		return courses.findByInstitutionSlugAndSlug("ufc", courseSlug).orElseThrow().currentCurriculum().orElseThrow();
+		return courses.findByCampusInstitutionSlugAndCampusSlugAndSlug("ufc", "fortaleza", courseSlug).orElseThrow().currentCurriculum().orElseThrow();
 	}
 
 	Curriculum engComp() {
