@@ -4,9 +4,9 @@ spring:
   # Toda configuração vem de variáveis de ambiente (lista em .env.example). As do banco são
   # conferidas pelo próprio Spring (sem URL, a aplicação não sobe); as planner.* por config/PlannerProperties.
   datasource:
-    url: ${DB_URL:}
-    username: ${DB_USER:}
-    password: ${DB_PASSWORD:}
+    url: ${INTEGRA_DB_URL:}
+    username: ${INTEGRA_DB_USER:}
+    password: ${INTEGRA_DB_PASSWORD:}
   jpa:
     open-in-view: false
     hibernate:
@@ -28,4 +28,4 @@ springdoc:
 
 planner:
   seed:
-    enabled: ${SEED_ENABLED:}
+    enabled: ${INTEGRA_SEED_ENABLED:}

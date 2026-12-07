@@ -8,7 +8,7 @@ import jakarta.validation.constraints.NotNull;
 
 @Validated
 @ConfigurationProperties(prefix = "planner")
-public record PlannerProperties(@NotNull(message = "defina SEED_ENABLED no .env") @Valid Seed seed) {
-	public record Seed(@NotNull(message = "defina SEED_ENABLED (true ou false) no .env") Boolean enabled) {
+public record PlannerProperties(@NotNull(message = "defina INTEGRA_SEED_ENABLED no .env") @Valid Seed seed) {
+	public record Seed(@NotNull(message = "defina INTEGRA_SEED_ENABLED (true ou false) no .env") Boolean enabled) {
 	}
 }

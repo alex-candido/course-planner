@@ -21,9 +21,9 @@ services:
   db:
     image: postgres:17
     environment:
-      POSTGRES_DB: ${DB_NAME:?defina DB_NAME no .env}
-      POSTGRES_USER: ${DB_USER:?defina DB_USER no .env}
-      POSTGRES_PASSWORD: ${DB_PASSWORD:?defina DB_PASSWORD no .env}
+      POSTGRES_DB: ${INTEGRA_DB_NAME:?defina INTEGRA_DB_NAME no .env}
+      POSTGRES_USER: ${INTEGRA_DB_USER:?defina INTEGRA_DB_USER no .env}
+      POSTGRES_PASSWORD: ${INTEGRA_DB_PASSWORD:?defina INTEGRA_DB_PASSWORD no .env}
     volumes:
       - db-data:/var/lib/postgresql/data
       - ./docker/db/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
@@ -37,12 +37,12 @@ services:
   api:
     build: ./backend
     environment:
-      DB_URL: ${DB_URL:?defina DB_URL no .env}
-      DB_USER: ${DB_USER:?defina DB_USER no .env}
-      DB_PASSWORD: ${DB_PASSWORD:?defina DB_PASSWORD no .env}
-      SEED_ENABLED: ${SEED_ENABLED:?defina SEED_ENABLED no .env}
+      INTEGRA_DB_URL: ${INTEGRA_DB_URL:?defina INTEGRA_DB_URL no .env}
+      INTEGRA_DB_USER: ${INTEGRA_DB_USER:?defina INTEGRA_DB_USER no .env}
+      INTEGRA_DB_PASSWORD: ${INTEGRA_DB_PASSWORD:?defina INTEGRA_DB_PASSWORD no .env}
+      INTEGRA_SEED_ENABLED: ${INTEGRA_SEED_ENABLED:?defina INTEGRA_SEED_ENABLED no .env}
     ports:
-      - "${API_PORT:-8080}:8080"
+      - "${INTEGRA_API_PORT:-8080}:8080"
     depends_on:
       db:
         condition: service_healthy
@@ -53,7 +53,7 @@ services:
     environment:
       INTEGRA_API_URL: http://api:8080
     ports:
-      - "${WEB_PORT:-3000}:3000"
+      - "${INTEGRA_WEB_PORT:-3000}:3000"
     depends_on:
       - api
 
@@ -69,7 +69,7 @@ services:
     volumes:
       - ./frontend:/app
     ports:
-      - "${WEB_PORT:-3000}:3000"
+      - "${INTEGRA_WEB_PORT:-3000}:3000"
     command: sh -c "bun install && bun run dev"
     depends_on:
       - api
@@ -79,9 +79,9 @@ services:
     <<: *maven
     profiles: [test]
     environment:
-      DB_URL: jdbc:postgresql://db:5432/courseplanner_test
-      DB_USER: ${DB_USER:?defina DB_USER no .env}
-      DB_PASSWORD: ${DB_PASSWORD:?defina DB_PASSWORD no .env}
+      INTEGRA_DB_URL: jdbc:postgresql://db:5432/courseplanner_test
+      INTEGRA_DB_USER: ${INTEGRA_DB_USER:?defina INTEGRA_DB_USER no .env}
+      INTEGRA_DB_PASSWORD: ${INTEGRA_DB_PASSWORD:?defina INTEGRA_DB_PASSWORD no .env}
       # Cache do Maven dentro do backend (.m2/, fora do git)
       MAVEN_OPTS: -Dmaven.repo.local=/app/.m2/repository
     command: mvn -B test
