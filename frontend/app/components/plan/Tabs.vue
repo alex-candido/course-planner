@@ -18,10 +18,10 @@ const tab = ref<'plan' | 'available' | 'blocked' | 'completed'>('plan')
     button.tabs-button(type="button" role="tab" :class="{ 'is-active': tab === 'plan' }" @click="tab = 'plan'") Plano
     button.tabs-button(type="button" role="tab" :class="{ 'is-active': tab === 'available' }" @click="tab = 'available'") Pode cursar agora ({{ plan.available.length }})
     button.tabs-button(type="button" role="tab" :class="{ 'is-active': tab === 'blocked' }" @click="tab = 'blocked'") Bloqueadas ({{ plan.blocked.length }})
-    button.tabs-button(type="button" role="tab" :class="{ 'is-active': tab === 'completed' }" @click="tab = 'completed'") Cursadas ({{ plan.completed?.length ?? 0 }})
+    button.tabs-button(type="button" role="tab" :class="{ 'is-active': tab === 'completed' }" @click="tab = 'completed'") Cursadas ({{ plan.completed.length }})
   section(v-if="tab === 'plan'")
     .tabs-terms
-      PlanTermCard(v-for="term in plan.terms" :key="term.number" :term="term" :max-hours="plan.maxHoursPerTerm ?? 0" :catalog="catalog" :defer-to="(code) => deferTo(code, term.number ?? 0)" :add-to="(code) => addTo(code, term.number ?? 0)")
+      PlanTermCard(v-for="term in plan.terms" :key="term.number" :term="term" :max-hours="plan.maxHoursPerTerm" :catalog="catalog" :defer-to="(code) => deferTo(code, term.number)" :add-to="(code) => addTo(code, term.number)")
     .tabs-ongoing(v-if="plan.alongTheWay.length")
       p.tabs-ongoing-title Ao longo do curso
       ul.tabs-ongoing-list
@@ -34,7 +34,7 @@ const tab = ref<'plan' | 'available' | 'blocked' | 'completed'>('plan')
         span.plan-star(v-if="c.inTrack" title="Da sua trilha") ★
         | {{ c.name }}
       span.tabs-list-meta {{ c.code }} · {{ kindLabel(c) }} · {{ hours(c.workloadHours) }}
-  PlanCompleted(v-else-if="tab === 'completed'" :items="plan.completed ?? []" :edit-to="editTo")
+  PlanCompleted(v-else-if="tab === 'completed'" :items="plan.completed" :edit-to="editTo")
   ul.tabs-list(v-else)
     li.tabs-list-item.is-blocked(v-for="c in plan.blocked" :key="c.code")
       span.tabs-list-name {{ c.name }} #[span.tabs-list-code {{ c.code }}]

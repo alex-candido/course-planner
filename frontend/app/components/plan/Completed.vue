@@ -27,7 +27,7 @@ const groups = computed(() => {
         span.completed-name {{ c.name }} #[span.completed-code {{ c.code }}]
         span.completed-meta
           span.completed-equivalence(v-if="c.byEquivalence" title="Conta por uma cadeira equivalente que você marcou") por equivalência
-          template(v-if="(c.completedHours ?? 0) < (c.workloadHours ?? 0)") {{ hours(c.completedHours) }} de {{ hours(c.workloadHours) }}
+          template(v-if="c.completedHours < c.workloadHours") {{ hours(c.completedHours) }} de {{ hours(c.workloadHours) }}
           template(v-else) {{ kindLabel(c) }} · {{ hours(c.workloadHours) }}
   NuxtLink.completed-edit(:to="editTo") Editar o que cursei
 </template>

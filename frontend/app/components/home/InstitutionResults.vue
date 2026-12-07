@@ -8,7 +8,7 @@ const emit = defineEmits<{ clear: [], showCategory: [category: string] }>()
 
 const groups = computed(() => {
   const byCategory = new Map<string, InstitutionSummary[]>()
-  for (const item of props.items) byCategory.set(item.category ?? '', [...(byCategory.get(item.category ?? '') ?? []), item])
+  for (const item of props.items) byCategory.set(item.category, [...(byCategory.get(item.category) ?? []), item])
   return [...byCategory.entries()].map(([category, items]) => ({
     category, title: items[0]!.categoryPlural, total: items.length,
     items: props.category || items.length <= PREVIEW ? items : items.slice(0, PREVIEW),

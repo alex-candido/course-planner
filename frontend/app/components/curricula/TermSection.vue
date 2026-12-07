@@ -11,7 +11,7 @@ const visible = computed(() => !q.value ? props.items
   : props.items.filter(i => plain(`${i.name} ${i.code}`).includes(plain(q.value.trim()))))
 
 function markAll() {
-  done.value = [...new Set([...done.value, ...props.items.map(i => i.code ?? '')])]
+  done.value = [...new Set([...done.value, ...props.items.map(i => i.code)])]
 }
 </script>
 

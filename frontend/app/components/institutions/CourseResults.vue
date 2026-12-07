@@ -5,7 +5,7 @@ import type { CampusCourses } from '~/types/integra'
 const PREVIEW = 6
 const props = defineProps<{ campuses: CampusCourses[], acronym: string, filtered: boolean, hasCourses: boolean, campus: string }>()
 const emit = defineEmits<{ clear: [], showCampus: [slug: string] }>()
-const found = computed(() => props.campuses.reduce((n, c) => n + (c.courses?.length ?? 0), 0))
+const found = computed(() => props.campuses.reduce((n, c) => n + c.courses.length, 0))
 </script>
 
 <template lang="pug">

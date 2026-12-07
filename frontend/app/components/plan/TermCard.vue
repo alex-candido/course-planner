@@ -10,21 +10,21 @@ const props = defineProps<{
   addTo: (code: string) => RouteLocationRaw
 }>()
 const adding = ref(false)
-const addable = computed(() => (props.term.addable ?? []).map(code => props.catalog.get(code)).filter(c => !!c))
+const addable = computed(() => props.term.addable.map(code => props.catalog.get(code)).filter(c => !!c))
 </script>
 
 <template lang="pug">
 article.integra-plan-term-card
   header.term-card-head
     h3.term-card-title {{ term.label }}{{ term.number === 1 ? ' · próximo semestre' : '' }}
-    span.term-card-load(:class="{ 'is-over': (term.hours ?? 0) > maxHours }" :title="(term.hours ?? 0) > maxHours ? 'Acima da carga que você escolheu' : undefined") {{ hours(term.hours) }} · {{ count(term.components?.length ?? 0, 'cadeira', 'cadeiras') }}
+    span.term-card-load(:class="{ 'is-over': term.hours > maxHours }" :title="term.hours > maxHours ? 'Acima da carga que você escolheu' : undefined") {{ hours(term.hours) }} · {{ count(term.components.length, 'cadeira', 'cadeiras') }}
   ul.term-card-list
     li.term-card-item(v-for="c in term.components" :key="c.code")
       span.term-card-name
         span.plan-star(v-if="c.inTrack" title="Da sua trilha") ★
         | {{ c.name }}
       span.term-card-meta {{ c.code }} · {{ kindLabel(c) }} · {{ hours(c.workloadHours) }}
-      NuxtLink.term-card-defer(:to="deferTo(c.code ?? '')" replace title="Tirar deste semestre e refazer o plano") adiar
+      NuxtLink.term-card-defer(:to="deferTo(c.code)" replace title="Tirar deste semestre e refazer o plano") adiar
   .term-card-add(v-if="addable.length")
     button.term-card-add-toggle(type="button" :aria-expanded="adding" @click="adding = !adding") {{ adding ? 'fechar' : '+ adicionar cadeira' }}
     ul.term-card-add-list(v-if="adding")

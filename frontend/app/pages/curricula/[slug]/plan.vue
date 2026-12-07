@@ -8,7 +8,8 @@ const { data: detail, error } = await useAsyncData(`curriculum:${slug}`, () => f
 if (error.value || !detail.value) {
   throw createError({ statusCode: 404, statusMessage: 'Estrutura curricular não encontrada', fatal: true })
 }
-const course = computed(() => detail.value?.course ?? {})
+const curriculum = computed(() => detail.value!)
+const course = computed(() => curriculum.value.course)
 useSeoMeta({ title: () => `Plano · ${course.value.name} · Integra Universidade` })
 
 const { student } = useStudentState()
@@ -18,22 +19,22 @@ const { data: plan } = await useAsyncData(`plan:${slug}`, () => fetchPlan(slug, 
 })
 
 const catalog = computed(() => {
-  const track = new Set(detail.value?.tracks?.find(t => t.slug === plan.value?.track)?.components ?? [])
-  return new Map<string, CatalogItem>((detail.value?.components ?? []).map(c => [c.code ?? '', {
-    code: c.code ?? '', name: c.name ?? '', hours: c.hours ?? 0, inTrack: track.has(c.code ?? ''),
-    label: c.activity ? (c.kind ?? '') : (c.mandatory ? 'Obrigatória' : 'Optativa'),
+  const track = new Set(curriculum.value.tracks.find(t => t.slug === plan.value?.track)?.components ?? [])
+  return new Map<string, CatalogItem>(curriculum.value.components.map(c => [c.code, {
+    code: c.code, name: c.name, hours: c.hours, inTrack: track.has(c.code),
+    label: c.activity ? c.kind : (c.mandatory ? 'Obrigatória' : 'Optativa'),
   }]))
 })
 
-const crumbs = computed(() => detail.value ? courseCrumbs(detail.value) : [])
-const context = computed(() => detail.value ? curriculumContext(detail.value) : '')
+const crumbs = computed(() => courseCrumbs(curriculum.value))
+const context = computed(() => curriculumContext(curriculum.value))
 const editTo = computed(() => ({ path: `/curricula/${slug}`, query: route.query }))
 const summary = computed(() => {
   if (!plan.value) return ''
-  const total = plan.value.progress?.total ?? {}
-  const track = detail.value?.tracks?.find(t => t.slug === plan.value?.track)
-  const terms = plan.value.terms?.length ?? 0
-  return [`${percent(total.doneHours ?? 0, total.requiredHours ?? 0)}% concluído`,
+  const total = plan.value.progress.total
+  const track = curriculum.value.tracks.find(t => t.slug === plan.value?.track)
+  const terms = plan.value.terms.length
+  return [`${percent(total.doneHours, total.requiredHours)}% concluído`,
     plan.value.graduation ? `formatura em ${plan.value.graduation} (${count(terms, 'semestre', 'semestres')})` : 'pronto para se formar',
     track ? `trilha ${track.name}` : null].filter(Boolean).join(' · ')
 })
@@ -44,18 +45,18 @@ const summary = computed(() => {
   .plan-top
     SiteContainer
       .plan-top-inner
-        SiteBreadcrumb(:items="[...crumbs, { label: course.name ?? '', to: editTo }, { label: 'Plano' }]")
+        SiteBreadcrumb(:items="[...crumbs, { label: course.name, to: editTo }, { label: 'Plano' }]")
         .plan-heading
           div
             h1.plan-title {{ course.name }}
             p.plan-facts {{ context }}
-          PlanActions(:edit-to="editTo" :course="course.name ?? ''" :context="context" :summary="summary")
+          PlanActions(:edit-to="editTo" :course="course.name" :context="context" :summary="summary")
         CommonSteps(:current="3" :links="[crumbs[2]?.to, editTo, undefined]")
   SiteContainer
     .plan-body(v-if="plan")
       PlanSummary(:plan="plan")
-      PlanOptions(:plan="plan" :tracks="detail?.tracks ?? []" @change="update")
-      PlanAdjustments(v-if="plan.adjustments?.length" :plan="plan" :catalog="catalog" :undo-to="undoTo" :undo-all-to="undoAllTo")
+      PlanOptions(:plan="plan" :tracks="curriculum.tracks" @change="update")
+      PlanAdjustments(v-if="plan.adjustments.length" :plan="plan" :catalog="catalog" :undo-to="undoTo" :undo-all-to="undoAllTo")
       PlanTabs(:plan="plan" :catalog="catalog" :defer-to="deferTo" :add-to="addTo" :edit-to="editTo")
 </template>
 

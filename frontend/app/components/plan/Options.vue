@@ -5,9 +5,9 @@ const props = defineProps<{ plan: PlanView, tracks: TrackView[] }>()
 const emit = defineEmits<{ change: [name: 'track' | 'hours' | 'courses', value: string] }>()
 
 const hourOptions = computed(() => {
-  const max = props.plan.maxHoursAllowed ?? 0
+  const max = props.plan.maxHoursAllowed
   const values: number[] = []
-  for (let h = Math.max(128, props.plan.minHoursPerTerm ?? 0); h < max; h += 64) values.push(h)
+  for (let h = Math.max(128, props.plan.minHoursPerTerm); h < max; h += 64) values.push(h)
   values.push(max)
   return values
 })

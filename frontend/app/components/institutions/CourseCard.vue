@@ -3,7 +3,7 @@ import { ArrowRight } from '@lucide/vue'
 import type { CourseCard } from '~/types/integra'
 
 const props = defineProps<{ course: CourseCard }>()
-const others = computed(() => (props.course.curricula ?? []).filter(c => !c.current))
+const others = computed(() => props.course.curricula.filter(c => !c.current))
 </script>
 
 <template lang="pug">

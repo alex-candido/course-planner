@@ -7,6 +7,7 @@ import br.ufc.courseplanner.model.Activity;
 import br.ufc.courseplanner.model.CurricularComponent;
 import br.ufc.courseplanner.model.Curriculum;
 import br.ufc.courseplanner.model.CurriculumComponent;
+import io.swagger.v3.oas.annotations.media.Schema;
 
 public record CurriculumDetail(String slug, String code, CourseInfo course, Curriculum.HourLimits limits,
 		int standardSemesters, int minSemesters, int maxSemesters, List<CurriculumRef> curricula,
@@ -17,10 +18,10 @@ public record CurriculumDetail(String slug, String code, CourseInfo course, Curr
 	}
 
 	public record CurriculumItem(String code, String name, int hours, String kind, boolean mandatory, boolean activity,
-			boolean scheduledInTerms, Integer suggestedTerm, List<String> prerequisites) {
+			boolean scheduledInTerms, @Schema(nullable = true) Integer suggestedTerm, List<String> prerequisites) {
 	}
 
-	public record TrackView(String slug, String name, String description, List<String> components) {
+	public record TrackView(String slug, String name, @Schema(nullable = true) String description, List<String> components) {
 	}
 
 	public static CurriculumDetail of(Curriculum curriculum) {

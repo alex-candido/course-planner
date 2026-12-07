@@ -12,7 +12,7 @@ export function useInstitutionSearch() {
     q: str(route.query.q), category: str(route.query.category), uf: str(route.query.uf),
   }))
   const filtered = computed(() => !!(filters.value.q || filters.value.category || filters.value.uf))
-  const states = computed(() => [...new Set(data.value.map(i => i.state ?? ''))].filter(Boolean).sort())
+  const states = computed(() => [...new Set(data.value.map(i => i.state))].filter(Boolean).sort())
   const found = computed(() => {
     const { q, category, uf } = filters.value
     return data.value.filter(i =>

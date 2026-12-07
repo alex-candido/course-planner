@@ -9,14 +9,14 @@ const props = defineProps<{
   undoAllTo: RouteLocationRaw
 }>()
 
-const name = (code?: string) => props.catalog.get(code ?? '')?.name ?? code ?? ''
+const name = (code: string) => props.catalog.get(code)?.name ?? code
 
 function describe(a: Adjustment) {
   const add = a.kind === 'add'
   if (!a.applied) {
     return add ? `não coube em ${a.label}: os pré-requisitos ainda não estão cumpridos antes dele` : 'não mudou nada no plano'
   }
-  const moved = a.moved ?? []
+  const moved = a.moved
   const parts = [add ? `em ${a.label}` : `fora de ${a.label}`]
   if (moved.length) parts.push(`${add ? 'mudou' : 'empurrou'} ${moved.length}: ${moved.slice(0, 3).map(name).join(', ')}${moved.length > 3 ? '…' : ''}`)
   if (a.graduationWithout && a.graduationWithout !== props.plan.graduation) {
@@ -33,7 +33,7 @@ function describe(a: Adjustment) {
     span.adjustments-kind {{ a.kind === 'add' ? '+' : '−' }}
     span #[strong {{ name(a.code) }}] · {{ describe(a) }}
     NuxtLink.adjustments-undo(:to="undoTo(a.kind === 'add' ? 'add' : 'skip', `${a.code}-${a.term}`)" replace :aria-label="`Desfazer: ${name(a.code)}`" title="Desfazer") ✕
-  NuxtLink.adjustments-undo-all(v-if="(plan.adjustments?.length ?? 0) > 1" :to="undoAllTo" replace) desfazer todos
+  NuxtLink.adjustments-undo-all(v-if="plan.adjustments.length > 1" :to="undoAllTo" replace) desfazer todos
 </template>
 
 <style>

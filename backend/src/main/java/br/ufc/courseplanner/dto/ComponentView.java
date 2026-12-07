@@ -3,6 +3,7 @@ package br.ufc.courseplanner.dto;
 import java.util.List;
 
 import br.ufc.courseplanner.model.CurriculumComponent;
+import io.swagger.v3.oas.annotations.media.Schema;
 
 public record ComponentView(
 		String code,
@@ -11,7 +12,7 @@ public record ComponentView(
 		String kind,
 		String nature,
 		boolean mandatory,
-		Integer suggestedTerm,
+		@Schema(nullable = true) Integer suggestedTerm,
 		boolean inTrack,
 		List<String> missing) {
 	public static ComponentView of(CurriculumComponent item, boolean inTrack, List<String> missing) {

@@ -12,19 +12,19 @@ export function useCourseSearch(detail: Ref<InstitutionDetail | null | undefined
   const filtered = computed(() => Object.values(filters.value).some(Boolean))
 
   const campuses = computed(() => detail.value?.campuses ?? [])
-  const allCourses = computed(() => campuses.value.flatMap(c => c.courses ?? []))
+  const allCourses = computed(() => campuses.value.flatMap(c => c.courses))
   const options = computed(() => ({
-    campuses: campuses.value.map(c => ({ value: c.slug ?? '', label: (c.name ?? '').replace(/^Campus d[aeo]s? /, '') })),
-    shifts: unique(allCourses.value.map(c => [c.shift ?? '', c.shiftLabel ?? ''])),
-    degrees: unique(allCourses.value.map(c => [c.degree ?? '', c.degreeLabel ?? ''])),
+    campuses: campuses.value.map(c => ({ value: c.slug, label: c.name.replace(/^Campus d[aeo]s? /, '') })),
+    shifts: unique(allCourses.value.map(c => [c.shift, c.shiftLabel])),
+    degrees: unique(allCourses.value.map(c => [c.degree, c.degreeLabel])),
   }))
 
   const groups = computed(() => {
     const { q, campus, shift, degree } = filters.value
     return campuses.value
       .filter(c => !campus || c.slug === campus)
-      .map(c => ({ ...c, courses: (c.courses ?? []).filter(course =>
-        (!q || plain(course.name ?? '').includes(plain(q.trim())))
+      .map(c => ({ ...c, courses: c.courses.filter(course =>
+        (!q || plain(course.name).includes(plain(q.trim())))
         && (!shift || course.shift === shift)
         && (!degree || course.degree === degree)) }))
       .filter(c => c.courses.length)

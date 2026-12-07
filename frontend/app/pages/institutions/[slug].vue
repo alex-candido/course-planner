@@ -6,11 +6,11 @@ const { data: detail, error } = await useAsyncData(`institution:${slug}`, () => 
 if (error.value || !detail.value) {
   throw createError({ statusCode: 404, statusMessage: 'Instituição não encontrada', fatal: true })
 }
-const institution = computed(() => detail.value?.institution ?? {})
+const institution = computed(() => detail.value!.institution)
 useSeoMeta({ title: () => `${institution.value.acronym} · Integra Universidade`, description: () => institution.value.name })
 
 const { filters, filtered, options, allCourses, groups, update, clear } = useCourseSearch(detail)
-const summary = computed(() => `${count(allCourses.value.length, 'curso', 'cursos')} · ${count(detail.value?.campuses?.length ?? 0, 'campus', 'campi')}`)
+const summary = computed(() => `${count(allCourses.value.length, 'curso', 'cursos')} · ${count(detail.value!.campuses.length, 'campus', 'campi')}`)
 </script>
 
 <template lang="pug">
@@ -18,12 +18,12 @@ const summary = computed(() => `${count(allCourses.value.length, 'curso', 'curso
   .institution-top
     SiteContainer
       .institution-top-inner
-        SiteBreadcrumb(:items="[{ label: 'Início', to: '/' }, { label: institution.acronym ?? '' }]")
+        SiteBreadcrumb(:items="[{ label: 'Início', to: '/' }, { label: institution.acronym }]")
         InstitutionsHeader(:institution="institution" :summary="summary")
   SiteContainer
     .institution-body
       InstitutionsCourseSearch(v-if="allCourses.length" :filters="filters" :campuses="options.campuses" :shifts="options.shifts" :degrees="options.degrees" @update="update")
-      InstitutionsCourseResults(:campuses="groups" :acronym="institution.acronym ?? ''" :filtered="filtered" :has-courses="allCourses.length > 0" :campus="filters.campus" @clear="clear" @show-campus="update({ campus: $event })")
+      InstitutionsCourseResults(:campuses="groups" :acronym="institution.acronym" :filtered="filtered" :has-courses="allCourses.length > 0" :campus="filters.campus" @clear="clear" @show-campus="update({ campus: $event })")
 </template>
 
 <style>
