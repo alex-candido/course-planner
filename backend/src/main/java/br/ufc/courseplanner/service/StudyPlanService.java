@@ -28,8 +28,11 @@ public class StudyPlanService {
 
 	public PlanResult plan(Curriculum curriculum, Transcript transcript, Optional<Track> track, PlanOptions options) {
 		var priority = new StudyPriority(track);
-		var planner = new TermPlanner(scheduledInTerms(curriculum, transcript, priority), transcript,
-				options, missingElectiveHours(curriculum, transcript));
+		var planner = new TermPlanner(
+				scheduledInTerms(curriculum, transcript, priority),
+				transcript,
+				options,
+				missingElectiveHours(curriculum, transcript));
 
 		var terms = new ArrayList<PlannedTerm>();
 		while (terms.size() < MAX_TERMS) {
@@ -40,8 +43,12 @@ public class StudyPlanService {
 			terms.add(PlannedTerm.of(terms.size() + 1, views(chosen, priority)));
 		}
 
-		return new PlanResult(options.maxHoursPerTerm(), terms, alongTheWay(curriculum, transcript),
-				unplanned(planner.remaining(), transcript), planner.missingElectiveHours());
+		return new PlanResult(
+				options.maxHoursPerTerm(),
+				terms,
+				alongTheWay(curriculum, transcript),
+				unplanned(planner.remaining(), transcript),
+				planner.missingElectiveHours());
 	}
 
 	static List<CurriculumComponent> scheduledInTerms(Curriculum curriculum, Transcript transcript,

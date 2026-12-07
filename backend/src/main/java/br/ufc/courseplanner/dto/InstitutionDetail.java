@@ -3,33 +3,70 @@ package br.ufc.courseplanner.dto;
 import java.util.Comparator;
 import java.util.List;
 
+import br.ufc.courseplanner.model.Campus;
+import br.ufc.courseplanner.model.Course;
 import br.ufc.courseplanner.model.Curriculum;
 import br.ufc.courseplanner.model.Institution;
 import br.ufc.courseplanner.service.support.Text;
 
 public record InstitutionDetail(InstitutionSummary institution, List<CampusCourses> campuses) {
-	public record CampusCourses(String slug, String name, String city, String state, List<CourseCard> courses) {
+
+	public record CampusCourses(
+			String slug,
+			String name,
+			String city,
+			String state,
+			List<CourseCard> courses) {
 	}
 
-	public record CourseCard(String slug, String name, String degree, String degreeLabel, String shift,
-			String shiftLabel, int standardSemesters, int totalHours, CurriculumRef current,
+	public record CourseCard(
+			String slug,
+			String name,
+			String degree,
+			String degreeLabel,
+			String shift,
+			String shiftLabel,
+			int standardSemesters,
+			int totalHours,
+			CurriculumRef current,
 			List<CurriculumRef> curricula) {
 	}
 
 	public static InstitutionDetail of(Institution institution) {
-		var campuses = institution.getCampuses().stream().map(campus -> new CampusCourses(campus.getSlug(), campus.getName(),
-				campus.getCity(), campus.getState(), campus.getCourses().stream()
-						.filter(c -> c.currentCurriculum().isPresent()).map(InstitutionDetail::course).toList()))
+		var campuses = institution.getCampuses().stream()
+				.map(InstitutionDetail::campus)
 				.toList();
+
 		return new InstitutionDetail(InstitutionSummary.of(institution), campuses);
 	}
 
-	private static CourseCard course(br.ufc.courseplanner.model.Course course) {
-		Curriculum current = course.currentCurriculum().orElseThrow();
-		return new CourseCard(course.getPublicSlug(), course.getName(), Text.value(course.getDegree()),
-				course.getDegree().getLabel(), Text.value(course.getShift()), course.getShift().getLabel(),
-				current.getStandardSemesters(), current.getLimits().totalMinHours(), CurriculumRef.of(current),
-				course.getCurricula().stream().sorted(Comparator.comparing(Curriculum::getCode).reversed())
-						.map(CurriculumRef::of).toList());
+	private static CampusCourses campus(Campus campus) {
+		var courses = campus.getCourses().stream()
+				.filter(course -> course.currentCurriculum().isPresent())
+				.map(InstitutionDetail::course)
+				.toList();
+
+		return new CampusCourses(campus.getSlug(), campus.getName(), campus.getCity(), campus.getState(), courses);
+	}
+
+	private static CourseCard course(Course course) {
+		var current = course.currentCurriculum().orElseThrow();
+
+		var curricula = course.getCurricula().stream()
+				.sorted(Comparator.comparing(Curriculum::getCode).reversed())
+				.map(CurriculumRef::of)
+				.toList();
+
+		return new CourseCard(
+				course.getPublicSlug(),
+				course.getName(),
+				Text.value(course.getDegree()),
+				course.getDegree().getLabel(),
+				Text.value(course.getShift()),
+				course.getShift().getLabel(),
+				current.getStandardSemesters(),
+				current.getLimits().totalMinHours(),
+				CurriculumRef.of(current),
+				curricula);
 	}
 }

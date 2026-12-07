@@ -26,21 +26,48 @@ public record PlanView(
 		List<Adjustment> adjustments,
 		@Schema(nullable = true) String graduation) {
 
-	public record PlanTerm(int number, String label, int hours, List<ComponentView> components, List<String> addable) {
+	public record PlanTerm(
+			int number,
+			String label,
+			int hours,
+			List<ComponentView> components,
+			List<String> addable) {
 	}
 
-	public record Adjustment(String kind, String code, int term, String label, boolean applied, List<String> moved,
+	public record Adjustment(
+			String kind,
+			String code,
+			int term,
+			String label,
+			boolean applied,
+			List<String> moved,
 			@Schema(nullable = true) String graduationWithout) {
 	}
 
-	public record Completed(String code, String name, int workloadHours, int completedHours, String kind,
-			String nature, boolean mandatory, @Schema(nullable = true) Integer suggestedTerm, boolean byEquivalence) {
+	public record Completed(
+			String code,
+			String name,
+			int workloadHours,
+			int completedHours,
+			String kind,
+			String nature,
+			boolean mandatory,
+			@Schema(nullable = true) Integer suggestedTerm,
+			boolean byEquivalence) {
 
 		public static Completed of(CurriculumComponent item, Transcript transcript, List<String> informed) {
-			var c = item.getComponent();
-			boolean byEquivalence = !(c instanceof Activity) && !informed.contains(c.getCode());
-			return new Completed(c.getCode(), c.getName(), c.getWorkloadHours(), c.completedHours(transcript),
-					c.kindLabel(), item.getNature().getLabel(), item.isMandatory(), item.getSuggestedTerm(),
+			var component = item.getComponent();
+			boolean byEquivalence = !(component instanceof Activity) && !informed.contains(component.getCode());
+
+			return new Completed(
+					component.getCode(),
+					component.getName(),
+					component.getWorkloadHours(),
+					component.completedHours(transcript),
+					component.kindLabel(),
+					item.getNature().getLabel(),
+					item.isMandatory(),
+					item.getSuggestedTerm(),
 					byEquivalence);
 		}
 	}

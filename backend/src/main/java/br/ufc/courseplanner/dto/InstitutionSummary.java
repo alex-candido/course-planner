@@ -3,13 +3,36 @@ package br.ufc.courseplanner.dto;
 import br.ufc.courseplanner.model.Institution;
 import br.ufc.courseplanner.service.support.Text;
 
-public record InstitutionSummary(String slug, String acronym, String name, String category, String categoryLabel,
-		String categoryPlural, String organization, String city, String state, int courseCount) {
-	public static InstitutionSummary of(Institution i) {
-		int courses = (int) i.getCampuses().stream().flatMap(c -> c.getCourses().stream())
-				.filter(c -> c.currentCurriculum().isPresent()).count();
-		return new InstitutionSummary(i.getSlug(), i.getAcronym(), i.getName(), Text.value(i.getCategory()),
-				i.getCategory().getLabel(), i.getCategory().getPluralLabel(), i.getOrganization().getLabel(),
-				i.getCity(), i.getState(), courses);
+public record InstitutionSummary(
+		String slug,
+		String acronym,
+		String name,
+		String category,
+		String categoryLabel,
+		String categoryPlural,
+		String organization,
+		String city,
+		String state,
+		int courseCount) {
+
+	public static InstitutionSummary of(Institution institution) {
+		var category = institution.getCategory();
+
+		int courseCount = (int) institution.getCampuses().stream()
+				.flatMap(campus -> campus.getCourses().stream())
+				.filter(course -> course.currentCurriculum().isPresent())
+				.count();
+
+		return new InstitutionSummary(
+				institution.getSlug(),
+				institution.getAcronym(),
+				institution.getName(),
+				Text.value(category),
+				category.getLabel(),
+				category.getPluralLabel(),
+				institution.getOrganization().getLabel(),
+				institution.getCity(),
+				institution.getState(),
+				courseCount);
 	}
 }

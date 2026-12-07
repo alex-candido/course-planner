@@ -78,27 +78,48 @@ public class CurriculumService {
 		var plan = studyPlan.plan(curriculum, transcript, track, options);
 		var report = availability.check(curriculum, transcript, track);
 		var scheduled = StudyPlanService.scheduledInTerms(curriculum, transcript, new StudyPriority(track));
+
 		var terms = plan.terms().stream()
-				.map(t -> new PlanTerm(t.number(), start.labelOf(t.number()), t.hours(), t.components(),
-						addable(scheduled, transcript, plan.terms(), t, options)))
+				.map(term -> new PlanTerm(
+						term.number(),
+						start.labelOf(term.number()),
+						term.hours(),
+						term.components(),
+						addable(scheduled, transcript, plan.terms(), term, options)))
 				.toList();
-		var adjustments = Stream.concat(
+
+		var changes = Stream.concat(
 				PlanChange.parseAll(Kind.SKIP, options.deferred()),
-				PlanChange.parseAll(Kind.ADD, options.added()))
-				.map(change -> adjustment(change, plan,
-						studyPlan.plan(curriculum, transcript, track, options.without(change.raw())), start))
+				PlanChange.parseAll(Kind.ADD, options.added()));
+		var adjustments = changes
+				.map(change -> {
+					var without = studyPlan.plan(curriculum, transcript, track, options.without(change.raw()));
+					return adjustment(change, plan, without, start);
+				})
 				.toList();
+
 		var completed = curriculum.getComponents().stream()
 				.filter(item -> item.getComponent().completedHours(transcript) > 0)
 				.map(item -> Completed.of(item, transcript, done))
 				.toList();
 
-		return new PlanView(progress.calculate(curriculum, transcript, track), track.map(Track::getSlug).orElse(null),
-				options.maxHoursPerTerm(), options.maxComponentsPerTerm(),
-				sorted(options.deferred()), sorted(options.added()),
-				limits.minHoursPerTerm(), limits.maxHoursPerTerm(),
-				terms, plan.alongTheWay(), plan.unplanned(), plan.missingElectiveHours(),
-				report.available(), report.blocked(), completed, adjustments,
+		return new PlanView(
+				progress.calculate(curriculum, transcript, track),
+				track.map(Track::getSlug).orElse(null),
+				options.maxHoursPerTerm(),
+				options.maxComponentsPerTerm(),
+				sorted(options.deferred()),
+				sorted(options.added()),
+				limits.minHoursPerTerm(),
+				limits.maxHoursPerTerm(),
+				terms,
+				plan.alongTheWay(),
+				plan.unplanned(),
+				plan.missingElectiveHours(),
+				report.available(),
+				report.blocked(),
+				completed,
+				adjustments,
 				graduation(start, plan));
 	}
 
@@ -106,6 +127,7 @@ public class CurriculumService {
 			List<PlannedTerm> terms, PlannedTerm term, PlanOptions options) {
 		var before = transcript.withPassed(codesUntil(terms, term.number() - 1));
 		var upToHere = codesUntil(terms, term.number());
+
 		return scheduled.stream()
 				.filter(item -> item.prerequisite().isSatisfiedBy(before))
 				.map(CurriculumComponent::getComponent)
@@ -120,11 +142,22 @@ public class CurriculumService {
 		var now = positions(plan);
 		var before = positions(without);
 		var applied = change.kind() == Kind.ADD ? now : before;
+
 		var moved = Stream.concat(now.keySet().stream(), before.keySet().stream())
-				.filter(code -> !code.equals(change.code()) && !Objects.equals(now.get(code), before.get(code)))
-				.distinct().sorted().toList();
-		return new Adjustment(value(change.kind()), change.code(), change.term(), start.labelOf(change.term()),
-				Objects.equals(applied.get(change.code()), change.term()), moved, graduation(start, without));
+				.filter(code -> !code.equals(change.code()))
+				.filter(code -> !Objects.equals(now.get(code), before.get(code)))
+				.distinct()
+				.sorted()
+				.toList();
+
+		return new Adjustment(
+				value(change.kind()),
+				change.code(),
+				change.term(),
+				start.labelOf(change.term()),
+				Objects.equals(applied.get(change.code()), change.term()),
+				moved,
+				graduation(start, without));
 	}
 
 	private static String graduation(Semester start, PlanResult plan) {

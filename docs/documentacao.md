@@ -601,17 +601,17 @@ O progresso, o plano e a disponibilidade tratam qualquer cadeira como `Curricula
 | Chamada | Onde | O que muda conforme a subclasse |
 |---|---|---|
 | `getComponent().completedHours(transcript)` | `service/ProgressService.java:35`, `model/CurricularComponent.java:78` | disciplina: tudo ou nada; atividade: as horas informadas |
-| `getComponent().isScheduledInTerms()` | `service/StudyPlanService.java:50` | a disciplina entra num semestre; complementares e extensão ficam "ao longo do curso" |
-| `component.kindLabel()` | `dto/ComponentView.java:21` | "Disciplina" ou o tipo da atividade ("Trabalho de Conclusão de Curso"…) |
+| `getComponent().isScheduledInTerms()` | `service/StudyPlanService.java:57` | a disciplina entra num semestre; complementares e extensão ficam "ao longo do curso" |
+| `component.kindLabel()` | `dto/ComponentView.java:26` | "Disciplina" ou o tipo da atividade ("Trabalho de Conclusão de Curso"…) |
 | `component.hourGroup(nature)` | `model/CurriculumComponent.java:61` | em qual grupo de horas a cadeira conta |
-| `prerequisite().isSatisfiedBy(transcript)` | `model/CurriculumComponent.java:78`, `service/CurriculumService.java:110`, `service/support/TermPlanner.java:33` | uma cadeira, todas (E) ou uma das alternativas (OU) |
+| `prerequisite().isSatisfiedBy(transcript)` | `model/CurriculumComponent.java:78`, `service/CurriculumService.java:132`, `service/support/TermPlanner.java:33` | uma cadeira, todas (E) ou uma das alternativas (OU) |
 | `prerequisite().missingFor(transcript)` | `service/AvailabilityService.java:26` | o que falta, conforme a regra |
 
 ### f) Modificadores public, protected e private
 
 - **public**: a interface das classes (`Curriculum.resolve` em `model/Curriculum.java:83`, `Transcript.of`…).
 - **protected**: `code`, `name` e `workloadHours` de `CurricularComponent` (`model/CurricularComponent.java:47-53`), usados pelas subclasses; os construtores protegidos das entidades (`model/Discipline.java:11`); `RequirementGroup.connector()` (`model/support/RequirementGroup.java:14`).
-- **private**: os atributos das entidades (`model/Curriculum.java:28-52`), lidos por getters que o Lombok gera (`@Getter` na classe; coleções têm getter próprio que devolve cópia só de leitura) e os métodos auxiliares dos services (`service/StudyPlanService.java:55`).
+- **private**: os atributos das entidades (`model/Curriculum.java:28-52`), lidos por getters que o Lombok gera (`@Getter` na classe; coleções têm getter próprio que devolve cópia só de leitura) e os métodos auxiliares dos services (`service/StudyPlanService.java:62`).
 
 ### g) Atributo e método estáticos (além do main)
 
