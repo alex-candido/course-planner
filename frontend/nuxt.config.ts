@@ -20,6 +20,7 @@ export default defineNuxtConfig({
   modules: ['shadcn-nuxt'],
   css: ['~/assets/css/main.css'],
   imports: { dirs: ['composables/api'] },
+  typescript: { tsConfig: { vueCompilerOptions: { plugins: ['@vue/language-plugin-pug'] } } },
   vite: { plugins: [tailwindReference, tailwindcss()] },
   shadcn: { prefix: '', componentDir: './app/components/ui' },
   routeRules: {
