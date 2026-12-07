@@ -18,7 +18,12 @@ public abstract class Requirement {
 		if (codes.size() == 1) {
 			return new ComponentRequirement(codes.iterator().next());
 		}
-		return new AllOfRequirement(codes.stream().map(ComponentRequirement::new).map(Requirement.class::cast).toList());
+		var children = codes.stream()
+				.map(ComponentRequirement::new)
+				.map(Requirement.class::cast)
+				.toList();
+
+		return new AllOfRequirement(children);
 	}
 
 	public static Requirement anyOf(List<Requirement> alternatives) {

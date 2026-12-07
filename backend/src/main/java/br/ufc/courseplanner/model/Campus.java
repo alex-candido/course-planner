@@ -55,7 +55,13 @@ public class Campus extends BaseEntity {
 		this.country = country;
 	}
 
-	public Course addCourse(String slug, String name, String icon, String color, Degree degree, Modality modality,
+	public Course addCourse(
+			String slug,
+			String name,
+			String icon,
+			String color,
+			Degree degree,
+			Modality modality,
 			Shift shift) {
 		var course = new Course(this, slug, name, icon, color, degree, modality, shift);
 		courses.add(course);

@@ -17,6 +17,9 @@ public record PlanChange(Kind kind, String code, int term, String raw) {
 		if (at < 1 || !value.substring(at + 1).matches("\\d{1,2}")) {
 			return Optional.empty();
 		}
-		return Optional.of(new PlanChange(kind, value.substring(0, at), Integer.parseInt(value.substring(at + 1)), value));
+		var code = value.substring(0, at);
+		var term = Integer.parseInt(value.substring(at + 1));
+
+		return Optional.of(new PlanChange(kind, code, term, value));
 	}
 }

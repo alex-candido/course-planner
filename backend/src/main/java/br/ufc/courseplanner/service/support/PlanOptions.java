@@ -5,8 +5,13 @@ import java.util.Set;
 
 import br.ufc.courseplanner.model.Curriculum.HourLimits;
 
-public record PlanOptions(int maxHoursPerTerm, Integer maxComponentsPerTerm, Set<String> deferred, Set<String> added,
+public record PlanOptions(
+		int maxHoursPerTerm,
+		Integer maxComponentsPerTerm,
+		Set<String> deferred,
+		Set<String> added,
 		int maxHoursWithAdded) {
+
 	public PlanOptions {
 		deferred = deferred == null ? Set.of() : Set.copyOf(deferred);
 		added = added == null ? Set.of() : Set.copyOf(added);
@@ -26,9 +31,14 @@ public record PlanOptions(int maxHoursPerTerm, Integer maxComponentsPerTerm, Set
 	}
 
 	public PlanOptions within(HourLimits limits) {
-		int hours = maxHoursPerTerm <= 0 ? limits.maxHoursPerTerm()
+		int hours = maxHoursPerTerm <= 0
+				? limits.maxHoursPerTerm()
 				: Math.clamp(maxHoursPerTerm, limits.minHoursPerTerm(), limits.maxHoursPerTerm());
-		Integer components = maxComponentsPerTerm == null || maxComponentsPerTerm < 1 ? null : maxComponentsPerTerm;
+
+		Integer components = maxComponentsPerTerm == null || maxComponentsPerTerm < 1
+				? null
+				: maxComponentsPerTerm;
+
 		return new PlanOptions(hours, components, deferred, added, limits.maxHoursPerTerm());
 	}
 
@@ -37,13 +47,21 @@ public record PlanOptions(int maxHoursPerTerm, Integer maxComponentsPerTerm, Set
 	}
 
 	public OptionalInt addedTerm(String code) {
-		return added.stream().filter(a -> a.startsWith(code + "-")).map(a -> a.substring(code.length() + 1))
-				.filter(n -> n.matches("\\d{1,2}")).mapToInt(Integer::parseInt).min();
+		return added.stream()
+				.filter(value -> value.startsWith(code + "-"))
+				.map(value -> value.substring(code.length() + 1))
+				.filter(term -> term.matches("\\d{1,2}"))
+				.mapToInt(Integer::parseInt)
+				.min();
 	}
 
 	public PlanOptions without(String adjustment) {
-		return new PlanOptions(maxHoursPerTerm, maxComponentsPerTerm, minus(deferred, adjustment),
-				minus(added, adjustment), maxHoursWithAdded);
+		return new PlanOptions(
+				maxHoursPerTerm,
+				maxComponentsPerTerm,
+				minus(deferred, adjustment),
+				minus(added, adjustment),
+				maxHoursWithAdded);
 	}
 
 	private static Set<String> minus(Set<String> set, String value) {

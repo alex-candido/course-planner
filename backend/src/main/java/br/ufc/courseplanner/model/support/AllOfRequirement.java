@@ -14,7 +14,10 @@ public class AllOfRequirement extends RequirementGroup {
 
 	@Override
 	public List<String> missingFor(Transcript transcript) {
-		return getChildren().stream().flatMap(child -> child.missingFor(transcript).stream()).distinct().toList();
+		return getChildren().stream()
+				.flatMap(child -> child.missingFor(transcript).stream())
+				.distinct()
+				.toList();
 	}
 
 	@Override

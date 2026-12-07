@@ -15,7 +15,10 @@ public class TermPlanner {
 	private int term;
 	private Transcript planned;
 
-	public TermPlanner(List<CurriculumComponent> pending, Transcript transcript, PlanOptions options,
+	public TermPlanner(
+			List<CurriculumComponent> pending,
+			Transcript transcript,
+			PlanOptions options,
 			int missingElectiveHours) {
 		this.pending = new ArrayList<>(pending);
 		this.planned = transcript;
@@ -24,37 +27,56 @@ public class TermPlanner {
 	}
 
 	public List<CurriculumComponent> nextTerm() {
-		var chosen = new ArrayList<CurriculumComponent>();
 		term++;
+		var chosen = new ArrayList<CurriculumComponent>();
+
+		int total = takeAddedHere(chosen);
+		fill(chosen, total);
+
+		planned = planned.withPassed(chosen.stream().map(item -> item.getComponent().getCode()).toList());
+		return chosen;
+	}
+
+	private int takeAddedHere(List<CurriculumComponent> chosen) {
 		int total = 0;
-		for (Iterator<CurriculumComponent> it = pending.iterator(); it.hasNext();) {
+
+		for (var it = pending.iterator(); it.hasNext();) {
 			var item = it.next();
-			if (addedHere(item) && total + hours(item) <= options.maxHoursWithAdded()
-					&& item.prerequisite().isSatisfiedBy(planned)) {
+			boolean fitsTotal = total + hours(item) <= options.maxHoursWithAdded();
+
+			if (addedHere(item) && fitsTotal && item.prerequisite().isSatisfiedBy(planned)) {
 				total += take(item, chosen, it);
 			}
 		}
+
+		return total;
+	}
+
+	private void fill(List<CurriculumComponent> chosen, int total) {
 		int load = 0;
 		int count = 0;
-		for (Iterator<CurriculumComponent> it = pending.iterator(); it.hasNext();) {
+
+		for (var it = pending.iterator(); it.hasNext();) {
 			var item = it.next();
-			if (fits(item, load, count) && total + hours(item) <= options.maxHoursWithAdded()) {
+			boolean fitsTotal = total + hours(item) <= options.maxHoursWithAdded();
+
+			if (fits(item, load, count) && fitsTotal) {
 				int hours = take(item, chosen, it);
 				load += hours;
 				total += hours;
 				count++;
 			}
 		}
-		planned = planned.withPassed(chosen.stream().map(item -> item.getComponent().getCode()).toList());
-		return chosen;
 	}
 
 	private int take(CurriculumComponent item, List<CurriculumComponent> chosen, Iterator<CurriculumComponent> it) {
 		chosen.add(item);
+		it.remove();
+
 		if (!item.isMandatory()) {
 			missingElectiveHours -= hours(item);
 		}
-		it.remove();
+
 		return hours(item);
 	}
 
@@ -73,6 +95,7 @@ public class TermPlanner {
 	private boolean fits(CurriculumComponent item, int load, int count) {
 		boolean electiveNotNeeded = !item.isMandatory() && missingElectiveHours <= 0;
 		var limit = options.maxComponentsPerTerm();
+
 		return !electiveNotNeeded
 				&& load + hours(item) <= options.maxHoursPerTerm()
 				&& (limit == null || count < limit)

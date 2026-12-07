@@ -34,7 +34,9 @@ public class CurriculumController {
 
 	// GET /api/curricula/{slug}/check?done=CB0704&h.ECP0002=40
 	@GetMapping("/check")
-	public TranscriptCheck check(@PathVariable String slug, @RequestParam(required = false) List<String> done,
+	public TranscriptCheck check(
+			@PathVariable String slug,
+			@RequestParam(required = false) List<String> done,
 			@RequestParam Map<String, String> params) {
 		return curricula.check(slug, StudentParams.done(done), StudentParams.hours(params))
 				.orElseThrow(CurriculumController::notFound);
@@ -42,15 +44,24 @@ public class CurriculumController {
 
 	// GET /api/curricula/{slug}/plan?done=…&track=ia&hours=320&courses=5&skip=CK0211-1&add=CK0212-2
 	@GetMapping("/plan")
-	public PlanView plan(@PathVariable String slug, @RequestParam(required = false) List<String> done,
-			@RequestParam(required = false) String track, @RequestParam(required = false) Integer hours,
-			@RequestParam(required = false) Integer courses, @RequestParam(required = false) List<String> skip,
+	public PlanView plan(
+			@PathVariable String slug,
+			@RequestParam(required = false) List<String> done,
+			@RequestParam(required = false) String track,
+			@RequestParam(required = false) Integer hours,
+			@RequestParam(required = false) Integer courses,
+			@RequestParam(required = false) List<String> skip,
 			@RequestParam(required = false) List<String> add,
 			@RequestParam Map<String, String> params) {
-		var options = new PlanOptions(hours == null ? 0 : hours, courses, skip == null ? Set.of() : Set.copyOf(skip),
+		var options = new PlanOptions(
+				hours == null ? 0 : hours,
+				courses,
+				skip == null ? Set.of() : Set.copyOf(skip),
 				add == null ? Set.of() : Set.copyOf(add));
-		return curricula.plan(slug, StudentParams.done(done), StudentParams.hours(params),
-				track == null || track.isBlank() ? null : track, options).orElseThrow(CurriculumController::notFound);
+		var trackSlug = track == null || track.isBlank() ? null : track;
+
+		return curricula.plan(slug, StudentParams.done(done), StudentParams.hours(params), trackSlug, options)
+				.orElseThrow(CurriculumController::notFound);
 	}
 
 	private static ResponseStatusException notFound() {

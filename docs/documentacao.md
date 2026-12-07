@@ -604,7 +604,7 @@ O progresso, o plano e a disponibilidade tratam qualquer cadeira como `Curricula
 | `getComponent().isScheduledInTerms()` | `service/StudyPlanService.java:57` | a disciplina entra num semestre; complementares e extensão ficam "ao longo do curso" |
 | `component.kindLabel()` | `dto/ComponentView.java:26` | "Disciplina" ou o tipo da atividade ("Trabalho de Conclusão de Curso"…) |
 | `component.hourGroup(nature)` | `model/CurriculumComponent.java:61` | em qual grupo de horas a cadeira conta |
-| `prerequisite().isSatisfiedBy(transcript)` | `model/CurriculumComponent.java:78`, `service/CurriculumService.java:132`, `service/support/TermPlanner.java:33` | uma cadeira, todas (E) ou uma das alternativas (OU) |
+| `prerequisite().isSatisfiedBy(transcript)` | `model/CurriculumComponent.java:78`, `service/CurriculumService.java:132`, `service/support/TermPlanner.java:47` | uma cadeira, todas (E) ou uma das alternativas (OU) |
 | `prerequisite().missingFor(transcript)` | `service/AvailabilityService.java:26` | o que falta, conforme a regra |
 
 ### f) Modificadores public, protected e private
@@ -616,7 +616,7 @@ O progresso, o plano e a disponibilidade tratam qualquer cadeira como `Curricula
 ### g) Atributo e método estáticos (além do main)
 
 - **Atributos**: `CurricularComponent.HOURS_PER_CREDIT` (`model/CurricularComponent.java:40`), usado em `credits()` (linha 100); `Course.DEFAULT_ICON` (`model/Course.java:26`); `StudyPlanService.MAX_TERMS` (`service/StudyPlanService.java:23`).
-- **Métodos** (fábricas): `Requirement.none()`, `allOf()` e `anyOf()` (`model/support/Requirement.java:13-24`), `Transcript.of()` (`model/support/Transcript.java:19`), `PlanOptions.hours()` (`service/support/PlanOptions.java:24`), `Semester.after()` (`service/support/Semester.java:6`), `CoherenceAlerts.of()` (`service/support/CoherenceAlerts.java:20`) e `ComponentNames.of()` (`service/support/ComponentNames.java:12`).
+- **Métodos** (fábricas): `Requirement.none()`, `allOf()` e `anyOf()` (`model/support/Requirement.java:13-29`), `Transcript.of()` (`model/support/Transcript.java:19`), `PlanOptions.hours()` (`service/support/PlanOptions.java:29`), `Semester.after()` (`service/support/Semester.java:6`), `CoherenceAlerts.of()` (`service/support/CoherenceAlerts.java:20`) e `ComponentNames.of()` (`service/support/ComponentNames.java:12`).
 
 ### h) Diagrama de classes
 

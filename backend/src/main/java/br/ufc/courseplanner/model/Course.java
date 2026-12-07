@@ -59,7 +59,14 @@ public class Course extends BaseEntity {
 	protected Course() {
 	}
 
-	Course(Campus campus, String slug, String name, String icon, String color, Degree degree, Modality modality,
+	Course(
+			Campus campus,
+			String slug,
+			String name,
+			String icon,
+			String color,
+			Degree degree,
+			Modality modality,
 			Shift shift) {
 		this.campus = campus;
 		this.slug = slug;
@@ -71,7 +78,11 @@ public class Course extends BaseEntity {
 		this.shift = shift;
 	}
 
-	public Curriculum addCurriculum(String code, Curriculum.HourLimits limits, int minSemesters, int maxSemesters,
+	public Curriculum addCurriculum(
+			String code,
+			Curriculum.HourLimits limits,
+			int minSemesters,
+			int maxSemesters,
 			int standardSemesters) {
 		var curriculum = new Curriculum(this, code, limits, minSemesters, maxSemesters, standardSemesters);
 		curricula.add(curriculum);
