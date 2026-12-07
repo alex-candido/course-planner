@@ -43,10 +43,10 @@ li.integra-plans-saved-plan
     button.btn-secondary(type="button" @click="duplicate(plan)") Duplicar
     button.btn-secondary(type="button" @click="startRename") Renomear
     button.saved-plan-delete(type="button" @click="confirming = true") Apagar
-  .saved-plan-confirm(v-else)
-    span Apagar este plano? Não dá para desfazer.
-    button.saved-plan-delete-confirm(type="button" @click="remove(plan)") Sim, apagar
+  .saved-plan-confirm(v-else role="alert")
+    span.saved-plan-confirm-text Apagar este plano? Não dá para desfazer.
     button.btn-secondary(type="button" @click="confirming = false") Cancelar
+    button.saved-plan-delete-confirm(type="button" @click="remove(plan)") Sim, apagar
 </template>
 
 <style>
@@ -63,8 +63,12 @@ li.integra-plans-saved-plan
   .saved-plan-summary { @apply rounded-lg bg-canvas px-3 py-2 text-sm; }
   .saved-plan-actions { @apply flex flex-wrap items-center gap-2 pt-2; }
   .saved-plan-actions .btn-primary { @apply gap-1.5; }
+  .saved-plan-actions, .saved-plan-confirm {
+    .btn-primary, .btn-secondary, .saved-plan-delete, .saved-plan-delete-confirm { @apply px-3 py-1.5 text-xs; }
+  }
   .saved-plan-delete { @apply btn ml-auto text-muted hover:text-ink hover:underline; }
-  .saved-plan-confirm { @apply flex flex-wrap items-center gap-2 rounded-lg bg-accent-soft px-3 py-2 text-sm; }
-  .saved-plan-delete-confirm { @apply btn bg-ink text-white hover:bg-ink/90; }
+  .saved-plan-confirm { @apply flex flex-wrap items-center gap-2 pt-2; }
+  .saved-plan-confirm-text { @apply mr-auto text-sm font-medium; }
+  .saved-plan-delete-confirm { @apply btn border border-transparent bg-red-600 text-white hover:bg-red-700; }
 }
 </style>
