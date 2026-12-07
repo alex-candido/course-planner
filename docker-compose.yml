@@ -24,6 +24,9 @@ services:
       POSTGRES_DB: ${INTEGRA_DB_NAME:?defina INTEGRA_DB_NAME no .env}
       POSTGRES_USER: ${INTEGRA_DB_USER:?defina INTEGRA_DB_USER no .env}
       POSTGRES_PASSWORD: ${INTEGRA_DB_PASSWORD:?defina INTEGRA_DB_PASSWORD no .env}
+    # para abrir o banco de fora do Docker (VS Code, DBeaver): localhost:5437
+    ports:
+      - "127.0.0.1:${INTEGRA_DB_PORT:-5437}:5432"
     volumes:
       - db-data:/var/lib/postgresql/data
       - ./docker/db/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
