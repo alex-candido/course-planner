@@ -1,6 +1,6 @@
 # Páginas: especificação da interface
 
-Decisões de UX antes da integração com os dados. Primeiro o design (protótipos em `/mockups/...` com dados fictícios no formato que o Java vai entregar); depois a integração. Atualizado a cada página fechada.
+Decisões de UX das telas do site (`frontend/`, Nuxt), que lê a API do backend. Só dados reais: o que está no seed.
 
 ## Fluxo
 
@@ -32,7 +32,7 @@ resources :plans, only: [:index]
 
 | Ação | Rota | Página |
 |---|---|---|
-| `institutions#index` | `/institutions` | busca da inicial (fragmento htmx / sem JS) |
+| `institutions#index` | `/institutions` | redireciona para a inicial |
 | `institutions#show` | `/institutions/ufc` | Instituição |
 | `courses#index` | `/campuses/{slug}/courses` | lista de um campus (se precisar) |
 | `courses#show` | `/courses/ufc-pici-engenharia-de-computacao` | ficha do curso (se precisar) |
@@ -50,7 +50,7 @@ No Spring: um controller por recurso (`InstitutionController`, `CourseController
 - **Uma ação principal por tela**; cor reservada à situação das cadeiras (concluída, pode cursar, bloqueada).
 - **Ícones** Lucide (SVG, mixin `+icon`), poucos e sempre com rótulo.
 - **Cada número vem de um único lugar no Java**; o template só lê campos (nada de método no Pug).
-- Tudo funciona sem JavaScript; htmx e Alpine só melhoram (resultados ao digitar, recolher seções).
+- As páginas vêm renderizadas do servidor (Nuxt SSR); busca, filtros e o painel ao vivo rodam no navegador.
 - **Trilha (breadcrumb) linkável:** todo item é link para a sua página, menos o último (a página atual, sem link e marcado com `aria-current="page"`). O campus leva à instituição filtrada por ele. Ex.: Início (`/`) › UFC (`/institutions/ufc`) › Campus do Pici (`/institutions/ufc?campus=pici`) › Engenharia de Computação.
 
 ## 1. Início (`/`) — fechada
@@ -63,7 +63,7 @@ Objetivo: levar o aluno até a instituição. De cima para baixo:
    - **Filtros:** categoria administrativa (Todas, Federais, Estaduais, Municipais, Particulares) e estado (UF). Combinam entre si e com a busca. Ficam na URL (`/?q=ufc&category=federal&uf=CE`).
    - **Prévia por categoria** com "Todas": cada grupo mostra até 4 cards e "ver todas (N)"; grupo vazio não aparece. Clicar numa categoria mostra o grupo completo.
    - **Card / resultado:** sigla em destaque, nome completo, selo da categoria, tipo (Universidade, Instituto Federal, Centro Universitário, Faculdade), cidade/UF da sede, cursos no catálogo ("3 cursos"). Clique → página da instituição.
-   - **Resultados ao digitar** (htmx), respeitando os filtros; sem JS, Enter envia e a página volta filtrada.
+   - **Resultados ao digitar**, respeitando os filtros (o catálogo vem inteiro da API e é filtrado no site).
    - **Sem resultado:** "Ainda não temos *X* no catálogo", lembrando os filtros ativos.
 4. **Como funciona:** três passos com ícone e uma frase (escolha o curso; marque o que já cursou, o app avisa se algo não bate; veja e salve o plano).
 5. **Footer:** logo, origem dos dados (estruturas curriculares públicas, SIGAA), trabalho de POO (SMD0017, UFC), repositório.
@@ -99,7 +99,7 @@ Objetivo: o aluno informar a situação dele. A trilha e a carga por semestre **
    - optativas numa seção própria, com busca;
    - atividades numa seção própria, com campo de horas (TCC, estágio, complementares, extensão);
    - abre no primeiro semestre ainda incompleto; os completos ficam recolhidos.
-5. **Painel lateral fixo, ao vivo (htmx):**
+5. **Painel lateral fixo, ao vivo** (`/api/curricula/{slug}/check` a cada marcação):
    - progresso: total (percentual e horas) e por grupo (obrigatórias, optativas, atividades);
    - **alertas de coerência** com contagem no título; linguagem simples; clicar leva à cadeira. Avisam, **não bloqueiam** (pode haver equivalência ou dispensa):
      - cadeira marcada sem o pré-requisito;
@@ -114,8 +114,8 @@ Fica de fora: "o que esta cadeira libera" com códigos (se voltar, como dica ao 
 Objetivo: responder "quando me formo e o que curso em cada semestre".
 
 1. **Trilha e etapas:** a trilha terminando em "Plano"; indicador com a etapa ③ ativa.
-2. **Resumo em destaque:** "Faltam X h" com a barra do total e "Formatura prevista: N semestres" (opcional: data aproximada, "se começar em 2027.1, termina em 2030.1"). Se o plano não fecha (bloqueadas ou optativas que não couberam), um aviso explica o que falta.
-3. **Opções do plano:** trilha de interesse (optativas dela primeiro, marcadas com ★) e carga por semestre (horas e/ou cadeiras). Mudar uma opção regera o plano na hora (htmx); tudo na URL.
+2. **Resumo em destaque:** "Faltam X h" com a barra do total e "Formatura prevista: 2030.1 (7 semestres)". Os semestres do plano têm o nome do calendário ("2027.1 · próximo semestre", "2027.2"…), não "1º semestre", para não confundir com o semestre do curso. Se o plano não fecha (bloqueadas ou optativas que não couberam), um aviso explica o que falta.
+3. **Opções do plano:** trilha de interesse (optativas dela primeiro, marcadas com ★) e carga por semestre (horas e/ou cadeiras). Mudar uma opção regera o plano na hora; tudo na URL.
 4. **Abas:**
    - **Plano:** um cartão por semestre (horas e cadeiras; trilha com ★). Cada cadeira tem **"adiar"** (sai do semestre e o plano é regerado sem ela naquele período). Atividades que não entram em semestre aparecem em "Ao longo do curso".
    - **Pode cursar agora:** obrigatórias primeiro, depois as da trilha, depois as outras optativas.

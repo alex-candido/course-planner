@@ -11,7 +11,7 @@ import br.ufc.courseplanner.dto.InstitutionDetail;
 import br.ufc.courseplanner.dto.InstitutionSummary;
 import br.ufc.courseplanner.support.CleanDatabaseConfig;
 
-// Sobre o seed: 18 instituições, só a UFC com cursos (3, no Campus do Pici).
+// Sobre o seed: só a UFC, com 3 cursos no Campus do Pici.
 @SpringBootTest
 @Import(CleanDatabaseConfig.class)
 class CatalogServiceTest {
@@ -22,7 +22,7 @@ class CatalogServiceTest {
 	void shouldListInstitutionsWithCategoryOrganizationAndCourseCount() {
 		var all = catalog.search(null, null, null);
 
-		assertThat(all).hasSize(18);
+		assertThat(all).hasSize(1);
 		assertThat(all).filteredOn(i -> i.slug().equals("ufc")).singleElement().satisfies(ufc -> {
 			assertThat(ufc.category()).isEqualTo("federal");
 			assertThat(ufc.categoryLabel()).isEqualTo("Federal");
@@ -34,14 +34,15 @@ class CatalogServiceTest {
 
 	@Test
 	void shouldSearchByAcronymNameOrCityIgnoringAccents() {
-		assertThat(catalog.search("ceara", null, null)).extracting(InstitutionSummary::acronym)
-				.containsExactlyInAnyOrder("UFC", "IFCE", "UECE");
+		assertThat(catalog.search("ceara", null, null)).extracting(InstitutionSummary::acronym).containsExactly("UFC");
+		assertThat(catalog.search("fortaleza", null, null)).extracting(InstitutionSummary::acronym).containsExactly("UFC");
+		assertThat(catalog.search("usp", null, null)).isEmpty();
 	}
 
 	@Test
 	void shouldCombineCategoryAndState() {
-		assertThat(catalog.search(null, "state", "SP")).extracting(InstitutionSummary::acronym)
-				.containsExactlyInAnyOrder("USP", "Unicamp");
+		assertThat(catalog.search(null, "federal", "CE")).extracting(InstitutionSummary::acronym).containsExactly("UFC");
+		assertThat(catalog.search(null, "state", "CE")).isEmpty();
 	}
 
 	@Test

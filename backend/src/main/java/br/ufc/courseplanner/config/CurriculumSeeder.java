@@ -54,7 +54,6 @@ public class CurriculumSeeder implements ApplicationRunner {
 			return;
 		}
 		if (courses.count() > 0) {
-			addMissingInstitutions();
 			return;
 		}
 		Map<String, Institution> institutionsBySlug = seedInstitutions();
@@ -72,14 +71,6 @@ public class CurriculumSeeder implements ApplicationRunner {
 		seedTracks(curricula, catalog);
 		log.info("CurriculumSeeder: {} instituições, {} campi, {} cadeiras, {} cursos e {} estruturas curriculares",
 				institutionsBySlug.size(), campuses.size(), catalog.size(), coursesByKey.size(), curricula.size());
-	}
-
-	// Banco com cursos de uma versão anterior do seed: só entram as instituições novas da lista (pelo slug).
-	private void addMissingInstitutions() {
-		var missing = seedInstitutions().values().stream()
-				.filter(institution -> institutions.findBySlug(institution.getSlug()).isEmpty()).toList();
-		institutions.saveAll(missing);
-		log.info("CurriculumSeeder: banco já tem cursos; {} instituição(ões) nova(s) incluída(s)", missing.size());
 	}
 
 	private Map<String, Institution> seedInstitutions() {

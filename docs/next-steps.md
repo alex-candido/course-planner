@@ -19,7 +19,10 @@ Atualizado em 2026-12-06. Branch de trabalho: `main`.
 | As 3 telas | — | Início com cards por instituição/campus; matriz por semestre com checkboxes, optativas, atividades, trilha e horas por semestre; resultado com progresso, disponibilidade e plano. `HomeController`, `CurriculumController`, `CurriculumPage` e mixins Pug |
 | Campus, curso e trilhas | — | V7: campus é o espaço físico (Campus do Pici, Fortaleza/CE) e não o município; o curso ganha grau, modalidade e turno; a matriz ganha duração mínima/padrão/máxima em semestres. Trilhas sugeridas para os três cursos |
 
-60 testes passando (`docker compose run --rm test`). Telas: início, marcar o que cursei, resultado e `/design-system`.
+| Integração das telas | `0bec185`…`8a698ba` | Instituição ganha categoria, organização e sede (V8); slugs públicos (`/curricula/ufc-pici-engenharia-de-computacao-2024-1`); plano com limite de cadeiras e "adiar". O backend vai para `backend/` como API REST e sai o Pug |
+| Front em Nuxt | — | `frontend/` (Nuxt 4): início, instituição, etapa 2 (o que já cursei), etapa 3 (plano com semestres no calendário) e Meus planos (`localStorage`) |
+
+65 testes passando (`docker compose run --rm test`). Site em http://localhost:3000; especificação das telas em [ui/pages.md](ui/pages.md).
 
 ## Decisões já tomadas
 

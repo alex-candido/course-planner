@@ -1,4 +1,4 @@
-# Planejador de Curso
+# Integra · Planejador de Curso
 
 **Quanto falta para você se formar?** Escolha o seu curso de graduação, marque o que já cursou e descubra:
 
@@ -12,35 +12,21 @@ Funciona como uma calculadora: sem cadastro e sem login. Trabalho final de Progr
 
 ## Como rodar
 
-### Com Docker (recomendado)
-
-Só é preciso ter o **Docker** (com o Compose).
+Só é preciso ter o **Docker** (com o Compose). O projeto tem duas partes: `backend/` (API Spring Boot) e
+`frontend/` (site em Nuxt, que repassa `/api/**` para o backend).
 
 ```bash
 cp .env.example .env
-docker compose up --build
-```
-
-Abra http://localhost:8080.
-
-### Sem Docker
-
-É preciso ter o **Java 21** e um **PostgreSQL** rodando. Crie o banco, ajuste as variáveis do `.env.example`
-(no `DB_URL`, troque `db` por `localhost`) e rode:
-
-```bash
-set -a; . ./.env; set +a
-./mvnw spring-boot:run
+docker compose up --build              # banco + API + site: http://localhost:3000 (API em :8080)
 ```
 
 ### Desenvolvimento (editar e ver na hora)
 
 ```bash
-docker compose --profile dev up db dev assets
+docker compose up -d db api web-dev    # site com hot reload em http://localhost:3000
 ```
 
-Os templates Pug (`src/main/resources/templates/`) e o CSS do Tailwind (`src/main/resources/assets/app.tailwind.css`)
-são recarregados sem rebuild. O CSS compilado (`static/css/app.css`) é gerado e não vai para o git.
+Depois de criar um componente `.vue` novo, se as classes do Tailwind não aparecerem: `docker compose restart web-dev`.
 
 ### Testes
 
@@ -66,7 +52,16 @@ Se algum model ficar desatualizado, a suíte de testes falha e mostra esse coman
 
 ## Arquitetura
 
-Spring Boot 4 (Java 21), PostgreSQL com migrations Flyway, páginas em Pug (spring-pug4j) e CSS com Tailwind v4.
+- **backend/**: Spring Boot 4 (Java 21), PostgreSQL com migrations Flyway; só API JSON em `/api/**`.
+- **frontend/**: Nuxt 4 (SSR) + bun, Tailwind v4, componentes Vue com `<template lang="pug">`.
+
+| API | O que devolve |
+|---|---|
+| `GET /api/institutions` | instituições (busca e filtros rodam no site) |
+| `GET /api/institutions/{slug}` | cursos da instituição, por campus |
+| `GET /api/curricula/{slug}` | a estrutura curricular: cadeiras, pré-requisitos e trilhas |
+| `GET /api/curricula/{slug}/check?done=…&h.CODIGO=…` | progresso e avisos de coerência (etapa 2) |
+| `GET /api/curricula/{slug}/plan?…&track=&hours=&courses=&skip=` | plano até a formatura, com os semestres no calendário |
 
 <!-- A preencher: camadas (model, repository, service, controller) e diagrama de classes em docs/class-diagram.md. -->
 

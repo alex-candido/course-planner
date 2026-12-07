@@ -3,20 +3,3 @@
 # city/state: sede. Só a UFC tem cursos; as outras aparecem na busca como "Em breve".
 slug;acronym;name;category;organization;city;state
 ufc;UFC;Universidade Federal do Ceará;FEDERAL;UNIVERSITY;Fortaleza;CE
-ifce;IFCE;Instituto Federal de Educação, Ciência e Tecnologia do Ceará;FEDERAL;FEDERAL_INSTITUTE;Fortaleza;CE
-ufca;UFCA;Universidade Federal do Cariri;FEDERAL;UNIVERSITY;Juazeiro do Norte;CE
-ufpe;UFPE;Universidade Federal de Pernambuco;FEDERAL;UNIVERSITY;Recife;PE
-ufrj;UFRJ;Universidade Federal do Rio de Janeiro;FEDERAL;UNIVERSITY;Rio de Janeiro;RJ
-ufmg;UFMG;Universidade Federal de Minas Gerais;FEDERAL;UNIVERSITY;Belo Horizonte;MG
-unb;UnB;Universidade de Brasília;FEDERAL;UNIVERSITY;Brasília;DF
-uece;UECE;Universidade Estadual do Ceará;STATE;UNIVERSITY;Fortaleza;CE
-urca;URCA;Universidade Regional do Cariri;STATE;UNIVERSITY;Crato;CE
-usp;USP;Universidade de São Paulo;STATE;UNIVERSITY;São Paulo;SP
-unicamp;Unicamp;Universidade Estadual de Campinas;STATE;UNIVERSITY;Campinas;SP
-uerj;UERJ;Universidade do Estado do Rio de Janeiro;STATE;UNIVERSITY;Rio de Janeiro;RJ
-uscs;USCS;Universidade Municipal de São Caetano do Sul;MUNICIPAL;UNIVERSITY;São Caetano do Sul;SP
-unitau;UNITAU;Universidade de Taubaté;MUNICIPAL;UNIVERSITY;Taubaté;SP
-unifor;UNIFOR;Universidade de Fortaleza;PRIVATE;UNIVERSITY;Fortaleza;CE
-unichristus;Unichristus;Centro Universitário Christus;PRIVATE;UNIVERSITY_CENTER;Fortaleza;CE
-ari-de-sa;FAS;Faculdade Ari de Sá;PRIVATE;COLLEGE;Fortaleza;CE
-puc-rio;PUC-Rio;Pontifícia Universidade Católica do Rio de Janeiro;PRIVATE;UNIVERSITY;Rio de Janeiro;RJ

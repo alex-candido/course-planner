@@ -7,13 +7,13 @@ Trabalho final de Programação Orientada a Objetos (SMD0017, UFC). O autor vai 
 
 ## Stack
 
-Spring Boot 4.1 + Java 21, PostgreSQL 17 + Flyway, páginas em Pug (spring-pug4j) + Tailwind v4, tudo em Docker.
+`backend/`: Spring Boot 4.1 + Java 21, PostgreSQL 17 + Flyway, só API REST (`/api/**`). `frontend/`: Nuxt 4 (SSR) + bun + Tailwind v4, Vue com `<template lang="pug">`; o Nuxt repassa `/api/**` para o backend. Tudo em Docker.
 
 ```bash
 cp .env.example .env
-docker compose up --build                            # app em http://localhost:8080
-docker compose --profile dev up db dev assets        # desenvolvimento (Pug e CSS sem rebuild)
-docker compose run --rm test                         # testes (base courseplanner_test)
+docker compose up --build                            # db + api + web: http://localhost:3000
+docker compose up -d db api web-dev                  # front com hot reload
+docker compose run --rm test                         # testes do backend (base courseplanner_test)
 docker compose run --rm test mvn -B test -Dtest=SchemaAnnotationTest -Dannotate=write   # annotate
 ```
 
@@ -26,10 +26,10 @@ docker compose run --rm test mvn -B test -Dtest=SchemaAnnotationTest -Dannotate=
 
 ## Convenções do código
 
-- Pacotes por camada em `br.ufc.courseplanner`: `model`, `repository`, `service`, `dto`, `controller`, `config`.
+- Pacotes por camada em `br.ufc.courseplanner` (backend): `model`, `repository`, `service`, `dto`, `controller`, `config`. O Java fica com o domínio e as regras; textos e formatos de tela ficam no front.
 - **`model/`**: na raiz só entidades e os enums das colunas delas; o que não é entidade fica em `model/support/` (`BaseEntity`, `Transcript`, `HourGroup`, `Equivalence`, as regras de `Requirement`). `support/` vale para qualquer camada: em `service/support/` ficam os passos que os services usam (`StudyPriority`, `TermPlanner`, `ComponentNames`), para os services ficarem curtos.
-- **Rótulo nos componentes** (como o `fb-` do gandalf, com o prefixo do produto): a raiz de cada mixin Pug tem a classe `integra-<arquivo>-<mixin>` (`components/ui.pug` + `progressBar` → `integra-ui-progress-bar`); as páginas, `integra-page-<nome>`. Elementos internos com nome curto e composto (`progress-bar-track`), estados com `is-*`. O estilo fica em `assets/components/<arquivo>.css`, aninhado sob o rótulo; o `app.tailwind.css` só tem tokens e primitivas (`card`, `badge`, `btn-*`).
-- **Layout:** `+siteHeader`, `+siteFooter`, `+container` e `+section` em `components/layout.pug`. **htmx e Alpine.js** já carregados em todas as páginas, para usar quando precisar.
+- **Front (`frontend/app/`):** `components/` tem só `ui` (shadcn), `site` (layout), `common` (usados em várias telas) e `pages` (de uma tela, com o nome dela no arquivo: `PlanTermCard`); o nome do componente é o nome do arquivo. A raiz de cada componente tem o rótulo `integra-<tela ou pasta>-<nome>` (nunca `fb-`); o estilo fica no `<style>` dele, aninhado sob o rótulo, com `@apply`. Tokens e primitivas (`card`, `badge`, `btn-*`, `chip`, `field`) no `assets/css/main.css`. O estado do aluno fica na URL (`done`, `h.CODIGO`, `track`, `hours`, `courses`, `skip`); "Meus planos" no `localStorage` (`integra.plans`).
+- **Dados reais apenas:** o seed só tem o que veio das fontes públicas (hoje, a UFC); nada de dados fictícios no site.
 - **Nomes em inglês** no código; textos da interface em português.
 - **Enums gravados como número fixo** (como o `enum` do Rails): campo `int value` com `@EnumeratedValue` no enum e `@Enumerated(EnumType.ORDINAL)` na entidade; coluna `SMALLINT` com CHECK e comentário na migration dizendo o que cada número significa. Discriminador de herança também numérico (`INTEGER`).
 - **Sem excesso de comentários**: nada de Javadoc em tudo; comentário de uma linha só onde a regra não é óbvia.

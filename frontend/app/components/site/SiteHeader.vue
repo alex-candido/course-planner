@@ -7,7 +7,7 @@ import { Bookmark } from '@lucide/vue'
 header.integra-site-header
   SiteContainer
     .site-header-bar
-      NuxtLink(to="/" aria-label="Integra, página inicial")
+      NuxtLink(to="/" aria-label="Integra Universidade, página inicial")
         SiteLogo
       nav.site-header-nav(aria-label="Principal")
         NuxtLink.site-header-link(to="/plans")

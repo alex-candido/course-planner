@@ -23,6 +23,8 @@ export default defineNuxtConfig({
   devtools: { enabled: false },
   modules: ['shadcn-nuxt'],
   css: ['~/assets/css/main.css'],
+  // components/ tem só ui (shadcn), site, common e pages: o nome do componente é o nome do arquivo
+  components: [{ path: '~/components', pathPrefix: false }],
   imports: { dirs: ['composables/api'] },
   vite: { plugins: [tailwindReference, tailwindcss()] },
   shadcn: { prefix: '', componentDir: './app/components/ui' },

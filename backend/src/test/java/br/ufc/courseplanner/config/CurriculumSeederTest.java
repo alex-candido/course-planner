@@ -22,7 +22,6 @@ import br.ufc.courseplanner.model.Discipline;
 import br.ufc.courseplanner.model.Track;
 import br.ufc.courseplanner.model.AcademicOrganization;
 import br.ufc.courseplanner.model.AdministrativeCategory;
-import br.ufc.courseplanner.model.Institution;
 import br.ufc.courseplanner.repository.CourseRepository;
 import br.ufc.courseplanner.repository.InstitutionRepository;
 import br.ufc.courseplanner.support.CleanDatabaseConfig;
@@ -61,29 +60,9 @@ class CurriculumSeederTest {
 		assertThat(ufc.getOrganization()).isEqualTo(AcademicOrganization.UNIVERSITY);
 		assertThat(ufc.getCity()).isEqualTo("Fortaleza");
 		assertThat(ufc.getState()).isEqualTo("CE");
-
-		assertThat(institutions.findBySlug("ifce").orElseThrow().getOrganization())
-				.isEqualTo(AcademicOrganization.FEDERAL_INSTITUTE);
-		assertThat(institutions.findBySlug("unifor").orElseThrow().getCategory())
-				.isEqualTo(AdministrativeCategory.PRIVATE);
-		assertThat(institutions.findAll()).hasSize(18)
-				.extracting(Institution::getCategory).contains(AdministrativeCategory.values());
+		assertThat(institutions.findAll()).hasSize(1);
 	}
 
-	@Autowired
-	CurriculumSeeder seeder;
-
-	// banco que já tinha cursos (de uma versão anterior do seed) ganha as instituições novas da lista
-	@Test
-	void shouldAddMissingInstitutionsEvenWhenTheDatabaseAlreadyHasCourses() {
-		institutions.delete(institutions.findBySlug("usp").orElseThrow());
-		institutions.flush();
-
-		seeder.run(null);
-
-		assertThat(institutions.findBySlug("usp")).get().extracting(Institution::getCity).isEqualTo("São Paulo");
-		assertThat(institutions.findAll()).hasSize(18);
-	}
 
 	@Test
 	void shouldLoadTheCurrentCurriculumWithAllItsComponents() {
