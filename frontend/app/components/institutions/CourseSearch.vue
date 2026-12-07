@@ -10,7 +10,7 @@ const value = (event: Event) => (event.target as HTMLInputElement).value
 </script>
 
 <template lang="pug">
-form.integra-institution-course-search(role="search" @submit.prevent)
+form.integra-institutions-course-search(role="search" @submit.prevent)
   .course-search-row
     .course-search-field
       Search.course-search-icon.size-4
@@ -33,7 +33,7 @@ form.integra-institution-course-search(role="search" @submit.prevent)
 </template>
 
 <style>
-.integra-institution-course-search {
+.integra-institutions-course-search {
   @apply space-y-3;
   .course-search-row { @apply flex flex-wrap gap-2; }
   .course-search-field { @apply relative min-w-60 flex-1; }

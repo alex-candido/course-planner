@@ -8,7 +8,7 @@ const others = computed(() => (props.course.curricula ?? []).filter(c => !c.curr
 </script>
 
 <template lang="pug">
-article.integra-institution-course-card
+article.integra-institutions-course-card
   NuxtLink.course-card-link(:to="`/curricula/${course.current.slug}`")
     span.course-card-name {{ course.name }}
     span.course-card-kind {{ course.degreeLabel }} · {{ course.shiftLabel }}
@@ -24,7 +24,7 @@ article.integra-institution-course-card
 </template>
 
 <style>
-.integra-institution-course-card {
+.integra-institutions-course-card {
   @apply card flex flex-col p-0 transition hover:-translate-y-0.5 hover:border-brand hover:shadow-md;
   .course-card-link { @apply flex flex-1 flex-col gap-1 p-5; }
   .course-card-name { @apply font-display text-lg leading-snug font-bold; }

@@ -7,7 +7,7 @@ defineProps<{ institution: InstitutionSummary, summary: string }>()
 </script>
 
 <template lang="pug">
-header.integra-institution-header
+header.integra-institutions-header
   .header-title
     h1.header-acronym {{ institution.acronym }}
     span.badge.header-badge {{ institution.categoryLabel }}
@@ -21,7 +21,7 @@ header.integra-institution-header
 </template>
 
 <style>
-.integra-institution-header {
+.integra-institutions-header {
   @apply mt-4;
   .header-title { @apply flex flex-wrap items-center gap-2; }
   .header-acronym { @apply mr-1 font-display text-4xl font-bold tracking-tight text-brand; }

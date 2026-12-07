@@ -8,7 +8,7 @@ const onChange = (code: string, event: Event) => emit('change', code, (event.tar
 </script>
 
 <template lang="pug">
-details.integra-transcript-activity-section#activities(:open="open")
+details.integra-curricula-activity-section#activities(:open="open")
   summary.activity-section-head
     span Atividades
     span.activity-section-count {{ countLabel }}
@@ -21,7 +21,7 @@ details.integra-transcript-activity-section#activities(:open="open")
 </template>
 
 <style>
-.integra-transcript-activity-section {
+.integra-curricula-activity-section {
   @apply overflow-hidden rounded-xl border border-line bg-white;
   .activity-section-head { @apply flex cursor-pointer list-none items-center justify-between px-5 py-3.5 font-semibold hover:bg-canvas/60; }
   .activity-section-count { @apply text-sm font-medium text-muted; }

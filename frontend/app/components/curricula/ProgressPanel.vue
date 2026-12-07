@@ -9,7 +9,7 @@ const total = computed(() => ({ doneHours: props.check.progress?.total?.doneHour
 </script>
 
 <template lang="pug">
-aside.integra-transcript-progress-panel#progress-panel
+aside.integra-curricula-progress-panel#progress-panel
   .progress-panel-total
     span.progress-panel-percent {{ percent(total.doneHours, total.requiredHours) }}%
     span.progress-panel-hours {{ hours(Math.min(total.doneHours, total.requiredHours)) }} de {{ hours(total.requiredHours) }}
@@ -27,7 +27,7 @@ aside.integra-transcript-progress-panel#progress-panel
 </template>
 
 <style>
-.integra-transcript-progress-panel {
+.integra-curricula-progress-panel {
   @apply card space-y-5;
   .progress-panel-total { @apply flex items-baseline justify-between; }
   .progress-panel-percent { @apply font-display text-4xl font-bold text-brand; }

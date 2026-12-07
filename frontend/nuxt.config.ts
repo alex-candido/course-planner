@@ -1,5 +1,5 @@
-import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
+import { fileURLToPath } from 'node:url'
 import type { Plugin } from 'vite'
 
 // URL interna da API (serviço "api" do docker-compose). O navegador fala só com o Nuxt, que repassa
@@ -23,13 +23,12 @@ export default defineNuxtConfig({
   devtools: { enabled: false },
   modules: ['shadcn-nuxt'],
   css: ['~/assets/css/main.css'],
-  // components/ tem só ui (shadcn), site, common e pages: o nome do componente é o nome do arquivo
-  components: [{ path: '~/components', pathPrefix: false }],
   imports: { dirs: ['composables/api'] },
   vite: { plugins: [tailwindReference, tailwindcss()] },
   shadcn: { prefix: '', componentDir: './app/components/ui' },
   routeRules: {
     '/api/**': { proxy: `${apiUrl}/api/**` },
+    '/institutions': { redirect: { to: '/', statusCode: 301 } },
   },
   app: {
     head: {

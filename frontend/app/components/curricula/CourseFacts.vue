@@ -12,7 +12,7 @@ const facts = computed(() => {
 </script>
 
 <template lang="pug">
-header.integra-transcript-course-facts
+header.integra-curricula-course-facts
   div
     h1.course-facts-name {{ detail.course?.name }}
     p.course-facts-line {{ facts }}
@@ -27,7 +27,7 @@ header.integra-transcript-course-facts
 </template>
 
 <style>
-.integra-transcript-course-facts {
+.integra-curricula-course-facts {
   @apply mt-4 flex flex-wrap items-end justify-between gap-3;
   .course-facts-name { @apply font-display text-3xl font-bold tracking-tight; }
   .course-facts-line { @apply mt-1 text-sm text-muted; }

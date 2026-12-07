@@ -44,18 +44,18 @@ const planTo = computed(() => ({ path: `/curricula/${slug}/plan`, query: student
     SiteContainer
       .curriculum-top-inner
         SiteBreadcrumb(:items="[...crumbs, { label: course.name ?? '' }]")
-        TranscriptCourseFacts(v-if="detail" :detail="detail")
+        CurriculaCourseFacts(v-if="detail" :detail="detail")
         CommonSteps(:current="2")
   SiteContainer
     .curriculum-body
       .curriculum-matrix
         p.curriculum-hint Marque o que você já cursou. Os semestres completos ficam recolhidos.
-        TranscriptTermSection(v-for="t in terms" :key="t.anchor" v-model="done" :anchor="t.anchor" :title="t.title" :count-label="`${t.marked} de ${t.items.length}`" :items="t.items" :complete="t.complete" :open="t.anchor === firstOpen")
-        TranscriptTermSection(v-if="electives.length" v-model="done" anchor="electives" title="Optativas" :count-label="electiveLabel" :items="electives" searchable)
-        TranscriptActivitySection(v-if="activities.length" :items="activities" :informed="activityHours" :count-label="activityLabel" :open="!firstOpen" @change="setHours")
+        CurriculaTermSection(v-for="t in terms" :key="t.anchor" v-model="done" :anchor="t.anchor" :title="t.title" :count-label="`${t.marked} de ${t.items.length}`" :items="t.items" :complete="t.complete" :open="t.anchor === firstOpen")
+        CurriculaTermSection(v-if="electives.length" v-model="done" anchor="electives" title="Optativas" :count-label="electiveLabel" :items="electives" searchable)
+        CurriculaActivitySection(v-if="activities.length" :items="activities" :informed="activityHours" :count-label="activityLabel" :open="!firstOpen" @change="setHours")
       .curriculum-side
-        TranscriptProgressPanel(v-if="check" :check="check" :plan-to="planTo")
-      TranscriptMobileBar(v-if="total" :percent="percent(total.doneHours ?? 0, total.requiredHours ?? 0)" :alerts="check?.alerts.length ?? 0" :plan-to="planTo")
+        CurriculaProgressPanel(v-if="check" :check="check" :plan-to="planTo")
+      CurriculaMobileBar(v-if="total" :percent="percent(total.doneHours ?? 0, total.requiredHours ?? 0)" :alerts="check?.alerts.length ?? 0" :plan-to="planTo")
 </template>
 
 <style>

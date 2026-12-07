@@ -6,7 +6,7 @@ defineProps<{ percent: number, alerts: number, planTo: RouteLocationRaw }>()
 </script>
 
 <template lang="pug">
-.integra-transcript-mobile-bar
+.integra-curricula-mobile-bar
   a.mobile-bar-summary(href="#progress-panel")
     span.mobile-bar-percent {{ percent }}%
     span.mobile-bar-alerts(v-if="alerts") {{ count(alerts, 'aviso', 'avisos') }}
@@ -14,7 +14,7 @@ defineProps<{ percent: number, alerts: number, planTo: RouteLocationRaw }>()
 </template>
 
 <style>
-.integra-transcript-mobile-bar {
+.integra-curricula-mobile-bar {
   @apply fixed inset-x-0 bottom-0 z-20 flex items-center justify-between gap-3 border-t border-line bg-white px-4 py-3 shadow-lg lg:hidden;
   .mobile-bar-summary { @apply flex items-baseline gap-3; }
   .mobile-bar-percent { @apply font-display text-2xl font-bold text-brand; }

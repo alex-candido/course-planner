@@ -10,7 +10,7 @@ const found = computed(() => props.campuses.reduce((n, c) => n + (c.courses?.len
 </script>
 
 <template lang="pug">
-.integra-institution-course-results(aria-live="polite")
+.integra-institutions-course-results(aria-live="polite")
   p.course-results-count(v-if="filtered && found") {{ count(found, 'curso encontrado', 'cursos encontrados') }}
   .course-results-empty(v-if="!found")
     SearchX.course-results-empty-icon
@@ -25,11 +25,11 @@ const found = computed(() => props.campuses.reduce((n, c) => n + (c.courses?.len
         span Ver todos ({{ group.courses.length }})
         ArrowRight.size-4
     .campus-group-grid
-      InstitutionCourseCard(v-for="course in (campus ? group.courses : group.courses.slice(0, PREVIEW))" :key="course.slug" :course="course")
+      InstitutionsCourseCard(v-for="course in (campus ? group.courses : group.courses.slice(0, PREVIEW))" :key="course.slug" :course="course")
 </template>
 
 <style>
-.integra-institution-course-results {
+.integra-institutions-course-results {
   @apply mt-8 space-y-8;
   .course-results-count { @apply text-sm text-muted; }
   .course-results-empty { @apply card flex flex-col items-center gap-3 py-12 text-center; }

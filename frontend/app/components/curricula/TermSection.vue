@@ -17,7 +17,7 @@ function markAll() {
 </script>
 
 <template lang="pug">
-details.integra-transcript-term-section(:id="anchor" :open="open" :class="{ 'is-complete': complete, 'is-searchable': searchable }")
+details.integra-curricula-term-section(:id="anchor" :open="open" :class="{ 'is-complete': complete, 'is-searchable': searchable }")
   summary.term-section-head
     span.term-section-title {{ title }}
     span.term-section-count {{ countLabel }}
@@ -33,7 +33,7 @@ details.integra-transcript-term-section(:id="anchor" :open="open" :class="{ 'is-
 </template>
 
 <style>
-.integra-transcript-term-section {
+.integra-curricula-term-section {
   @apply overflow-hidden rounded-xl border border-line bg-white;
   .term-section-head { @apply flex cursor-pointer list-none items-center justify-between px-5 py-3.5 font-semibold hover:bg-canvas/60; }
   .term-section-count { @apply text-sm font-medium text-muted; }
