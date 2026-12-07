@@ -8,7 +8,11 @@ const renaming = ref(false)
 const confirming = ref(false)
 const newName = ref('')
 const input = ref<HTMLInputElement>()
-const date = computed(() => new Date(props.plan.savedAt).toLocaleDateString('pt-BR', { day: 'numeric', month: 'short', year: 'numeric' }))
+const date = computed(() => new Date(props.plan.savedAt).toLocaleDateString('pt-BR', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+}))
 
 async function startRename() {
   newName.value = props.plan.name
@@ -27,7 +31,8 @@ li.integra-plans-saved-plan
   .saved-plan-head
     p.saved-plan-name(v-if="!renaming") {{ plan.name }}
     form.saved-plan-rename(v-else @submit.prevent="submitRename")
-      input.saved-plan-rename-input(ref="input" v-model="newName" type="text" maxlength="60" aria-label="Novo nome")
+      input.saved-plan-rename-input(
+        ref="input" v-model="newName" type="text" maxlength="60" aria-label="Novo nome")
       button.btn-primary(type="submit") Salvar
       button.btn-secondary(type="button" @click="renaming = false") Cancelar
     span.saved-plan-date Salvo em {{ date }}

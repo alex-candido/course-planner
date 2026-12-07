@@ -11,7 +11,11 @@ const course = computed(() => curriculum.value.course)
 useSeoMeta({ title: () => `${course.value.name} · Integra Universidade` })
 
 const { done, activityHours, setHours, student } = useStudentState()
-const { data: check } = await useAsyncData(`check:${slug}`, () => fetchCheck(slug, student.value), { watch: [student] })
+const { data: check } = await useAsyncData(
+  `check:${slug}`,
+  () => fetchCheck(slug, student.value),
+  { watch: [student] },
+)
 
 const crumbs = computed(() => courseCrumbs(curriculum.value))
 const limits = computed(() => curriculum.value.limits)

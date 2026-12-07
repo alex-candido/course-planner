@@ -14,9 +14,11 @@ useSeoMeta({ title: () => `Plano · ${course.value.name} · Integra Universidade
 
 const { student } = useStudentState()
 const { options, update, deferTo, addTo, undoTo, undoAllTo } = usePlanOptions()
-const { data: plan } = await useAsyncData(`plan:${slug}`, () => fetchPlan(slug, student.value, options.value), {
-  watch: [student, options],
-})
+const { data: plan } = await useAsyncData(
+  `plan:${slug}`,
+  () => fetchPlan(slug, student.value, options.value),
+  { watch: [student, options] },
+)
 
 const catalog = computed(() => {
   const track = new Set(curriculum.value.tracks.find(t => t.slug === plan.value?.track)?.components ?? [])
@@ -33,10 +35,16 @@ const summary = computed(() => {
   if (!plan.value) return ''
   const total = plan.value.progress.total
   const track = curriculum.value.tracks.find(t => t.slug === plan.value?.track)
-  const terms = plan.value.terms.length
-  return [`${percent(total.doneHours, total.requiredHours)}% concluído`,
-    plan.value.graduation ? `formatura em ${plan.value.graduation} (${count(terms, 'semestre', 'semestres')})` : 'pronto para se formar',
-    track ? `trilha ${track.name}` : null].filter(Boolean).join(' · ')
+  const terms = count(plan.value.terms.length, 'semestre', 'semestres')
+  const graduation = plan.value.graduation
+    ? `formatura em ${plan.value.graduation} (${terms})`
+    : 'pronto para se formar'
+
+  return [
+    `${percent(total.doneHours, total.requiredHours)}% concluído`,
+    graduation,
+    track ? `trilha ${track.name}` : null,
+  ].filter(Boolean).join(' · ')
 })
 </script>
 
@@ -56,7 +64,9 @@ const summary = computed(() => {
     .plan-body(v-if="plan")
       PlanSummary(:plan="plan")
       PlanOptions(:plan="plan" :tracks="curriculum.tracks" @change="update")
-      PlanAdjustments(v-if="plan.adjustments.length" :plan="plan" :catalog="catalog" :undo-to="undoTo" :undo-all-to="undoAllTo")
+      PlanAdjustments(
+        v-if="plan.adjustments.length" :plan="plan" :catalog="catalog" :undo-to="undoTo"
+        :undo-all-to="undoAllTo")
       PlanTabs(:plan="plan" :catalog="catalog" :defer-to="deferTo" :add-to="addTo" :edit-to="editTo")
 </template>
 

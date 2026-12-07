@@ -11,7 +11,9 @@ const hourOptions = computed(() => {
   values.push(max)
   return values
 })
-const pick = (name: 'track' | 'hours' | 'courses') => (event: Event) => emit('change', name, (event.target as HTMLSelectElement).value)
+function pick(name: 'track' | 'hours' | 'courses') {
+  return (event: Event) => emit('change', name, (event.target as HTMLSelectElement).value)
+}
 </script>
 
 <template lang="pug">

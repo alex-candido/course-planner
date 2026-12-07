@@ -20,10 +20,18 @@ export function usePlanOptions() {
     toArray(route.query[kind]).filter(v => !v.startsWith(`${code}-`))
 
   const deferTo = (code: string, term: number) => ({
-    query: { ...route.query, add: others('add', code), skip: [...toArray(route.query.skip), `${code}-${term}`] },
+    query: {
+      ...route.query,
+      add: others('add', code),
+      skip: [...toArray(route.query.skip), `${code}-${term}`],
+    },
   })
   const addTo = (code: string, term: number) => ({
-    query: { ...route.query, skip: others('skip', code), add: [...others('add', code), `${code}-${term}`] },
+    query: {
+      ...route.query,
+      skip: others('skip', code),
+      add: [...others('add', code), `${code}-${term}`],
+    },
   })
   const undoTo = (kind: Adjustment, value: string) => ({
     query: { ...route.query, [kind]: toArray(route.query[kind]).filter(v => v !== value) },

@@ -7,9 +7,9 @@ const props = defineProps<{ items: InstitutionSummary[], q: string, category: st
 const emit = defineEmits<{ clear: [], showCategory: [category: string] }>()
 
 const groups = computed(() => {
-  const byCategory = new Map<string, InstitutionSummary[]>()
-  for (const item of props.items) byCategory.set(item.category, [...(byCategory.get(item.category) ?? []), item])
-  return [...byCategory.entries()].map(([category, items]) => ({
+  const byCategory = groupBy(props.items, item => item.category)
+
+  return [...byCategory].map(([category, items]) => ({
     category, title: items[0]!.categoryPlural, total: items.length,
     items: props.category || items.length <= PREVIEW ? items : items.slice(0, PREVIEW),
     more: !props.category && items.length > PREVIEW,
@@ -30,7 +30,8 @@ const groups = computed(() => {
       h3.institution-group-title
         span {{ group.title }}
         span.institution-group-total {{ group.total }}
-      button.institution-group-more(v-if="group.more" type="button" @click="emit('showCategory', group.category)")
+      button.institution-group-more(
+        v-if="group.more" type="button" @click="emit('showCategory', group.category)")
         span Ver todas ({{ group.total }})
         ArrowRight.size-4
     .institution-group-grid

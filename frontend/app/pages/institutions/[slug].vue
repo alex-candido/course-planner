@@ -7,7 +7,10 @@ if (error.value || !detail.value) {
   throw createError({ statusCode: 404, statusMessage: 'Instituição não encontrada', fatal: true })
 }
 const institution = computed(() => detail.value!.institution)
-useSeoMeta({ title: () => `${institution.value.acronym} · Integra Universidade`, description: () => institution.value.name })
+useSeoMeta({
+  title: () => `${institution.value.acronym} · Integra Universidade`,
+  description: () => institution.value.name,
+})
 
 const { filters, filtered, options, allCourses, groups, update, clear } = useCourseSearch(detail)
 const summary = computed(() => [

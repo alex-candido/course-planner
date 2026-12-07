@@ -6,11 +6,13 @@ const props = defineProps<{ items: Completed[], editTo: RouteLocationRaw }>()
 
 const groups = computed(() => {
   const isActivity = (c: Completed) => c.kind !== 'Disciplina'
-  const terms = new Map<number, Completed[]>()
-  for (const c of props.items.filter(c => !isActivity(c) && c.mandatory))
-    terms.set(c.suggestedTerm ?? 0, [...(terms.get(c.suggestedTerm ?? 0) ?? []), c])
+  const mandatory = props.items.filter(c => !isActivity(c) && c.mandatory)
+  const byTerm = [...groupBy(mandatory, c => c.suggestedTerm ?? 0)]
+    .sort(([a], [b]) => a - b)
+    .map(([term, items]) => ({ title: `${term}º semestre`, items }))
+
   return [
-    ...[...terms.entries()].sort(([a], [b]) => a - b).map(([term, items]) => ({ title: `${term}º semestre`, items })),
+    ...byTerm,
     { title: 'Optativas', items: props.items.filter(c => !isActivity(c) && !c.mandatory) },
     { title: 'Atividades', items: props.items.filter(isActivity) },
   ].filter(g => g.items.length)

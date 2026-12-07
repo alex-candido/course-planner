@@ -2,15 +2,23 @@
 import type { PlanView } from '~/types/integra'
 
 const props = defineProps<{ plan: PlanView }>()
-const total = computed(() => ({ done: props.plan.progress.total.doneHours, required: props.plan.progress.total.requiredHours }))
+const total = computed(() => ({
+  done: props.plan.progress.total.doneHours,
+  required: props.plan.progress.total.requiredHours,
+}))
 const counted = computed(() => Math.min(total.value.done, total.value.required))
 const pct = computed(() => percent(total.value.done, total.value.required))
 const terms = computed(() => props.plan.terms)
 const first = computed(() => terms.value[0]?.label)
 const warning = computed(() => {
   const { unplanned, missingElectiveHours, terms } = props.plan
-  if (unplanned.length) return `O plano não fecha: ${unplanned.map(c => c.name).join(', ')} não pôde entrar (falta pré-requisito ou não coube).`
-  if (missingElectiveHours > 0) return `Faltaram ${hours(missingElectiveHours)} de optativas que não couberam no plano.`
+  if (unplanned.length) {
+    const names = unplanned.map(c => c.name).join(', ')
+    return `O plano não fecha: ${names} não pôde entrar (falta pré-requisito ou não coube).`
+  }
+  if (missingElectiveHours > 0) {
+    return `Faltaram ${hours(missingElectiveHours)} de optativas que não couberam no plano.`
+  }
   if (terms.length >= 20) return 'O plano passou de 20 semestres; aumente a carga por semestre.'
   return null
 })

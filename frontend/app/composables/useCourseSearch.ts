@@ -7,7 +7,10 @@ export function useCourseSearch(detail: Ref<InstitutionDetail | null | undefined
   const router = useRouter()
 
   const filters = computed<CourseFilters>(() => ({
-    q: str(route.query.q), campus: str(route.query.campus), shift: str(route.query.shift), degree: str(route.query.degree),
+    q: str(route.query.q),
+    campus: str(route.query.campus),
+    shift: str(route.query.shift),
+    degree: str(route.query.degree),
   }))
   const filtered = computed(() => Object.values(filters.value).some(Boolean))
 

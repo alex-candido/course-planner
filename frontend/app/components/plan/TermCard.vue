@@ -27,9 +27,11 @@ article.integra-plan-term-card
         span.plan-star(v-if="c.inTrack" title="Da sua trilha") ★
         | {{ c.name }}
       span.term-card-meta {{ c.code }} · {{ kindLabel(c) }} · {{ hours(c.workloadHours) }}
-      NuxtLink.term-card-defer(:to="deferTo(c.code)" replace title="Tirar deste semestre e refazer o plano") adiar
+      NuxtLink.term-card-defer(
+        :to="deferTo(c.code)" replace title="Tirar deste semestre e refazer o plano") adiar
   .term-card-add(v-if="addable.length")
-    button.term-card-add-toggle(type="button" :aria-expanded="adding" @click="adding = !adding") {{ adding ? 'fechar' : '+ adicionar cadeira' }}
+    button.term-card-add-toggle(
+      type="button" :aria-expanded="adding" @click="adding = !adding") {{ adding ? 'fechar' : '+ adicionar cadeira' }}
     ul.term-card-add-list(v-if="adding")
       li(v-for="c in addable" :key="c.code")
         NuxtLink.term-card-add-item(:to="addTo(c.code)" replace @click="adding = false")

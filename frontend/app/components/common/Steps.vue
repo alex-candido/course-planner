@@ -7,7 +7,9 @@ const steps = ['Curso', 'O que já cursei', 'Plano']
 
 <template lang="pug">
 ol.integra-common-steps
-  li.steps-item(v-for="(step, i) in steps" :key="step" :class="{ 'is-current': current === i + 1, 'is-done': current > i + 1 }")
+  li.steps-item(
+    v-for="(step, i) in steps" :key="step"
+    :class="{ 'is-current': current === i + 1, 'is-done': current > i + 1 }")
     NuxtLink.steps-link(v-if="current !== i + 1 && links?.[i]" :to="links[i]")
       span.steps-number {{ i + 1 }}
       span {{ step }}

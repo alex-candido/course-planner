@@ -6,7 +6,9 @@ export function useInstitutionSearch() {
   const route = useRoute()
   const router = useRouter()
   const { fetchInstitutions } = useInstitutions()
-  const { data } = useAsyncData('institutions', fetchInstitutions, { default: () => [] as InstitutionSummary[] })
+  const { data } = useAsyncData('institutions', fetchInstitutions, {
+    default: () => [] as InstitutionSummary[],
+  })
 
   const filters = computed<InstitutionFilters>(() => ({
     q: str(route.query.q), category: str(route.query.category), uf: str(route.query.uf),

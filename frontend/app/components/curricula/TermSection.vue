@@ -16,12 +16,16 @@ function markAll() {
 </script>
 
 <template lang="pug">
-details.integra-curricula-term-section(:id="anchor" :open="open" :class="{ 'is-complete': complete, 'is-searchable': searchable }")
+details.integra-curricula-term-section(
+  :id="anchor" :open="open"
+  :class="{ 'is-complete': complete, 'is-searchable': searchable }")
   summary.term-section-head
     span.term-section-title {{ title }}
     span.term-section-count {{ countLabel }}
   .term-section-body
-    input.term-section-search(v-if="searchable" v-model="q" type="search" placeholder="Buscar optativa" aria-label="Buscar optativa")
+    input.term-section-search(
+      v-if="searchable" v-model="q" type="search" placeholder="Buscar optativa"
+      aria-label="Buscar optativa")
     button.term-section-all(v-else-if="!complete" type="button" @click="markAll") Marcar todas
     ul.term-section-list
       li(v-for="item in visible" :key="item.code")

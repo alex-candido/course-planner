@@ -13,7 +13,10 @@ form.integra-institutions-course-search(role="search" @submit.prevent)
   .course-search-row
     .course-search-field
       Search.course-search-icon.size-4
-      input.course-search-input(:value="filters.q" type="search" placeholder="Buscar curso (ex.: engenharia)" aria-label="Buscar curso" autocomplete="off" @input="emit('update', { q: value($event) })")
+      input.course-search-input(
+        :value="filters.q" type="search" placeholder="Buscar curso (ex.: engenharia)"
+        aria-label="Buscar curso" autocomplete="off"
+        @input="emit('update', { q: value($event) })")
     label
       span.sr-only Turno
       select.course-search-select(:value="filters.shift" @change="emit('update', { shift: value($event) })")
@@ -27,7 +30,9 @@ form.integra-institutions-course-search(role="search" @submit.prevent)
   fieldset.course-search-campuses(v-if="campuses.length > 1")
     legend.sr-only Campus
     label.chip(v-for="o in [{ value: '', label: 'Todos os campi' }, ...campuses]" :key="o.value")
-      input.sr-only(type="radio" name="campus" :value="o.value" :checked="filters.campus === o.value" @change="emit('update', { campus: o.value })")
+      input.sr-only(
+        type="radio" name="campus" :value="o.value" :checked="filters.campus === o.value"
+        @change="emit('update', { campus: o.value })")
       span {{ o.label }}
 </template>
 

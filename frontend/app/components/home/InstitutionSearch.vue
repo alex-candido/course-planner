@@ -7,8 +7,11 @@ const emit = defineEmits<{ update: [patch: Partial<InstitutionFilters>] }>()
 const value = (event: Event) => (event.target as HTMLInputElement).value
 
 const categories = [
-  { value: '', label: 'Todas' }, { value: 'federal', label: 'Federais' }, { value: 'state', label: 'Estaduais' },
-  { value: 'municipal', label: 'Municipais' }, { value: 'private', label: 'Particulares' },
+  { value: '', label: 'Todas' },
+  { value: 'federal', label: 'Federais' },
+  { value: 'state', label: 'Estaduais' },
+  { value: 'municipal', label: 'Municipais' },
+  { value: 'private', label: 'Particulares' },
 ]
 </script>
 
@@ -16,12 +19,19 @@ const categories = [
 form.integra-home-institution-search(role="search" @submit.prevent)
   .institution-search-field
     Search.institution-search-icon
-    input.institution-search-input(:value="filters.q" type="search" placeholder="Sigla, nome ou cidade (ex.: UFC, Fortaleza)" aria-label="Buscar instituição" autocomplete="off" @input="emit('update', { q: value($event) })")
+    input.institution-search-input(
+      :value="filters.q" type="search"
+      placeholder="Sigla, nome ou cidade (ex.: UFC, Fortaleza)"
+      aria-label="Buscar instituição" autocomplete="off"
+      @input="emit('update', { q: value($event) })")
   .institution-search-filters
     fieldset.institution-search-categories
       legend.sr-only Categoria administrativa
       label.chip(v-for="option in categories" :key="option.value")
-        input.sr-only(type="radio" name="category" :value="option.value" :checked="filters.category === option.value" @change="emit('update', { category: option.value })")
+        input.sr-only(
+          type="radio" name="category" :value="option.value"
+          :checked="filters.category === option.value"
+          @change="emit('update', { category: option.value })")
         span {{ option.label }}
     label.institution-search-uf
       span.sr-only Estado

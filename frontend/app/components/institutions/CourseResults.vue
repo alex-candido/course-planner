@@ -3,7 +3,13 @@ import { ArrowRight, SearchX } from '@lucide/vue'
 import type { CampusCourses } from '~/types/integra'
 
 const PREVIEW = 6
-const props = defineProps<{ campuses: CampusCourses[], acronym: string, filtered: boolean, hasCourses: boolean, campus: string }>()
+const props = defineProps<{
+  campuses: CampusCourses[]
+  acronym: string
+  filtered: boolean
+  hasCourses: boolean
+  campus: string
+}>()
 const emit = defineEmits<{ clear: [], showCampus: [slug: string] }>()
 const found = computed(() => props.campuses.reduce((n, c) => n + c.courses.length, 0))
 </script>
@@ -20,11 +26,15 @@ const found = computed(() => props.campuses.reduce((n, c) => n + c.courses.lengt
       h2.campus-group-title
         span {{ group.name }}
         span.campus-group-meta {{ group.city }}/{{ group.state }} · {{ count(group.courses.length, 'curso', 'cursos') }}
-      button.campus-group-more(v-if="!campus && group.courses.length > PREVIEW" type="button" @click="emit('showCampus', group.slug)")
+      button.campus-group-more(
+        v-if="!campus && group.courses.length > PREVIEW" type="button"
+        @click="emit('showCampus', group.slug)")
         span Ver todos ({{ group.courses.length }})
         ArrowRight.size-4
     .campus-group-grid
-      InstitutionsCourseCard(v-for="course in (campus ? group.courses : group.courses.slice(0, PREVIEW))" :key="course.slug" :course="course")
+      InstitutionsCourseCard(
+        v-for="course in (campus ? group.courses : group.courses.slice(0, PREVIEW))"
+        :key="course.slug" :course="course")
 </template>
 
 <style>
