@@ -192,6 +192,20 @@ export interface components {
             description?: string;
             components?: string[];
         };
+        Completed: {
+            code?: string;
+            name?: string;
+            /** Format: int32 */
+            workloadHours?: number;
+            /** Format: int32 */
+            completedHours?: number;
+            kind?: string;
+            nature?: string;
+            mandatory?: boolean;
+            /** Format: int32 */
+            suggestedTerm?: number;
+            byEquivalence?: boolean;
+        };
         ComponentView: {
             code?: string;
             name?: string;
@@ -232,6 +246,7 @@ export interface components {
             missingElectiveHours?: number;
             available?: components["schemas"]["ComponentView"][];
             blocked?: components["schemas"]["ComponentView"][];
+            completed?: components["schemas"]["Completed"][];
             graduation?: string;
         };
         ProgressBar: {

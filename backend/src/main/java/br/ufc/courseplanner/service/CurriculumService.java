@@ -85,8 +85,20 @@ public class CurriculumService {
 		return new PlanView(progress.calculate(curriculum, transcript, track), track.map(Track::getSlug).orElse(null),
 				maxHours, maxComponents, new TreeSet<>(options.deferred()).stream().toList(),
 				limits.minHoursPerTerm(), limits.maxHoursPerTerm(), terms, plan.alongTheWay(), plan.unplanned(),
-				plan.missingElectiveHours(), report.available(), report.blocked(),
+				plan.missingElectiveHours(), report.available(), report.blocked(), completed(curriculum, done, transcript),
 				terms.isEmpty() ? null : terms.getLast().label());
+	}
+
+	private static List<PlanView.Completed> completed(Curriculum curriculum, List<String> done, Transcript transcript) {
+		return curriculum.getComponents().stream()
+				.filter(item -> item.getComponent().completedHours(transcript) > 0)
+				.map(item -> {
+					var component = item.getComponent();
+					boolean byEquivalence = !(component instanceof Activity) && !done.contains(component.getCode());
+					return new PlanView.Completed(component.getCode(), component.getName(), component.getWorkloadHours(),
+							component.completedHours(transcript), component.kindLabel(), item.getNature().getLabel(),
+							item.isMandatory(), item.getSuggestedTerm(), byEquivalence);
+				}).toList();
 	}
 
 	// avisam, não bloqueiam: pode haver equivalência ou dispensa

@@ -1,10 +1,10 @@
-<!-- Abas: o plano, o que pode cursar agora e o que está bloqueado (com o nome do que falta). -->
+<!-- Abas: o plano, o que pode cursar agora, o que está bloqueado (com o nome do que falta) e o que já cursou. -->
 <script setup lang="ts">
 import type { RouteLocationRaw } from 'vue-router'
 import type { PlanView } from '~/types/integra'
 
-defineProps<{ plan: PlanView, deferTo: (code: string, term: number) => RouteLocationRaw }>()
-const tab = ref<'plan' | 'available' | 'blocked'>('plan')
+defineProps<{ plan: PlanView, deferTo: (code: string, term: number) => RouteLocationRaw, editTo: RouteLocationRaw }>()
+const tab = ref<'plan' | 'available' | 'blocked' | 'completed'>('plan')
 </script>
 
 <template lang="pug">
@@ -13,6 +13,7 @@ const tab = ref<'plan' | 'available' | 'blocked'>('plan')
     button.tabs-button(type="button" role="tab" :class="{ 'is-active': tab === 'plan' }" @click="tab = 'plan'") Plano
     button.tabs-button(type="button" role="tab" :class="{ 'is-active': tab === 'available' }" @click="tab = 'available'") Pode cursar agora ({{ plan.available.length }})
     button.tabs-button(type="button" role="tab" :class="{ 'is-active': tab === 'blocked' }" @click="tab = 'blocked'") Bloqueadas ({{ plan.blocked.length }})
+    button.tabs-button(type="button" role="tab" :class="{ 'is-active': tab === 'completed' }" @click="tab = 'completed'") Cursadas ({{ plan.completed?.length ?? 0 }})
   section(v-if="tab === 'plan'")
     .tabs-terms
       PlanTermCard(v-for="term in plan.terms" :key="term.number" :term="term" :defer-to="(code) => deferTo(code, term.number)")
@@ -28,6 +29,7 @@ const tab = ref<'plan' | 'available' | 'blocked'>('plan')
         span.plan-star(v-if="c.inTrack" title="Da sua trilha") ★
         | {{ c.name }}
       span.tabs-list-meta {{ c.code }} · {{ kindLabel(c) }} · {{ hours(c.workloadHours) }}
+  PlanCompleted(v-else-if="tab === 'completed'" :items="plan.completed ?? []" :edit-to="editTo")
   ul.tabs-list(v-else)
     li.tabs-list-item.is-blocked(v-for="c in plan.blocked" :key="c.code")
       span.tabs-list-name {{ c.name }} #[span.tabs-list-code {{ c.code }}]

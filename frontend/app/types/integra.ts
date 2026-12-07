@@ -17,6 +17,7 @@ export type ProgressBar = Schemas['ProgressBar']
 export type ComponentView = Schemas['ComponentView']
 export type PlanView = Schemas['PlanView']
 export type PlanTerm = Schemas['PlanTerm']
+export type Completed = Schemas['Completed']
 
 /** O que o aluno informou (GET /api/curricula/{slug}/check e /plan): done=CODIGO e h.CODIGO=horas. */
 export type StudentQuery = Record<string, string | string[]>

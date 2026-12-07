@@ -6,8 +6,13 @@ import java.util.List;
 public record PlanView(ProgressReport progress, String track, int maxHoursPerTerm, Integer maxComponentsPerTerm,
 		List<String> deferred, int minHoursPerTerm, int maxHoursAllowed, List<PlanTerm> terms,
 		List<ComponentView> alongTheWay, List<ComponentView> unplanned, int missingElectiveHours,
-		List<ComponentView> available, List<ComponentView> blocked, String graduation) {
+		List<ComponentView> available, List<ComponentView> blocked, List<Completed> completed, String graduation) {
 
 	public record PlanTerm(int number, String label, int hours, List<ComponentView> components) {
+	}
+
+	// o que já conta para o aluno; atividade com parte das horas também entra
+	public record Completed(String code, String name, int workloadHours, int completedHours, String kind,
+			String nature, boolean mandatory, Integer suggestedTerm, boolean byEquivalence) {
 	}
 }

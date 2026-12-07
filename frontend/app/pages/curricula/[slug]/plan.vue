@@ -47,7 +47,7 @@ const summary = computed(() => {
     .plan-body(v-if="plan")
       PlanSummary(:plan="plan")
       PlanOptions(:plan="plan" :tracks="detail?.tracks ?? []" @change="update")
-      PlanTabs(:plan="plan" :defer-to="deferTo")
+      PlanTabs(:plan="plan" :defer-to="deferTo" :edit-to="editTo")
 </template>
 
 <style>

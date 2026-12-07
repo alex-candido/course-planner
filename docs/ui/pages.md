@@ -120,6 +120,8 @@ Objetivo: responder "quando me formo e o que curso em cada semestre".
    - **Plano:** um cartão por semestre (horas e cadeiras; trilha com ★). Cada cadeira tem **"adiar"** (sai do semestre e o plano é regerado sem ela naquele período). Atividades que não entram em semestre aparecem em "Ao longo do curso".
    - **Pode cursar agora:** obrigatórias primeiro, depois as da trilha, depois as outras optativas.
    - **Bloqueadas:** cada uma com o **nome** do que falta ("Falta: Cálculo II").
+   - **Cursadas:** o que já conta, agrupado como a matriz (obrigatórias por semestre, optativas, atividades com "40 h de 300 h"); a que conta por equivalência vem marcada. Termina em "Editar o que cursei".
+   - Em todas as listas, o código da cadeira aparece discreto ao lado do nome.
 5. **Ações:** "Editar o que cursei" (volta à etapa 2 preenchida) e "Salvar plano" (pede um nome, guarda no `localStorage`; vira "Salvo ✓" e aparece em Meus planos).
 
 ## 5. Meus planos (`/plans`) — fechada

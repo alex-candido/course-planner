@@ -80,4 +80,19 @@ class CurriculumServiceTest {
 		assertThat(plan.track()).isEqualTo("hw");
 		assertThat(plan.terms().get(0).components()).extracting(c -> c.code()).doesNotContain("A1");
 	}
+
+	@Test
+	void shouldListWhatTheStudentHasCompletedIncludingByEquivalenceAndPartialActivities() {
+		var plan = service.plan(sample.curriculum, List.of("A1", "OLD1"), Map.of("C1", 40), null,
+				new PlanOptions(192, null, Set.of()));
+
+		assertThat(plan.completed()).extracting(PlanView.Completed::code).containsExactly("A1", "B2", "C1");
+		assertThat(plan.completed()).filteredOn(c -> c.code().equals("B2")).singleElement()
+				.satisfies(b2 -> assertThat(b2.byEquivalence()).isTrue());
+		assertThat(plan.completed()).filteredOn(c -> c.code().equals("C1")).singleElement().satisfies(c1 -> {
+			assertThat(c1.completedHours()).isEqualTo(40);
+			assertThat(c1.workloadHours()).isEqualTo(100);
+			assertThat(c1.byEquivalence()).isFalse();
+		});
+	}
 }
