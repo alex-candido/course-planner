@@ -4,7 +4,6 @@ import br.ufc.courseplanner.model.AcademicOrganization;
 import br.ufc.courseplanner.model.AdministrativeCategory;
 import br.ufc.courseplanner.model.Institution;
 
-// Instituição de teste: federal, universidade, sede em Fortaleza (CE).
 public final class Institutions {
 	private Institutions() {
 	}

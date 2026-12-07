@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { CatalogItem } from '~/types/integra'
 
-// Etapa 3: o plano até a formatura, com opções (trilha, carga) e "adiar" na URL.
 const route = useRoute()
 const slug = route.params.slug as string
 const { fetchCurriculum, fetchPlan } = useCurricula()
@@ -18,7 +17,6 @@ const { data: plan } = await useAsyncData(`plan:${slug}`, () => fetchPlan(slug, 
   watch: [student, options],
 })
 
-// cada cadeira da estrutura pelo código: nome e detalhes para "+ adicionar" e para os ajustes
 const catalog = computed(() => {
   const track = new Set(detail.value?.tracks?.find(t => t.slug === plan.value?.track)?.components ?? [])
   return new Map<string, CatalogItem>((detail.value?.components ?? []).map(c => [c.code ?? '', {
@@ -29,9 +27,7 @@ const catalog = computed(() => {
 
 const crumbs = computed(() => detail.value ? courseCrumbs(detail.value) : [])
 const context = computed(() => detail.value ? curriculumContext(detail.value) : '')
-// leva também as opções do plano (trilha, carga, adiar): a etapa 2 as mantém na URL e devolve ao voltar
 const editTo = computed(() => ({ path: `/curricula/${slug}`, query: route.query }))
-// resumo congelado ao salvar (aparece em Meus planos)
 const summary = computed(() => {
   if (!plan.value) return ''
   const total = plan.value.progress?.total ?? {}

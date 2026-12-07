@@ -2,10 +2,6 @@ import type { InstitutionSummary } from '~/types/integra'
 
 export interface InstitutionFilters { q: string, category: string, uf: string }
 
-/**
- * Busca da página inicial: os filtros vivem na URL (?q=&category=&uf=, dá para compartilhar). O catálogo
- * é pequeno: vem inteiro no SSR e a busca (sem acento) e os filtros rodam no site, ao digitar.
- */
 export function useInstitutionSearch() {
   const route = useRoute()
   const router = useRouter()

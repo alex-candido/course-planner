@@ -8,7 +8,7 @@ public enum Shift {
 	EVENING(2, "Noturno"),
 	FULL_TIME(3, "Integral");
 
-	@EnumeratedValue // número gravado no banco: não reaproveite nem reordene
+	@EnumeratedValue
 	private final int value;
 	private final String label;
 

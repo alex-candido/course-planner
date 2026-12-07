@@ -14,7 +14,6 @@ import br.ufc.courseplanner.model.support.Transcript;
 import br.ufc.courseplanner.service.support.ComponentNames;
 import br.ufc.courseplanner.service.support.StudyPriority;
 
-// O que o aluno pode cursar agora e, para o resto, o que falta cursar antes.
 @Service
 public class AvailabilityService {
 	public AvailabilityReport check(Curriculum curriculum, Transcript transcript, Optional<Track> track) {

@@ -12,7 +12,6 @@ public interface CourseRepository extends JpaRepository<Course, Long> {
 	Optional<Course> findByCampusInstitutionSlugAndCampusSlugAndSlug(String institutionSlug, String campusSlug,
 			String slug);
 
-	// o endereço curto (Course.getPublicSlug) montado na consulta, sem coluna a mais
 	@Query("""
 			select c from Course c
 			where concat(c.campus.institution.slug, '-', c.campus.slug, '-', c.slug) = :slug""")

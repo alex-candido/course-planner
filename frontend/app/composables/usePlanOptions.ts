@@ -20,7 +20,6 @@ export function usePlanOptions() {
     router.replace({ query: { ...route.query, [name]: value || undefined } })
   }
 
-  // adicionar e adiar a mesma cadeira se anulam: cada link tira o ajuste contrário dela
   const others = (kind: Adjustment, code: string) =>
     toArray(route.query[kind]).filter(v => !v.startsWith(`${code}-`))
 

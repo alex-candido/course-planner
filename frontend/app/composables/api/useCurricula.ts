@@ -1,6 +1,5 @@
 import type { CurriculumDetail, PlanOptionsQuery, PlanView, StudentQuery, TranscriptCheck } from '~/types/integra'
 
-/** Estrutura curricular: a matriz (etapa 2), a conferência do que o aluno marcou e o plano (etapa 3). */
 export function useCurricula() {
   function fetchCurriculum(slug: string) {
     return $fetch<CurriculumDetail>(`/api/curricula/${slug}`)

@@ -1,6 +1,5 @@
 import { useLocalStorage } from '@vueuse/core'
 
-// Planos salvos só neste navegador (localStorage, sem login). A URL guarda o plano inteiro.
 export interface SavedPlan {
   id: string, name: string, course: string, context: string, summary: string, url: string, savedAt: string
 }

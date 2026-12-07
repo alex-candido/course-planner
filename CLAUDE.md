@@ -14,7 +14,6 @@ cp .env.example .env
 docker compose up --build                            # db + api + web: http://localhost:3000
 docker compose up -d db api web-dev                  # front com hot reload
 docker compose run --rm test                         # testes do backend (base courseplanner_test)
-docker compose run --rm test mvn -B test -Dtest=SchemaAnnotationTest -Dannotate=write   # annotate
 ```
 
 ## Como trabalhar
@@ -32,8 +31,8 @@ docker compose run --rm test mvn -B test -Dtest=SchemaAnnotationTest -Dannotate=
 - **Dados reais apenas:** o seed só tem o que veio das fontes públicas (hoje, a UFC); nada de dados fictícios no site.
 - **Nomes em inglês** no código; textos da interface em português.
 - **Enums gravados como número fixo** (como o `enum` do Rails): campo `int value` com `@EnumeratedValue` no enum e `@Enumerated(EnumType.ORDINAL)` na entidade; coluna `SMALLINT` com CHECK e comentário na migration dizendo o que cada número significa. Discriminador de herança também numérico (`INTEGER`).
-- **Sem excesso de comentários**: nada de Javadoc em tudo; comentário de uma linha só onde a regra não é óbvia.
+- **Sem comentários no Java**: o código precisa se explicar pelos nomes (o professor avalia um projeto enxuto).
 - **Configuração por variáveis de ambiente**, documentadas no `.env.example` e validadas na subida (`PlannerProperties`).
-- **Migrations**: nunca editar uma que já foi commitada; crie a próxima (`V3__...`). Depois de cada migration, rode o annotate.
-- **Testes** onde há regra de verdade (modelo, services, seed); a base de testes é recriada a cada suíte.
+- **Migrations**: nunca editar uma que já foi commitada; crie a próxima (`V3__...`).
+- **Testes** só nas regras centrais (requisitos, progresso, disponibilidade, plano), sem banco.
 - Commits em português, no formato `tipo(escopo): descrição`.

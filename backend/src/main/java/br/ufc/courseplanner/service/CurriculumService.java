@@ -32,7 +32,6 @@ import br.ufc.courseplanner.service.support.ComponentNames;
 import br.ufc.courseplanner.service.support.PlanOptions;
 import br.ufc.courseplanner.service.support.StudyPriority;
 
-// Uma estrutura curricular: a matriz (etapa 2), a conferência do que o aluno marcou e o plano (etapa 3).
 @Service
 @Transactional(readOnly = true)
 public class CurriculumService {
@@ -107,7 +106,6 @@ public class CurriculumService {
 				adjustments, terms.isEmpty() ? null : terms.getLast().label());
 	}
 
-	// o que pode entrar no semestre: ainda não está nele nem antes, pré-requisitos cumpridos antes dele, cabe no máximo
 	private static List<String> addable(List<CurriculumComponent> scheduled, Transcript transcript,
 			List<PlannedTerm> terms, PlannedTerm term, PlanOptions options, int maxHours) {
 		var before = transcript.withPassed(codes(terms.stream().filter(t -> t.number() < term.number())));
@@ -121,7 +119,6 @@ public class CurriculumService {
 				.toList();
 	}
 
-	// o efeito de um ajuste: o plano refeito sem ele, comparado com o atual
 	private Optional<PlanView.Adjustment> adjustment(Curriculum curriculum, Transcript transcript, Optional<Track> track,
 			PlanOptions options, PlanResult plan, String kind, String value, int[] start) {
 		int at = value.lastIndexOf('-');
@@ -165,7 +162,6 @@ public class CurriculumService {
 				}).toList();
 	}
 
-	// avisam, não bloqueiam: pode haver equivalência ou dispensa
 	private static List<CoherenceAlert> alerts(Curriculum curriculum, Transcript informed) {
 		var names = ComponentNames.of(curriculum);
 		List<CoherenceAlert> alerts = new ArrayList<>();
@@ -187,7 +183,6 @@ public class CurriculumService {
 		return alerts;
 	}
 
-	// marcou cadeiras de um semestre e nenhuma de um anterior (aviso leve)
 	private static Optional<CoherenceAlert> skippedTerms(Curriculum curriculum, Transcript informed) {
 		var byTerm = new TreeSet<Integer>();
 		var marked = new TreeSet<Integer>();
@@ -214,7 +209,6 @@ public class CurriculumService {
 				"Você marcou cadeiras do " + marked.last() + "º semestre, mas nenhuma do " + list + "."));
 	}
 
-	// primeiro semestre do plano: o próximo semestre letivo (dezembro de 2026 → 2027.1)
 	private int[] startTerm() {
 		LocalDate today = LocalDate.now(clock);
 		return today.getMonthValue() <= 6 ? new int[] { today.getYear(), 2 } : new int[] { today.getYear() + 1, 1 };

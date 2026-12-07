@@ -8,17 +8,14 @@ import br.ufc.courseplanner.model.CurricularComponent;
 import br.ufc.courseplanner.model.Curriculum;
 import br.ufc.courseplanner.model.CurriculumComponent;
 
-// A estrutura curricular inteira: a etapa 2 monta os semestres, as optativas e as atividades com isto.
 public record CurriculumDetail(String slug, String code, CourseInfo course, Curriculum.HourLimits limits,
 		int standardSemesters, int minSemesters, int maxSemesters, List<CurriculumRef> curricula,
 		List<CurriculumItem> components, List<TrackView> tracks) {
-
 	public record CourseInfo(String slug, String name, String degree, String shift, String institutionSlug,
 			String institutionAcronym, String institutionName, String campusSlug, String campusName,
 			String campusCity, String campusState) {
 	}
 
-	// activity: TCC, estágio, complementares e extensão (horas informadas, não check)
 	public record CurriculumItem(String code, String name, int hours, String kind, boolean mandatory, boolean activity,
 			boolean scheduledInTerms, Integer suggestedTerm, List<String> prerequisites) {
 	}

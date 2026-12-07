@@ -7,7 +7,7 @@ public enum Degree {
 	LICENTIATE(1, "Licenciatura"),
 	TECHNOLOGIST(2, "Tecnólogo");
 
-	@EnumeratedValue // número gravado no banco: não reaproveite nem reordene
+	@EnumeratedValue
 	private final int value;
 	private final String label;
 

@@ -6,7 +6,7 @@ public enum Nature {
 	MANDATORY(0, "Obrigatória"),
 	ELECTIVE(1, "Optativa");
 
-	@EnumeratedValue // número gravado no banco: não reaproveite nem reordene
+	@EnumeratedValue
 	private final int value;
 	private final String label;
 

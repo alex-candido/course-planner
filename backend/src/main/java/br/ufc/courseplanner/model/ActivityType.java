@@ -8,7 +8,7 @@ public enum ActivityType {
 	COMPLEMENTARY(2, "Atividades Complementares", false),
 	EXTENSION(3, "Extensão", false);
 
-	@EnumeratedValue // número gravado no banco: não reaproveite nem reordene
+	@EnumeratedValue
 	private final int value;
 	private final String label;
 	private final boolean scheduledInTerms;

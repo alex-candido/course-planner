@@ -2,14 +2,13 @@ package br.ufc.courseplanner.model;
 
 import jakarta.persistence.EnumeratedValue;
 
-// Categoria administrativa da instituição, como no Censo da Educação Superior.
 public enum AdministrativeCategory {
 	FEDERAL(0, "Federal", "Federais"),
 	STATE(1, "Estadual", "Estaduais"),
 	MUNICIPAL(2, "Municipal", "Municipais"),
 	PRIVATE(3, "Particular", "Particulares");
 
-	@EnumeratedValue // número gravado no banco: não reaproveite nem reordene
+	@EnumeratedValue
 	private final int value;
 	private final String label;
 	private final String pluralLabel;

@@ -15,7 +15,6 @@ import br.ufc.courseplanner.model.Track;
 import br.ufc.courseplanner.model.support.HourGroup;
 import br.ufc.courseplanner.model.support.Transcript;
 
-// Quanto falta para se formar: horas feitas em cada grupo contra as exigidas pela matriz.
 @Service
 public class ProgressService {
 	public ProgressReport calculate(Curriculum curriculum, Transcript transcript, Optional<Track> track) {

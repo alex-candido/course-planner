@@ -8,9 +8,6 @@ import java.util.List;
 import br.ufc.courseplanner.model.CurriculumComponent;
 import br.ufc.courseplanner.model.support.Transcript;
 
-// Monta o plano um semestre por vez: na ordem de prioridade, entra cada cadeira que cabe nas horas
-// do semestre e cujos pré-requisitos foram cumpridos em semestres anteriores. Optativas só até
-// completar as horas que faltam. As opções limitam as cadeiras por semestre e tiram as adiadas.
 public class TermPlanner {
 	private final List<CurriculumComponent> pending;
 	private final PlanOptions options;
@@ -26,11 +23,9 @@ public class TermPlanner {
 		this.missingElectiveHours = missingElectiveHours;
 	}
 
-	// vazia quando nada mais pode ser cursado
 	public List<CurriculumComponent> nextTerm() {
 		var chosen = new ArrayList<CurriculumComponent>();
 		term++;
-		// primeiro o que o aluno adicionou a este semestre: fica por cima da carga, até o máximo do curso
 		int total = 0;
 		for (Iterator<CurriculumComponent> it = pending.iterator(); it.hasNext();) {
 			var item = it.next();
@@ -68,7 +63,6 @@ public class TermPlanner {
 		return added.isPresent() && added.getAsInt() == term;
 	}
 
-	// adicionada a um semestre mais adiante: espera por ele
 	private boolean addedLater(CurriculumComponent item) {
 		var added = options.addedTerm(item.getComponent().getCode());
 		return added.isPresent() && added.getAsInt() > term;

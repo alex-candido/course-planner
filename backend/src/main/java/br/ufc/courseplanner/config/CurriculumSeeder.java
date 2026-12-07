@@ -94,7 +94,6 @@ public class CurriculumSeeder implements ApplicationRunner {
 		return byKey;
 	}
 
-	// catálogo de cada instituição: a chave é instituição/código
 	private Map<String, CurricularComponent> seedComponents(Map<String, Institution> institutionsBySlug) {
 		Map<String, CurricularComponent> catalog = new HashMap<>();
 		for (var row : CsvFile.read("seed/components.csv")) {

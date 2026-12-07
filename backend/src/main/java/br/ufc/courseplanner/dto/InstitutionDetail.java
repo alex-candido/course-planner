@@ -7,12 +7,10 @@ import br.ufc.courseplanner.model.Curriculum;
 import br.ufc.courseplanner.model.Institution;
 import br.ufc.courseplanner.service.support.Text;
 
-// Página da instituição: os cursos com estrutura vigente, por campus.
 public record InstitutionDetail(InstitutionSummary institution, List<CampusCourses> campuses) {
 	public record CampusCourses(String slug, String name, String city, String state, List<CourseCard> courses) {
 	}
 
-	// degree e shift: valores da URL (bachelor, full-time); os rótulos vêm junto
 	public record CourseCard(String slug, String name, String degree, String degreeLabel, String shift,
 			String shiftLabel, int standardSemesters, int totalHours, CurriculumRef current,
 			List<CurriculumRef> curricula) {

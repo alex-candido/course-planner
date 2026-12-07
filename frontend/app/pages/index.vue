@@ -1,5 +1,4 @@
 <script setup lang="ts">
-// Início: banner, busca de instituições (com filtros na URL) e "Como funciona".
 useSeoMeta({
   title: 'Integra Universidade · Planeje sua formatura',
   description: 'Encontre sua instituição, marque o que já cursou e receba um plano até a formatura.',

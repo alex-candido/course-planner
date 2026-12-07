@@ -7,7 +7,7 @@ public enum Modality {
 	DISTANCE(1, "A distância"),
 	BLENDED(2, "Semi-presencial");
 
-	@EnumeratedValue // número gravado no banco: não reaproveite nem reordene
+	@EnumeratedValue
 	private final int value;
 	private final String label;
 

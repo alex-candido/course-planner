@@ -18,7 +18,6 @@ import br.ufc.courseplanner.service.support.PlanOptions;
 import br.ufc.courseplanner.service.support.StudyPriority;
 import br.ufc.courseplanner.service.support.TermPlanner;
 
-// Plano semestre a semestre até a formatura.
 @Service
 public class StudyPlanService {
 	static final int MAX_TERMS = 20;
@@ -45,7 +44,6 @@ public class StudyPlanService {
 				unplanned(planner.remaining(), transcript), planner.missingElectiveHours());
 	}
 
-	// o que falta e entra em semestres (disciplinas, TCC, estágio), na ordem de prioridade
 	private static List<CurriculumComponent> scheduledInTerms(Curriculum curriculum, Transcript transcript,
 			StudyPriority priority) {
 		return curriculum.pendingFor(transcript).stream()
@@ -54,7 +52,6 @@ public class StudyPlanService {
 				.toList();
 	}
 
-	// o que falta e se faz ao longo do curso (complementares, extensão)
 	private static List<ComponentView> alongTheWay(Curriculum curriculum, Transcript transcript) {
 		return curriculum.pendingFor(transcript).stream()
 				.filter(item -> !item.getComponent().isScheduledInTerms())
@@ -70,7 +67,6 @@ public class StudyPlanService {
 		return Math.max(0, curriculum.getLimits().electiveMinHours() - done);
 	}
 
-	// obrigatórias que não couberam no plano, com o que as bloqueia
 	private static List<ComponentView> unplanned(List<CurriculumComponent> remaining, Transcript transcript) {
 		return remaining.stream()
 				.filter(CurriculumComponent::isMandatory)

@@ -16,7 +16,6 @@ import br.ufc.courseplanner.dto.InstitutionSummary;
 import br.ufc.courseplanner.model.Institution;
 import br.ufc.courseplanner.repository.InstitutionRepository;
 
-// Busca de instituições (por sigla, nome ou cidade, sem acento) e os cursos de cada uma.
 @Service
 @Transactional(readOnly = true)
 public class CatalogService {
@@ -26,7 +25,6 @@ public class CatalogService {
 		this.institutions = institutions;
 	}
 
-	// category: federal, state, municipal ou private; uf: estado da sede
 	public List<InstitutionSummary> search(String q, String category, String uf) {
 		String query = blankToNull(q), cat = blankToNull(category), state = blankToNull(uf);
 		return institutions.findAll().stream()

@@ -1,5 +1,4 @@
 <script setup lang="ts">
-// Etapa 2: a matriz para marcar o que já cursou e o painel ao vivo (progresso e avisos).
 const route = useRoute()
 const slug = route.params.slug as string
 const { fetchCurriculum, fetchCheck } = useCurricula()

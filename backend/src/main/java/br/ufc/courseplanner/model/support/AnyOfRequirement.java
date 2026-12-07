@@ -13,7 +13,6 @@ public class AnyOfRequirement extends RequirementGroup {
 		return getChildren().stream().anyMatch(child -> child.isSatisfiedBy(transcript));
 	}
 
-	// a alternativa que falta menos
 	@Override
 	public List<String> missingFor(Transcript transcript) {
 		if (isSatisfiedBy(transcript)) {

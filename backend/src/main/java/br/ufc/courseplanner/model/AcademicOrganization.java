@@ -2,14 +2,13 @@ package br.ufc.courseplanner.model;
 
 import jakarta.persistence.EnumeratedValue;
 
-// Organização acadêmica da instituição, como no Censo da Educação Superior.
 public enum AcademicOrganization {
 	UNIVERSITY(0, "Universidade"),
 	FEDERAL_INSTITUTE(1, "Instituto Federal"),
 	UNIVERSITY_CENTER(2, "Centro Universitário"),
 	COLLEGE(3, "Faculdade");
 
-	@EnumeratedValue // número gravado no banco: não reaproveite nem reordene
+	@EnumeratedValue
 	private final int value;
 	private final String label;
 

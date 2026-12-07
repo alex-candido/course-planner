@@ -34,18 +34,6 @@ Depois de criar um componente `.vue` novo, se as classes do Tailwind não aparec
 docker compose run --rm test
 ```
 
-### Schema nos models (annotate)
-
-No topo de cada entidade há um comentário com o schema real da tabela (colunas, índices, chaves e
-checks), como a gem `annotate` do Rails. Ele é gerado a partir do banco, depois das migrations; não edite à mão.
-Depois de criar uma migration, regrave com:
-
-```bash
-docker compose run --rm test mvn -B test -Dtest=SchemaAnnotationTest -Dannotate=write
-```
-
-Se algum model ficar desatualizado, a suíte de testes falha e mostra esse comando.
-
 ## Como usar
 
 Passo a passo para executar e um roteiro de uso: [docs/manual.md](docs/manual.md).

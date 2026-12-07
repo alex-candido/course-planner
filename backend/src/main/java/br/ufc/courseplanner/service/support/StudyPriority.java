@@ -6,8 +6,6 @@ import java.util.Optional;
 import br.ufc.courseplanner.model.CurriculumComponent;
 import br.ufc.courseplanner.model.Track;
 
-// Ordem em que as cadeiras pendentes são sugeridas: obrigatórias primeiro, depois pelo semestre
-// sugerido, as da trilha escolhida antes das outras e, no empate, pelo nome.
 public record StudyPriority(Optional<Track> track) implements Comparator<CurriculumComponent> {
 	private static final Comparator<CurriculumComponent> BY_TERM = Comparator.comparing(
 			item -> item.getSuggestedTerm() == null ? Integer.MAX_VALUE : item.getSuggestedTerm());

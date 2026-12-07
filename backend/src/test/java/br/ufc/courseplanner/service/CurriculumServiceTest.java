@@ -17,8 +17,6 @@ import br.ufc.courseplanner.dto.PlanView;
 import br.ufc.courseplanner.service.support.PlanOptions;
 import br.ufc.courseplanner.support.SampleCurriculum;
 
-// SampleCurriculum: A1 e A2 no 1º semestre; B1 (exige A1) e B2 (exige A1 e A2) no 2º; TCC e complementares
-// (100 h) como atividades; optativas E1, E2 e E3. Total 548 h, até 192 h por semestre.
 class CurriculumServiceTest {
 	final SampleCurriculum sample = new SampleCurriculum();
 	final Clock december2026 = Clock.fixed(Instant.parse("2026-12-06T12:00:00Z"), ZoneId.of("America/Fortaleza"));

@@ -8,7 +8,6 @@ import br.ufc.courseplanner.model.CurricularComponent;
 import br.ufc.courseplanner.model.Curriculum;
 import br.ufc.courseplanner.model.CurriculumComponent;
 
-// Troca códigos pelos nomes das cadeiras da matriz (o código fica quando a cadeira não está nela).
 public record ComponentNames(Map<String, String> byCode) {
 	public static ComponentNames of(Curriculum curriculum) {
 		return new ComponentNames(curriculum.getComponents().stream()

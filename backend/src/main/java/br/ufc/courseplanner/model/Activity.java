@@ -11,7 +11,7 @@ import jakarta.persistence.Enumerated;
 @Entity
 @DiscriminatorValue(CurricularComponent.ACTIVITY)
 public class Activity extends CurricularComponent {
-	@Enumerated(EnumType.ORDINAL) // grava o value do enum, não a posição
+	@Enumerated(EnumType.ORDINAL)
 	@Column(name = "activity_type")
 	private ActivityType type;
 

@@ -6,12 +6,10 @@ public final class Text {
 	private Text() {
 	}
 
-	// sem acento e em minúsculas: "ceara" encontra "Ceará"
 	public static String plain(String text) {
 		return Normalizer.normalize(text, Normalizer.Form.NFD).replaceAll("\\p{M}", "").toLowerCase();
 	}
 
-	// valor do enum na URL: FULL_TIME → full-time
 	public static String value(Enum<?> e) {
 		return e.name().toLowerCase().replace('_', '-');
 	}

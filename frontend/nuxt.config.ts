@@ -2,12 +2,8 @@ import tailwindcss from '@tailwindcss/vite'
 import { fileURLToPath } from 'node:url'
 import type { Plugin } from 'vite'
 
-// URL interna da API (serviço "api" do docker-compose). O navegador fala só com o Nuxt, que repassa
-// /api/** para o backend: front e API no mesmo domínio, sem CORS.
 const apiUrl = process.env.INTEGRA_API_URL ?? 'http://api:8080'
 
-// O Tailwind 4 compila cada <style> de componente isolado: este plugin injeta o @reference do main.css
-// em todo <style> que usa @apply, então o componente escreve só o CSS (tokens e primitivas valem nele).
 const mainCss = fileURLToPath(new URL('./app/assets/css/main.css', import.meta.url))
 const tailwindReference: Plugin = {
   name: 'integra:tailwind-reference',

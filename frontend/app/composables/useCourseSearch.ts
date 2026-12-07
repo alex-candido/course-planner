@@ -2,7 +2,6 @@ import type { InstitutionDetail } from '~/types/integra'
 
 export interface CourseFilters { q: string, campus: string, shift: string, degree: string }
 
-/** Filtros dos cursos de uma instituição, na URL (?q=&campus=&shift=&degree=); rodam no site. */
 export function useCourseSearch(detail: Ref<InstitutionDetail | null | undefined>) {
   const route = useRoute()
   const router = useRouter()

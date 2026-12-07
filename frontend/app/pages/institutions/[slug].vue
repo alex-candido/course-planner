@@ -1,5 +1,4 @@
 <script setup lang="ts">
-// Instituição: cabeçalho e os cursos por campus, com filtros na URL.
 const route = useRoute()
 const slug = route.params.slug as string
 const { fetchInstitution } = useInstitutions()

@@ -3,8 +3,6 @@ package br.ufc.courseplanner.model.support;
 import java.util.Collection;
 import java.util.List;
 
-// Regra de "o que o aluno precisa ter cursado" (padrão Composite): uma cadeira, todas de um grupo ou
-// uma de várias alternativas. Montada em memória a partir das listas do banco.
 public abstract class Requirement {
 	public abstract boolean isSatisfiedBy(Transcript transcript);
 
