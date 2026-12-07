@@ -42,9 +42,9 @@ const groups = computed(() => {
 .integra-home-institution-results {
   @apply mt-8 space-y-10;
   .institution-results-count { @apply text-sm text-muted; }
-  .institution-results-empty { @apply card flex flex-col items-center gap-2 py-12 text-center; }
-  .institution-results-empty-icon { @apply mb-2 size-10 text-blocked; }
-  .institution-results-empty-title { @apply font-display text-lg font-bold; }
+  .institution-results-empty { @apply flex flex-col items-center gap-1 py-10 text-center; }
+  .institution-results-empty-icon { @apply mb-2 size-8 text-muted; }
+  .institution-results-empty-title { @apply font-semibold; }
   .institution-results-empty-text { @apply mb-4 text-sm text-muted; }
   .institution-group-head { @apply mb-4 flex items-center justify-between; }
   .institution-group-title { @apply flex items-center gap-2 font-display text-lg font-bold; }

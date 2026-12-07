@@ -34,9 +34,9 @@ const { plans } = useSavedPlans()
   .plans-note { @apply text-sm text-muted; }
   .plans-body { @apply py-8; }
   .plans-list { @apply max-w-3xl space-y-4; }
-  .plans-empty { @apply card flex max-w-3xl flex-col items-center gap-2 py-14 text-center; }
-  .plans-empty-icon { @apply mb-2 size-10 text-blocked; }
-  .plans-empty-title { @apply font-display text-lg font-bold; }
+  .plans-empty { @apply flex max-w-3xl flex-col items-center gap-1 py-10 text-center; }
+  .plans-empty-icon { @apply mb-2 size-8 text-muted; }
+  .plans-empty-title { @apply font-semibold; }
   .plans-empty-text { @apply mb-4 text-sm text-muted; }
 }
 </style>
