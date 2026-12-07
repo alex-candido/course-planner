@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { CatalogItem } from '~/types/integra'
+
 // Etapa 3: o plano até a formatura, com opções (trilha, carga) e "adiar" na URL.
 const route = useRoute()
 const slug = route.params.slug as string
@@ -11,9 +13,18 @@ const course = computed(() => detail.value?.course ?? {})
 useSeoMeta({ title: () => `Plano · ${course.value.name} · Integra Universidade` })
 
 const { student } = useStudentState()
-const { options, update, deferTo, undoTo, undoAllTo } = usePlanOptions()
+const { options, update, deferTo, addTo, undoTo, undoAllTo } = usePlanOptions()
 const { data: plan } = await useAsyncData(`plan:${slug}`, () => fetchPlan(slug, student.value, options.value), {
   watch: [student, options],
+})
+
+// cada cadeira da estrutura pelo código: nome e detalhes para "+ adicionar" e para os ajustes
+const catalog = computed(() => {
+  const track = new Set(detail.value?.tracks?.find(t => t.slug === plan.value?.track)?.components ?? [])
+  return new Map<string, CatalogItem>((detail.value?.components ?? []).map(c => [c.code ?? '', {
+    code: c.code ?? '', name: c.name ?? '', hours: c.hours ?? 0, inTrack: track.has(c.code ?? ''),
+    label: c.activity ? (c.kind ?? '') : (c.mandatory ? 'Obrigatória' : 'Optativa'),
+  }]))
 })
 
 const crumbs = computed(() => detail.value ? courseCrumbs(detail.value) : [])
@@ -48,8 +59,8 @@ const summary = computed(() => {
     .plan-body(v-if="plan")
       PlanSummary(:plan="plan")
       PlanOptions(:plan="plan" :tracks="detail?.tracks ?? []" @change="update")
-      PlanDeferred(v-if="plan.deferred?.length" :plan="plan" :undo-to="undoTo" :undo-all-to="undoAllTo")
-      PlanTabs(:plan="plan" :defer-to="deferTo" :edit-to="editTo")
+      PlanAdjustments(v-if="plan.adjustments?.length" :plan="plan" :catalog="catalog" :undo-to="undoTo" :undo-all-to="undoAllTo")
+      PlanTabs(:plan="plan" :catalog="catalog" :defer-to="deferTo" :add-to="addTo" :edit-to="editTo")
 </template>
 
 <style>

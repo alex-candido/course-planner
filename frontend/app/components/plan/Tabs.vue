@@ -1,9 +1,15 @@
 <!-- Abas: o plano, o que pode cursar agora, o que está bloqueado (com o nome do que falta) e o que já cursou. -->
 <script setup lang="ts">
 import type { RouteLocationRaw } from 'vue-router'
-import type { PlanView } from '~/types/integra'
+import type { CatalogItem, PlanView } from '~/types/integra'
 
-defineProps<{ plan: PlanView, deferTo: (code: string, term: number) => RouteLocationRaw, editTo: RouteLocationRaw }>()
+defineProps<{
+  plan: PlanView
+  catalog: Map<string, CatalogItem>
+  deferTo: (code: string, term: number) => RouteLocationRaw
+  addTo: (code: string, term: number) => RouteLocationRaw
+  editTo: RouteLocationRaw
+}>()
 const tab = ref<'plan' | 'available' | 'blocked' | 'completed'>('plan')
 </script>
 
@@ -16,7 +22,7 @@ const tab = ref<'plan' | 'available' | 'blocked' | 'completed'>('plan')
     button.tabs-button(type="button" role="tab" :class="{ 'is-active': tab === 'completed' }" @click="tab = 'completed'") Cursadas ({{ plan.completed?.length ?? 0 }})
   section(v-if="tab === 'plan'")
     .tabs-terms
-      PlanTermCard(v-for="term in plan.terms" :key="term.number" :term="term" :defer-to="(code) => deferTo(code, term.number)")
+      PlanTermCard(v-for="term in plan.terms" :key="term.number" :term="term" :max-hours="plan.maxHoursPerTerm ?? 0" :catalog="catalog" :defer-to="(code) => deferTo(code, term.number ?? 0)" :add-to="(code) => addTo(code, term.number ?? 0)")
     .tabs-ongoing(v-if="plan.alongTheWay.length")
       p.tabs-ongoing-title Ao longo do curso
       ul.tabs-ongoing-list

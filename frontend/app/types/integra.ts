@@ -18,6 +18,10 @@ export type ComponentView = Schemas['ComponentView']
 export type PlanView = Schemas['PlanView']
 export type PlanTerm = Schemas['PlanTerm']
 export type Completed = Schemas['Completed']
+export type Adjustment = Schemas['Adjustment']
+
+/** O que a tela precisa de cada cadeira da estrutura, pelo código (nome, horas, tipo, ★ da trilha). */
+export interface CatalogItem { code: string, name: string, hours: number, label: string, inTrack: boolean }
 
 /** O que o aluno informou (GET /api/curricula/{slug}/check e /plan): done=CODIGO e h.CODIGO=horas. */
 export type StudentQuery = Record<string, string | string[]>
@@ -28,4 +32,5 @@ export interface PlanOptionsQuery {
   hours?: string
   courses?: string
   skip?: string[]
+  add?: string[]
 }

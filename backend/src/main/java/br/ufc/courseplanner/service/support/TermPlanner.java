@@ -29,22 +29,49 @@ public class TermPlanner {
 	// vazia quando nada mais pode ser cursado
 	public List<CurriculumComponent> nextTerm() {
 		var chosen = new ArrayList<CurriculumComponent>();
-		int load = 0;
 		term++;
+		// primeiro o que o aluno adicionou a este semestre: fica por cima da carga, até o máximo do curso
+		int total = 0;
 		for (Iterator<CurriculumComponent> it = pending.iterator(); it.hasNext();) {
 			var item = it.next();
-			if (!fits(item, load, chosen.size())) {
-				continue;
+			if (addedHere(item) && total + hours(item) <= options.maxHoursWithAdded()
+					&& item.prerequisite().isSatisfiedBy(planned)) {
+				total += take(item, chosen, it);
 			}
-			chosen.add(item);
-			load += hours(item);
-			if (!item.isMandatory()) {
-				missingElectiveHours -= hours(item);
+		}
+		int load = 0;
+		int count = 0;
+		for (Iterator<CurriculumComponent> it = pending.iterator(); it.hasNext();) {
+			var item = it.next();
+			if (fits(item, load, count) && total + hours(item) <= options.maxHoursWithAdded()) {
+				int hours = take(item, chosen, it);
+				load += hours;
+				total += hours;
+				count++;
 			}
-			it.remove();
 		}
 		planned = planned.withPassed(chosen.stream().map(item -> item.getComponent().getCode()).toList());
 		return chosen;
+	}
+
+	private int take(CurriculumComponent item, List<CurriculumComponent> chosen, Iterator<CurriculumComponent> it) {
+		chosen.add(item);
+		if (!item.isMandatory()) {
+			missingElectiveHours -= hours(item);
+		}
+		it.remove();
+		return hours(item);
+	}
+
+	private boolean addedHere(CurriculumComponent item) {
+		var added = options.addedTerm(item.getComponent().getCode());
+		return added.isPresent() && added.getAsInt() == term;
+	}
+
+	// adicionada a um semestre mais adiante: espera por ele
+	private boolean addedLater(CurriculumComponent item) {
+		var added = options.addedTerm(item.getComponent().getCode());
+		return added.isPresent() && added.getAsInt() > term;
 	}
 
 	private boolean fits(CurriculumComponent item, int load, int count) {
@@ -54,6 +81,7 @@ public class TermPlanner {
 				&& load + hours(item) <= options.maxHoursPerTerm()
 				&& (limit == null || count < limit)
 				&& !options.isDeferred(item.getComponent().getCode(), term)
+				&& !addedLater(item)
 				&& item.prerequisite().isSatisfiedBy(planned);
 	}
 

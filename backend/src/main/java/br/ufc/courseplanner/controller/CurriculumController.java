@@ -42,13 +42,15 @@ public class CurriculumController {
 				.orElseThrow(CurriculumController::notFound);
 	}
 
-	// GET /api/curricula/{slug}/plan?done=…&track=ia&hours=320&courses=5&skip=CK0211-1
+	// GET /api/curricula/{slug}/plan?done=…&track=ia&hours=320&courses=5&skip=CK0211-1&add=CK0212-2
 	@GetMapping("/plan")
 	public PlanView plan(@PathVariable String slug, @RequestParam(required = false) List<String> done,
 			@RequestParam(required = false) String track, @RequestParam(required = false) Integer hours,
 			@RequestParam(required = false) Integer courses, @RequestParam(required = false) List<String> skip,
+			@RequestParam(required = false) List<String> add,
 			@RequestParam Map<String, String> params) {
-		var options = new PlanOptions(hours == null ? 0 : hours, courses, skip == null ? Set.of() : Set.copyOf(skip));
+		var options = new PlanOptions(hours == null ? 0 : hours, courses, skip == null ? Set.of() : Set.copyOf(skip),
+				add == null ? Set.of() : Set.copyOf(add));
 		return curricula.plan(slug, StudentParams.done(done), StudentParams.hours(params),
 				track == null || track.isBlank() ? null : track, options).orElseThrow(CurriculumController::notFound);
 	}

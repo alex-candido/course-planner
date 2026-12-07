@@ -192,6 +192,16 @@ export interface components {
             description?: string;
             components?: string[];
         };
+        Adjustment: {
+            kind?: string;
+            code?: string;
+            /** Format: int32 */
+            term?: number;
+            label?: string;
+            applied?: boolean;
+            moved?: string[];
+            graduationWithout?: string;
+        };
         Completed: {
             code?: string;
             name?: string;
@@ -226,6 +236,7 @@ export interface components {
             /** Format: int32 */
             hours?: number;
             components?: components["schemas"]["ComponentView"][];
+            addable?: string[];
         };
         PlanView: {
             progress?: components["schemas"]["ProgressReport"];
@@ -235,6 +246,7 @@ export interface components {
             /** Format: int32 */
             maxComponentsPerTerm?: number;
             deferred?: string[];
+            added?: string[];
             /** Format: int32 */
             minHoursPerTerm?: number;
             /** Format: int32 */
@@ -247,6 +259,7 @@ export interface components {
             available?: components["schemas"]["ComponentView"][];
             blocked?: components["schemas"]["ComponentView"][];
             completed?: components["schemas"]["Completed"][];
+            adjustments?: components["schemas"]["Adjustment"][];
             graduation?: string;
         };
         ProgressBar: {
@@ -365,6 +378,7 @@ export interface operations {
                 hours?: number;
                 courses?: number;
                 skip?: string[];
+                add?: string[];
                 params: {
                     [key: string]: string;
                 };

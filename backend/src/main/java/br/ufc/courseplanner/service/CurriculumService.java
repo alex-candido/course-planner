@@ -3,26 +3,34 @@ package br.ufc.courseplanner.service;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.TreeSet;
+import java.util.stream.Stream;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import br.ufc.courseplanner.dto.CoherenceAlert;
+import br.ufc.courseplanner.dto.ComponentView;
 import br.ufc.courseplanner.dto.CurriculumDetail;
+import br.ufc.courseplanner.dto.PlanResult;
 import br.ufc.courseplanner.dto.PlanView;
+import br.ufc.courseplanner.dto.PlannedTerm;
 import br.ufc.courseplanner.dto.TranscriptCheck;
 import br.ufc.courseplanner.model.Activity;
 import br.ufc.courseplanner.model.Curriculum;
+import br.ufc.courseplanner.model.CurriculumComponent;
 import br.ufc.courseplanner.model.Track;
 import br.ufc.courseplanner.model.support.Transcript;
 import br.ufc.courseplanner.repository.CurriculumRepository;
 import br.ufc.courseplanner.service.support.ComponentNames;
 import br.ufc.courseplanner.service.support.PlanOptions;
+import br.ufc.courseplanner.service.support.StudyPriority;
 
 // Uma estrutura curricular: a matriz (etapa 2), a conferência do que o aluno marcou e o plano (etapa 3).
 @Service
@@ -74,19 +82,75 @@ public class CurriculumService {
 				: Math.clamp(requested.maxHoursPerTerm(), limits.minHoursPerTerm(), limits.maxHoursPerTerm());
 		Integer maxComponents = requested.maxComponentsPerTerm() == null || requested.maxComponentsPerTerm() < 1
 				? null : requested.maxComponentsPerTerm();
-		var options = new PlanOptions(maxHours, maxComponents, requested.deferred());
+		var options = new PlanOptions(maxHours, maxComponents, requested.deferred(), requested.added(),
+				limits.maxHoursPerTerm());
 		var transcript = curriculum.resolve(Transcript.of(new HashSet<>(done), hours));
 
 		var plan = studyPlan.plan(curriculum, transcript, track, options);
 		var report = availability.check(curriculum, transcript, track);
 		int[] start = startTerm();
+		var scheduled = curriculum.pendingFor(transcript).stream()
+				.filter(item -> item.getComponent().isScheduledInTerms()).sorted(new StudyPriority(track)).toList();
 		var terms = plan.terms().stream().map(t -> new PlanView.PlanTerm(t.number(), termLabel(start, t.number() - 1),
-				t.hours(), t.components())).toList();
+				t.hours(), t.components(), addable(scheduled, transcript, plan.terms(), t, options, limits.maxHoursPerTerm())))
+				.toList();
+		var adjustments = new ArrayList<PlanView.Adjustment>();
+		new TreeSet<>(options.deferred()).forEach(skip -> adjustment(curriculum, transcript, track, options, plan, "skip",
+				skip, start).ifPresent(adjustments::add));
+		new TreeSet<>(options.added()).forEach(add -> adjustment(curriculum, transcript, track, options, plan, "add",
+				add, start).ifPresent(adjustments::add));
 		return new PlanView(progress.calculate(curriculum, transcript, track), track.map(Track::getSlug).orElse(null),
 				maxHours, maxComponents, new TreeSet<>(options.deferred()).stream().toList(),
+				new TreeSet<>(options.added()).stream().toList(),
 				limits.minHoursPerTerm(), limits.maxHoursPerTerm(), terms, plan.alongTheWay(), plan.unplanned(),
 				plan.missingElectiveHours(), report.available(), report.blocked(), completed(curriculum, done, transcript),
-				terms.isEmpty() ? null : terms.getLast().label());
+				adjustments, terms.isEmpty() ? null : terms.getLast().label());
+	}
+
+	// o que pode entrar no semestre: ainda não está nele nem antes, pré-requisitos cumpridos antes dele, cabe no máximo
+	private static List<String> addable(List<CurriculumComponent> scheduled, Transcript transcript,
+			List<PlannedTerm> terms, PlannedTerm term, PlanOptions options, int maxHours) {
+		var before = transcript.withPassed(codes(terms.stream().filter(t -> t.number() < term.number())));
+		var upToHere = codes(terms.stream().filter(t -> t.number() <= term.number()));
+		return scheduled.stream()
+				.filter(item -> !upToHere.contains(item.getComponent().getCode()))
+				.filter(item -> !options.isDeferred(item.getComponent().getCode(), term.number()))
+				.filter(item -> term.hours() + item.getComponent().getWorkloadHours() <= maxHours)
+				.filter(item -> item.prerequisite().isSatisfiedBy(before))
+				.map(item -> item.getComponent().getCode())
+				.toList();
+	}
+
+	// o efeito de um ajuste: o plano refeito sem ele, comparado com o atual
+	private Optional<PlanView.Adjustment> adjustment(Curriculum curriculum, Transcript transcript, Optional<Track> track,
+			PlanOptions options, PlanResult plan, String kind, String value, int[] start) {
+		int at = value.lastIndexOf('-');
+		if (at < 1 || !value.substring(at + 1).matches("\\d{1,2}")) {
+			return Optional.empty();
+		}
+		String code = value.substring(0, at);
+		int term = Integer.parseInt(value.substring(at + 1));
+		var without = studyPlan.plan(curriculum, transcript, track, options.without(value));
+		var now = positions(plan);
+		var before = positions(without);
+		boolean applied = kind.equals("add") ? Integer.valueOf(term).equals(now.get(code))
+				: Integer.valueOf(term).equals(before.get(code));
+		var moved = new TreeSet<>(now.keySet());
+		moved.addAll(before.keySet());
+		moved.remove(code);
+		moved.removeIf(c -> Objects.equals(now.get(c), before.get(c)));
+		return Optional.of(new PlanView.Adjustment(kind, code, term, termLabel(start, term - 1), applied,
+				List.copyOf(moved), without.terms().isEmpty() ? null : termLabel(start, without.terms().size() - 1)));
+	}
+
+	private static Map<String, Integer> positions(PlanResult plan) {
+		var positions = new HashMap<String, Integer>();
+		plan.terms().forEach(t -> t.components().forEach(c -> positions.put(c.code(), t.number())));
+		return positions;
+	}
+
+	private static List<String> codes(Stream<PlannedTerm> terms) {
+		return terms.flatMap(t -> t.components().stream()).map(ComponentView::code).toList();
 	}
 
 	private static List<PlanView.Completed> completed(Curriculum curriculum, List<String> done, Transcript transcript) {

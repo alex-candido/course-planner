@@ -95,4 +95,50 @@ class CurriculumServiceTest {
 			assertThat(c1.byEquivalence()).isFalse();
 		});
 	}
+
+	@Test
+	void shouldAddAChosenComponentOnTopOfTheLoadUpToTheCurriculumMaximum() {
+		var plan = service.plan(sample.curriculum, List.of(), Map.of(), null,
+				new PlanOptions(128, null, Set.of(), Set.of("E3-1")));
+
+		assertThat(plan.terms().get(0).components()).extracting(c -> c.code()).containsExactly("E3", "A1", "A2");
+		assertThat(plan.terms().get(0).hours()).isEqualTo(192);
+		assertThat(plan.added()).containsExactly("E3-1");
+	}
+
+	@Test
+	void shouldIgnoreAnAddedComponentWhosePrerequisitesComeLater() {
+		var plan = service.plan(sample.curriculum, List.of(), Map.of(), null,
+				new PlanOptions(128, null, Set.of(), Set.of("B1-1")));
+
+		assertThat(plan.terms().get(0).components()).extracting(c -> c.code()).doesNotContain("B1");
+		assertThat(plan.adjustments()).singleElement().satisfies(adjustment -> {
+			assertThat(adjustment.kind()).isEqualTo("add");
+			assertThat(adjustment.applied()).isFalse();
+			assertThat(adjustment.label()).isEqualTo("2027.1");
+		});
+	}
+
+	@Test
+	void shouldOfferInEachTermOnlyWhatThePreviousTermsAllow() {
+		var plan = service.plan(sample.curriculum, List.of(), Map.of(), null, new PlanOptions(128, null, Set.of()));
+
+		assertThat(plan.terms().get(0).addable()).contains("E1", "E3").doesNotContain("A1", "B1", "E2", "T1");
+		assertThat(plan.terms().get(1).addable()).contains("E1").doesNotContain("A1", "B1", "E2", "T1");
+	}
+
+	@Test
+	void shouldTellWhatADeferralPushedAndTheGraduationWithoutIt() {
+		var without = service.plan(sample.curriculum, List.of(), Map.of(), null, new PlanOptions(128, null, Set.of()));
+		var plan = service.plan(sample.curriculum, List.of(), Map.of(), null,
+				new PlanOptions(128, null, Set.of("A1-1")));
+
+		assertThat(plan.adjustments()).singleElement().satisfies(adjustment -> {
+			assertThat(adjustment.kind()).isEqualTo("skip");
+			assertThat(adjustment.code()).isEqualTo("A1");
+			assertThat(adjustment.applied()).isTrue();
+			assertThat(adjustment.moved()).contains("B1", "B2").doesNotContain("A1");
+			assertThat(adjustment.graduationWithout()).isEqualTo(without.graduation());
+		});
+	}
 }
