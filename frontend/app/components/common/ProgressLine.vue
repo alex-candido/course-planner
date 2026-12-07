@@ -1,4 +1,3 @@
-<!-- Barra de progresso: rótulo, "x de y h" e a barra. -->
 <script setup lang="ts">
 const props = defineProps<{ label: string, done: number, required: number }>()
 const width = computed(() => `${percent(props.done, props.required)}%`)

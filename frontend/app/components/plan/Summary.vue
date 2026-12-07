@@ -1,4 +1,3 @@
-<!-- Resumo: quanto falta, a barra do total, a formatura prevista e o aviso quando o plano não fecha. -->
 <script setup lang="ts">
 import type { PlanView } from '~/types/integra'
 

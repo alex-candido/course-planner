@@ -1,4 +1,3 @@
-<!-- Atividades (TCC, estágio, complementares, extensão): horas informadas em vez de check. -->
 <script setup lang="ts">
 import type { CurriculumItem } from '~/types/integra'
 

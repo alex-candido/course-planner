@@ -1,4 +1,3 @@
-<!-- Abas: o plano, o que pode cursar agora, o que está bloqueado (com o nome do que falta) e o que já cursou. -->
 <script setup lang="ts">
 import type { RouteLocationRaw } from 'vue-router'
 import type { CatalogItem, PlanView } from '~/types/integra'

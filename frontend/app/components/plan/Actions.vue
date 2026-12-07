@@ -1,4 +1,3 @@
-<!-- "Editar o que cursei" e "Salvar plano" (pede um nome e guarda no navegador). -->
 <script setup lang="ts">
 import { Bookmark } from '@lucide/vue'
 import type { RouteLocationRaw } from 'vue-router'

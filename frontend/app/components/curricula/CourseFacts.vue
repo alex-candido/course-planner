@@ -1,4 +1,3 @@
-<!-- Ficha do curso numa linha e o seletor da estrutura curricular. -->
 <script setup lang="ts">
 import type { CurriculumDetail } from '~/types/integra'
 

@@ -1,4 +1,3 @@
-<!-- Trilha (Início › UFC › ...): todo item é link, menos o último, que é a página atual. -->
 <script setup lang="ts">
 import type { RouteLocationRaw } from 'vue-router'
 

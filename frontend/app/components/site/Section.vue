@@ -1,4 +1,3 @@
-<!-- Seção da página: título e subtítulo opcionais. -->
 <script setup lang="ts">
 defineProps<{ title?: string, subtitle?: string }>()
 </script>

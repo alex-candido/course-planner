@@ -1,4 +1,3 @@
-<!-- Como funciona: os três passos do produto. -->
 <script setup lang="ts">
 import { Landmark, ListChecks, Route } from '@lucide/vue'
 

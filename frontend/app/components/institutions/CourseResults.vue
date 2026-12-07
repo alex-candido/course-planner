@@ -1,4 +1,3 @@
-<!-- Cursos agrupados por campus (prévia de 6 com "ver todos"), ou o aviso de que não há nada. -->
 <script setup lang="ts">
 import { ArrowRight, SearchX } from '@lucide/vue'
 import type { CampusCourses } from '~/types/integra'

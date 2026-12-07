@@ -3,10 +3,6 @@ import type { PlanOptionsQuery } from '~/types/integra'
 type Option = 'track' | 'hours' | 'courses'
 type Adjustment = 'skip' | 'add'
 
-/**
- * Opções do plano na URL (?track=&hours=&courses=) e os ajustes do aluno, no formato CODIGO-N:
- * skip (adiar: fora do semestre N) e add (adicionar: no semestre N). Os ajustes continuam ao mudar uma opção.
- */
 export function usePlanOptions() {
   const route = useRoute()
   const router = useRouter()

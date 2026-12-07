@@ -1,4 +1,3 @@
-<!-- Cabeçalho: logo (início), Meus planos e Sobre. -->
 <script setup lang="ts">
 import { Bookmark } from '@lucide/vue'
 </script>

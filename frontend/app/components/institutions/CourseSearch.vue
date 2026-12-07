@@ -1,4 +1,3 @@
-<!-- Filtros dos cursos: busca por nome, turno, grau e campus (em botões). -->
 <script setup lang="ts">
 import { Search } from '@lucide/vue'
 import type { CourseFilters } from '~/composables/useCourseSearch'

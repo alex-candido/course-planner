@@ -1,4 +1,3 @@
-<!-- Aba "Cursadas": o que já conta, agrupado como a matriz (obrigatórias por semestre, optativas, atividades). -->
 <script setup lang="ts">
 import type { RouteLocationRaw } from 'vue-router'
 import type { Completed } from '~/types/integra'

@@ -1,4 +1,3 @@
-<!-- Resultados: grupos por categoria (prévia de 4 com "ver todas"), ou o aviso de que não há nada. -->
 <script setup lang="ts">
 import { ArrowRight, SearchX } from '@lucide/vue'
 import type { InstitutionSummary } from '~/types/integra'

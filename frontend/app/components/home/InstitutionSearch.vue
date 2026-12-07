@@ -1,4 +1,3 @@
-<!-- Busca de instituições (sigla, nome ou cidade) com os filtros de categoria e estado. -->
 <script setup lang="ts">
 import { Search } from '@lucide/vue'
 import type { InstitutionFilters } from '~/composables/useInstitutionSearch'

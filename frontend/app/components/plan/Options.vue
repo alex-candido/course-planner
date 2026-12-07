@@ -1,4 +1,3 @@
-<!-- Opções do plano: trilha, horas e cadeiras por semestre. Mudar refaz o plano na hora. -->
 <script setup lang="ts">
 import type { PlanView, TrackView } from '~/types/integra'
 

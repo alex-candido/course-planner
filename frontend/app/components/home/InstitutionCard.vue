@@ -1,4 +1,3 @@
-<!-- Card de instituição: leva à página dela. -->
 <script setup lang="ts">
 import { BookOpen, MapPin } from '@lucide/vue'
 import type { InstitutionSummary } from '~/types/integra'

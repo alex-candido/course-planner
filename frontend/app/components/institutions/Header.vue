@@ -1,4 +1,3 @@
-<!-- Cabeçalho da instituição: sigla, selos, nome, sede e resumo. -->
 <script setup lang="ts">
 import { MapPin } from '@lucide/vue'
 import type { InstitutionSummary } from '~/types/integra'

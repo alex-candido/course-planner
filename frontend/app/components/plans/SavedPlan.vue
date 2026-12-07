@@ -1,4 +1,3 @@
-<!-- Um plano salvo: nome, data, curso, resumo congelado e as ações (apagar pede confirmação aqui mesmo). -->
 <script setup lang="ts">
 import { ArrowRight } from '@lucide/vue'
 import type { SavedPlan } from '~/composables/useSavedPlans'

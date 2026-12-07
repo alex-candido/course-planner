@@ -1,4 +1,3 @@
-<!-- Logo do Integra Universidade: uma rota com três marcos; o último (a formatura) é maior e laranja. -->
 <template lang="pug">
 span.integra-site-logo
   svg.site-logo-mark(viewBox="0 0 32 32" aria-hidden="true")

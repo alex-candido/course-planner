@@ -1,4 +1,3 @@
-<!-- Contêiner centralizado na largura da página. -->
 <template lang="pug">
 div.integra-site-container
   slot

@@ -1,4 +1,3 @@
-<!-- No celular: barra fixa embaixo com o percentual, os avisos e o botão do plano. -->
 <script setup lang="ts">
 import type { RouteLocationRaw } from 'vue-router'
 

@@ -1,4 +1,3 @@
-<!-- Rodapé: marca, o que o app faz, origem dos dados e o trabalho de POO. -->
 <template lang="pug">
 footer.integra-site-footer
   SiteContainer

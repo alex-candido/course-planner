@@ -1,4 +1,3 @@
-<!-- Banner: o que o produto faz, em uma frase. -->
 <template lang="pug">
 section.integra-home-hero
   SiteContainer

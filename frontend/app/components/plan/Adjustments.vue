@@ -1,4 +1,3 @@
-<!-- Os ajustes em vigor ("adiar" e "adicionar"): um chip por ajuste, com o efeito no plano e ✕ para desfazer. -->
 <script setup lang="ts">
 import type { RouteLocationRaw } from 'vue-router'
 import type { Adjustment, CatalogItem, PlanView } from '~/types/integra'

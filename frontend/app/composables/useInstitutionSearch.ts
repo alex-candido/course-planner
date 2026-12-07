@@ -21,7 +21,6 @@ export function useInstitutionSearch() {
       && (!uf || i.state === uf))
   })
 
-  /** Troca filtros na URL (vazio sai da URL). */
   function update(patch: Partial<InstitutionFilters>) {
     const next = { ...route.query } as Record<string, string | undefined>
     for (const [k, v] of Object.entries(patch)) next[k] = v || undefined

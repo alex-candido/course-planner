@@ -30,8 +30,6 @@ const group = (i: number) => check.value?.progress?.groups?.[i]
 const electiveLabel = computed(() => `${hours(Math.min(group(1)?.doneHours ?? 0, limits.value.electiveMinHours ?? 0))} de ${hours(limits.value.electiveMinHours ?? 0)}`)
 const activityLabel = computed(() => `${hours(Math.min(group(2)?.doneHours ?? 0, group(2)?.requiredHours ?? 0))} de ${hours(group(2)?.requiredHours ?? 0)}`)
 
-// abre no primeiro semestre ainda incompleto; os completos ficam recolhidos (só na chegada, para não fechar
-// a seção enquanto o aluno marca)
 const firstOpen = terms.value.find(t => !t.complete)?.anchor
 const total = computed(() => check.value?.progress?.total)
 const planTo = computed(() => ({ path: `/curricula/${slug}/plan`, query: route.query }))

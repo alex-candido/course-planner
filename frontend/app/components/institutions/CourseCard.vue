@@ -1,4 +1,3 @@
-<!-- Card do curso: leva à etapa 2 na estrutura vigente; quem entrou antes escolhe outra. -->
 <script setup lang="ts">
 import { ArrowRight } from '@lucide/vue'
 import type { CourseCard } from '~/types/integra'

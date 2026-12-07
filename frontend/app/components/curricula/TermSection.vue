@@ -1,4 +1,3 @@
-<!-- Seção recolhível da matriz (um semestre ou as optativas): "x de y", marcar todas e, nas optativas, busca. -->
 <script setup lang="ts">
 import type { CurriculumItem } from '~/types/integra'
 

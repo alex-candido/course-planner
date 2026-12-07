@@ -1,4 +1,3 @@
-<!-- Painel ao vivo: progresso total e por grupo, avisos de coerência e "Ver meu plano". -->
 <script setup lang="ts">
 import { ArrowRight } from '@lucide/vue'
 import type { RouteLocationRaw } from 'vue-router'

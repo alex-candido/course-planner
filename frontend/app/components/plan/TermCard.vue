@@ -1,4 +1,3 @@
-<!-- Um semestre do plano: cadeiras (★ da trilha), "adiar" (tira deste semestre) e "+ adicionar" (põe neste semestre). -->
 <script setup lang="ts">
 import type { RouteLocationRaw } from 'vue-router'
 import type { CatalogItem, PlanTerm } from '~/types/integra'

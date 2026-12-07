@@ -1,4 +1,3 @@
-<!-- Indicador de etapas: ① Curso – ② O que já cursei – ③ Plano. As outras etapas são links (levam o estado junto). -->
 <script setup lang="ts">
 import type { RouteLocationRaw } from 'vue-router'
 
