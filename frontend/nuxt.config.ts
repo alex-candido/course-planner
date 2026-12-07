@@ -17,12 +17,10 @@ const tailwindReference: Plugin = {
 export default defineNuxtConfig({
   compatibilityDate: '2026-11-01',
   devtools: { enabled: false },
-  modules: ['shadcn-nuxt'],
   css: ['~/assets/css/main.css'],
   imports: { dirs: ['composables/api'] },
   typescript: { tsConfig: { vueCompilerOptions: { plugins: ['@vue/language-plugin-pug'] } } },
   vite: { plugins: [tailwindReference, tailwindcss()] },
-  shadcn: { prefix: '', componentDir: './app/components/ui' },
   routeRules: {
     '/api/**': { proxy: `${apiUrl}/api/**` },
     '/institutions': { redirect: { to: '/', statusCode: 301 } },
