@@ -4,6 +4,7 @@ import type { CurriculumItem } from '~/types/api'
 
 defineProps<{ items: CurriculumItem[], informed: Record<string, number>, countLabel: string, open: boolean }>()
 const emit = defineEmits<{ change: [code: string, value: string] }>()
+const onChange = (code: string, event: Event) => emit('change', code, (event.target as HTMLInputElement).value)
 </script>
 
 <template lang="pug">
@@ -15,7 +16,7 @@ details.integra-transcript-activity-section#activities(:open="open")
     li.activity-section-item(v-for="item in items" :id="`c-${item.code}`" :key="item.code")
       label.activity-section-name(:for="`h-${item.code}`") {{ item.name }}
       span.activity-section-field
-        input.activity-section-hours(:id="`h-${item.code}`" type="number" min="0" max="9999" step="1" placeholder="0" :value="informed[item.code] ?? ''" @change="emit('change', item.code, ($event.target as HTMLInputElement).value)")
+        input.activity-section-hours(:id="`h-${item.code}`" type="number" min="0" max="9999" step="1" placeholder="0" :value="informed[item.code] ?? ''" @change="onChange(item.code, $event)")
         span.activity-section-required de {{ hours(item.hours) }}
 </template>
 
