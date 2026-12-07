@@ -45,7 +45,7 @@ const planTo = computed(() => ({ path: `/curricula/${slug}/plan`, query: route.q
       .curriculum-top-inner
         SiteBreadcrumb(:items="[...crumbs, { label: course.name ?? '' }]")
         CurriculaCourseFacts(v-if="detail" :detail="detail")
-        CommonSteps(:current="2")
+        CommonSteps(:current="2" :links="[crumbs[2]?.to, undefined, planTo]")
   SiteContainer
     .curriculum-body
       .curriculum-matrix

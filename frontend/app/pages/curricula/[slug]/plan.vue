@@ -43,7 +43,7 @@ const summary = computed(() => {
             h1.plan-title {{ course.name }}
             p.plan-facts {{ context }}
           PlanActions(:edit-to="editTo" :course="course.name ?? ''" :context="context" :summary="summary")
-        CommonSteps(:current="3")
+        CommonSteps(:current="3" :links="[crumbs[2]?.to, editTo, undefined]")
   SiteContainer
     .plan-body(v-if="plan")
       PlanSummary(:plan="plan")
