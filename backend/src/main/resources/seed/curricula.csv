@@ -1,5 +1,5 @@
 # Estruturas curriculares (fonte: estruturas curriculares publicadas pela UFC; detalhes em
-# docs/research/ufc-engineering). mandatory_hours = disciplinas obrigatórias; activity_hours = atividades
+# projeto curriculum-crawler, o coletor do SIGAA). mandatory_hours = disciplinas obrigatórias; activity_hours = atividades
 # (TCC, estágio, complementares, extensão). mandatory + elective_min + activity = total_min:
 #   Eng. Comp. 2024.1: 2400 + 512 + 688 = 3600h
 #   Eng. Elétrica 2023.1: 2624 + 576 + 588 = 3788h

@@ -7,9 +7,10 @@ Projeto: Integra Universidade (planejador de curso)
 Calcula quanto falta para concluir um curso de graduação e monta um plano de
 estudos até a formatura, com dados públicos da UFC.
 
-Origem: a ideia nasceu de um projeto pessoal do Alex, criado para resolver um
+Origem: a ideia nasceu de um projeto pessoal do Alex, um coletor das
+estruturas curriculares públicas da UFC (SIGAA), criado para resolver um
 problema que ele tinha como aluno: saber quanto faltava para concluir o curso
-e em quantos semestres conseguiria se formar. No Trabalho Final de POO, a
+e em quantos semestres conseguiria se formar. Os dados do seed vieram dele. No Trabalho Final de POO, a
 equipe aproveitou essa ideia e a transformou em uma aplicação completa.
 
 EQUIPE

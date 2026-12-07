@@ -3,7 +3,7 @@
 Integra Universidade: planejador de curso, uma calculadora de integralização e plano de estudos para cursos de graduação.
 Trabalho final de Programação Orientada a Objetos (SMD0017, UFC). O autor vai reimplementar o projeto à mão depois.
 
-**Documentação:** [docs/documentacao.md](docs/documentacao.md) é o documento único da entrega (vira o Word/PDF): manual, arquitetura, diagrama de classes e critérios de POO com arquivo e linha. Mudou o código citado? Atualize as referências e o diagrama. As fontes dos dados ficam em `docs/research/`.
+**Documentação:** [docs/documentacao.md](docs/documentacao.md) é o documento único da entrega (vira o Word/PDF): manual, arquitetura, diagrama de classes e critérios de POO com arquivo e linha. Mudou o código citado? Atualize as referências e o diagrama. As fontes dos dados e o coletor do SIGAA ficam no projeto separado `curriculum-crawler` (pasta irmã).
 
 ## Stack
 

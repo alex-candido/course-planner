@@ -8,9 +8,9 @@ Turma 01A.
 
 | Nome | Matrícula | Curso | Papel | O que implementou |
 |---|---|---|---|---|
-| Alex Candido Mourão | 606243 | Engenharia de Computação |  |  |
-| Ícaro Adriano de Santana Marreira | 609310 | Engenharia de Computação |  |  |
-| José Herbet Vieira Câmara | 607864 | Engenharia Elétrica |  |  |
+| Alex Candido Mourão | 606243 | Engenharia de Computação | Base do sistema | Migrations do banco, models (entidades e regras de pré-requisito), repositories, seed com os dados da UFC e diagrama de classes |
+| Ícaro Adriano de Santana Marreira | 609310 | Engenharia de Computação | Serviços da aplicação | Services (progresso, disponibilidade e plano de estudos), DTOs e controllers da API |
+| José Herbet Vieira Câmara | 607864 | Engenharia Elétrica | Frontend | Páginas, componentes e composables do frontend, integração com a API e manual de instruções |
 
 ## 2. O projeto
 
@@ -634,4 +634,4 @@ Todos os dados vêm de fontes públicas da UFC (páginas das coordenações, Pro
 | Engenharia Elétrica | 2023.1 | 94 | 2624 + 576 + 588 = 3788 h |
 | Engenharia de Telecomunicações | 2024.1 | 86 | 2128 + 768 + 704 = 3600 h |
 
-Os documentos originais, os links de cada fonte e o script que confere os dados (`sigaa.py`) estão em `docs/research/ufc-engineering/`.
+Os documentos originais, os links de cada fonte e o script que coleta e confere os dados (`sigaa.py`) ficam em um projeto separado, o coletor que deu origem a este (`curriculum-crawler`).
