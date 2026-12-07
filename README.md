@@ -48,7 +48,7 @@ Se algum model ficar desatualizado, a suíte de testes falha e mostra esse coman
 
 ## Como usar
 
-<!-- A preencher quando as telas estiverem prontas. -->
+Passo a passo para executar e um roteiro de uso: [docs/manual.md](docs/manual.md).
 
 ## Arquitetura
 
@@ -61,10 +61,10 @@ Se algum model ficar desatualizado, a suíte de testes falha e mostra esse coman
 | `GET /api/institutions/{slug}` | cursos da instituição, por campus |
 | `GET /api/curricula/{slug}` | a estrutura curricular: cadeiras, pré-requisitos e trilhas |
 | `GET /api/curricula/{slug}/check?done=…&h.CODIGO=…` | progresso e avisos de coerência (etapa 2) |
-| `GET /api/curricula/{slug}/plan?…&track=&hours=&courses=&skip=` | plano até a formatura, com os semestres no calendário |
+| `GET /api/curricula/{slug}/plan?…&track=&hours=&courses=&skip=&add=` | plano até a formatura, com os semestres no calendário |
 
-<!-- A preencher: camadas (model, repository, service, controller) e diagrama de classes em docs/class-diagram.md. -->
+Camadas do backend: `model` (entidades e regras) → `repository` (Spring Data) → `service` (progresso, disponibilidade, plano) → `controller` (API). Diagrama de classes: [docs/class-diagram.md](docs/class-diagram.md).
 
 ## Orientação a objetos
 
-<!-- A preencher: onde cada critério do trabalho está no código. -->
+Onde cada critério do trabalho final está no código (arquivo e linha): [docs/oop-criteria.md](docs/oop-criteria.md). Checklist da entrega: [docs/delivery.md](docs/delivery.md).

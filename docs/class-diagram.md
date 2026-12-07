@@ -1,6 +1,10 @@
 # Diagrama de classes
 
-Sempre igual ao código entregue. O modelo (`br.ufc.courseplanner.model`; o que não é entidade fica em `model.support`, como o `Transcript`, o `HourGroup`, a `Equivalence` e as regras de requisito, montadas em memória a partir das listas do banco), os services (`br.ufc.courseplanner.service`) e os controllers (`br.ufc.courseplanner.controller`).
+Representa o código entregue (backend Java, `backend/src/main/java/br/ufc/courseplanner`). Está dividido em duas partes para caber na tela: o **modelo** (`model` e `model.support`) e os **serviços e a API** (`service`, `service.support`, `controller`). Os *records* de `dto/` (as respostas da API) e os *repositories* (interfaces do Spring Data) não aparecem para não poluir.
+
+Para gerar a imagem: abra este arquivo no GitHub (o Mermaid é desenhado na página) ou cole cada bloco em https://mermaid.live e exporte em PNG/SVG.
+
+## 1. Modelo
 
 ```mermaid
 classDiagram
@@ -18,6 +22,10 @@ classDiagram
     -String slug
     -String acronym
     -String name
+    -AdministrativeCategory category
+    -AcademicOrganization organization
+    -String city
+    -String state
     +addCampus(slug, name, city) Campus
     +addComponent(component) CurricularComponent
   }
@@ -26,6 +34,8 @@ classDiagram
     -String slug
     -String name
     -String city
+    -String state
+    -String country
     +addCourse(slug, name, icon, color) Course
   }
 
@@ -35,19 +45,27 @@ classDiagram
     -String name
     -String icon
     -String color
+    -Degree degree
+    -Modality modality
+    -Shift shift
     +addCurriculum(code, limits) Curriculum
     +currentCurriculum() Optional~Curriculum~
+    +getPublicSlug() String
   }
 
   class Curriculum {
     -String code
     -boolean current
     -HourLimits limits
+    -int minSemesters
+    -int standardSemesters
+    -int maxSemesters
     +include(component, nature, term) CurriculumComponent
     +addTrack(slug, name, description) Track
     +findTrack(slug) Optional~Track~
     +resolve(Transcript) Transcript
     +pendingFor(Transcript) List~CurriculumComponent~
+    +markAsCurrent()
   }
 
   class HourLimits {
@@ -111,28 +129,8 @@ classDiagram
     +contains(CurricularComponent) bool
   }
 
-  class Nature {
-    <<enumeration>>
-    MANDATORY
-    ELECTIVE
-  }
-
-  class HourGroup {
-    <<enumeration>>
-    MANDATORY
-    ELECTIVE
-    ACTIVITY
-  }
-
-  class ActivityType {
-    <<enumeration>>
-    FINAL_PROJECT
-    INTERNSHIP
-    COMPLEMENTARY
-    EXTENSION
-  }
-
   class Transcript {
+    <<final>>
     -Set~String~ passedCodes
     -Map~String,Integer~ activityHours
     +of(passed, hours)$ Transcript
@@ -166,12 +164,71 @@ classDiagram
   }
   class ComponentRequirement {
     -String code
+    +isSatisfiedBy(Transcript) bool
+    +missingFor(Transcript) List~String~
+    +describe() String
   }
   class AllOfRequirement {
+    +isSatisfiedBy(Transcript) bool
+    +missingFor(Transcript) List~String~
     #connector() String
   }
   class AnyOfRequirement {
+    +isSatisfiedBy(Transcript) bool
+    +missingFor(Transcript) List~String~
     #connector() String
+  }
+
+  class Nature {
+    <<enumeration>>
+    MANDATORY
+    ELECTIVE
+  }
+  class HourGroup {
+    <<enumeration>>
+    MANDATORY
+    ELECTIVE
+    ACTIVITY
+  }
+  class ActivityType {
+    <<enumeration>>
+    FINAL_PROJECT
+    INTERNSHIP
+    COMPLEMENTARY
+    EXTENSION
+  }
+  class AdministrativeCategory {
+    <<enumeration>>
+    FEDERAL
+    STATE
+    MUNICIPAL
+    PRIVATE
+  }
+  class AcademicOrganization {
+    <<enumeration>>
+    UNIVERSITY
+    FEDERAL_INSTITUTE
+    UNIVERSITY_CENTER
+    COLLEGE
+  }
+  class Degree {
+    <<enumeration>>
+    BACHELOR
+    LICENTIATE
+    TECHNOLOGIST
+  }
+  class Modality {
+    <<enumeration>>
+    IN_PERSON
+    DISTANCE
+    BLENDED
+  }
+  class Shift {
+    <<enumeration>>
+    MORNING
+    AFTERNOON
+    EVENING
+    FULL_TIME
   }
 
   BaseEntity <|-- Institution
@@ -195,27 +252,62 @@ classDiagram
   Curriculum *-- HourLimits
   Curriculum "1" *-- "*" CurriculumComponent : composição
   Curriculum "1" *-- "*" Track : composição
+  CurricularComponent "1" *-- "*" Equivalence : composição
+  RequirementGroup "1" *-- "*" Requirement : composição (filhos)
   CurriculumComponent "*" --> "1" CurricularComponent : associação
+  Track "*" o-- "*" CurricularComponent : agregação
+  CurriculumComponent "*" o-- "*" CurricularComponent : agregação (pré-requisitos)
+  Institution --> AdministrativeCategory
+  Institution --> AcademicOrganization
+  Course --> Degree
+  Course --> Modality
+  Course --> Shift
   CurriculumComponent --> Nature
   Activity --> ActivityType
-  Track "*" o-- "*" CurricularComponent : agregação
-  RequirementGroup "1" *-- "*" Requirement : composição (filhos)
-  CurriculumComponent "*" o-- "*" CurricularComponent : agregação (pré-requisitos, por matriz)
-  CurricularComponent "1" *-- "*" Equivalence : composição (equivalências)
-  CurricularComponent ..> Requirement : dependência (cria)
-  CurriculumComponent ..> Requirement : dependência (cria)
   CurricularComponent ..> Transcript : dependência
   Requirement ..> Transcript : dependência
+  CurricularComponent ..> Requirement : dependência (cria)
+  CurriculumComponent ..> Requirement : dependência (cria)
   CurricularComponent ..> HourGroup : dependência
+```
 
+## 2. Serviços e API
+
+```mermaid
+classDiagram
+  direction LR
+
+  class InstitutionController {
+    -CatalogService catalog
+    +index(q, category, uf) List~InstitutionSummary~
+    +show(slug) InstitutionDetail
+  }
+  class CurriculumController {
+    -CurriculumService curricula
+    +show(slug) CurriculumDetail
+    +check(slug, done, params) TranscriptCheck
+    +plan(slug, done, track, hours, courses, skip, add, params) PlanView
+  }
+  class StudentParams {
+    <<final>>
+    +done(list)$ List~String~
+    +hours(params)$ Map~String,Integer~
+  }
+
+  class CatalogService {
+    -InstitutionRepository institutions
+    +search(q, category, uf) List~InstitutionSummary~
+    +find(slug) Optional~InstitutionDetail~
+  }
   class CurriculumService {
-    -CourseRepository courses
     -CurriculumRepository curricula
-    +listCourses() List~CourseOption~
-    +groupedCourses() List~InstitutionGroup~
-    +page(institution, campus, course, code, transcript, track, maxHours) Optional~CurriculumPage~
-    +find(institution, campus, course, code) Optional~Curriculum~
-    +simulate(institution, campus, course, code, transcript, track, maxHours) Optional~Simulation~
+    -ProgressService progress
+    -AvailabilityService availability
+    -StudyPlanService studyPlan
+    -Clock clock
+    +detail(slug) Optional~CurriculumDetail~
+    +check(slug, done, hours) Optional~TranscriptCheck~
+    +plan(slug, done, hours, track, options) Optional~PlanView~
   }
   class ProgressService {
     +calculate(curriculum, transcript, track) ProgressReport
@@ -225,7 +317,29 @@ classDiagram
   }
   class StudyPlanService {
     ~int MAX_TERMS$
-    +plan(curriculum, transcript, track, maxHours) PlanResult
+    +plan(curriculum, transcript, track, options) PlanResult
+  }
+  class TermPlanner {
+    -List~CurriculumComponent~ pending
+    -PlanOptions options
+    -int missingElectiveHours
+    -int term
+    -Transcript planned
+    +nextTerm() List~CurriculumComponent~
+    +remaining() List~CurriculumComponent~
+    +missingElectiveHours() int
+  }
+  class PlanOptions {
+    <<record>>
+    maxHoursPerTerm
+    maxComponentsPerTerm
+    deferred
+    added
+    maxHoursWithAdded
+    +hours(max)$ PlanOptions
+    +isDeferred(code, term) bool
+    +addedTerm(code) OptionalInt
+    +without(adjustment) PlanOptions
   }
   class StudyPriority {
     <<record>>
@@ -233,58 +347,63 @@ classDiagram
     +compare(first, second) int
     +inTrack(CurriculumComponent) bool
   }
-  class TermPlanner {
-    -List~CurriculumComponent~ pending
-    -int maxHoursPerTerm
-    -int missingElectiveHours
-    -Transcript planned
-    +nextTerm() List~CurriculumComponent~
-    +remaining() List~CurriculumComponent~
-    +missingElectiveHours() int
+  class Comparator~T~ {
+    <<interface>>
+    +compare(first, second) int
   }
   class ComponentNames {
     <<record>>
     +of(Curriculum)$ ComponentNames
     +namesOf(codes) List~String~
   }
-  class TranscriptQuery {
-    +from(done, params)$ Transcript
+  class Text {
+    <<final>>
+    +plain(text)$ String
+    +value(enum)$ String
     +blankToNull(value)$ String
   }
-  class HomeController {
-    +index(model) String
-    +designSystem() String
+  class CurriculumSeeder {
+    -PlannerProperties properties
+    +run(args)
   }
-  class CurriculumController {
-    +show(institution, campus, course, curriculum, done, track, maxHours, params, model) String
-    +result(institution, campus, course, curriculum, done, track, maxHours, params, request, model) String
+  class ApplicationRunner {
+    <<interface>>
+    +run(args)
   }
 
+  Comparator <|.. StudyPriority
+  ApplicationRunner <|.. CurriculumSeeder
+
+  InstitutionController --> CatalogService : associação
+  CurriculumController --> CurriculumService : associação
+  CurriculumController ..> StudentParams : dependência
+  CurriculumController ..> PlanOptions : dependência (cria)
   CurriculumService --> ProgressService : associação
   CurriculumService --> AvailabilityService : associação
   CurriculumService --> StudyPlanService : associação
+  CurriculumService ..> ComponentNames : dependência
+  CurriculumService ..> StudyPriority : dependência
+  StudyPlanService ..> TermPlanner : dependência (cria)
+  StudyPlanService ..> StudyPriority : dependência
+  TermPlanner --> PlanOptions : associação
+  AvailabilityService ..> StudyPriority : dependência
+  AvailabilityService ..> ComponentNames : dependência
+  CatalogService ..> Text : dependência
   ProgressService ..> Curriculum : dependência
   AvailabilityService ..> Curriculum : dependência
   StudyPlanService ..> Curriculum : dependência
-  AvailabilityService ..> StudyPriority : dependência
-  AvailabilityService ..> ComponentNames : dependência
-  StudyPlanService ..> StudyPriority : dependência
-  StudyPlanService ..> TermPlanner : dependência (cria)
-  HomeController ..> CurriculumService : dependência
-  CurriculumController ..> CurriculumService : dependência
-  CurriculumController ..> TranscriptQuery : dependência
+  TermPlanner ..> Transcript : dependência
 ```
-
-Os services devolvem *records* de `dto/` (`CourseOption`, `InstitutionGroup`, `CampusGroup`, `CourseInfo`, `CurriculumPage`, `Simulation`, `ProgressReport`, `ProgressBar`, `AvailabilityReport`, `ComponentView`, `PlanResult`, `PlannedTerm`), que não aparecem no diagrama para não poluí-lo.
 
 ## Legenda
 
 | Símbolo | Significado |
 |---|---|
 | `<\|--` | herança (`extends`) |
-| `*--` | composição: a parte não existe sem o todo |
+| `<\|..` | implementa interface (`implements`) |
+| `*--` | composição: a parte não existe sem o todo (apagar o todo apaga as partes) |
 | `o--` | agregação: a parte existe por conta própria |
-| `-->` | associação simples |
+| `-->` | associação simples: guarda uma referência |
 | `..>` | dependência: usa como parâmetro ou cria, sem guardar |
 | `$` | atributo ou método estático |
 | `*` depois do método | método abstrato |
