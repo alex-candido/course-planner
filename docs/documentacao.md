@@ -8,7 +8,7 @@ Turma 01A.
 
 | Nome | Matrícula | Curso | Papel | O que implementou |
 |---|---|---|---|---|
-| Alex Candido Mourão | 606243 | Engenharia de Computação | Base do sistema | Migrations do banco, models (entidades e regras de pré-requisito), repositories, seed com os dados da UFC e diagrama de classes |
+| Alex Candido Mourão | 606243 | Engenharia de Computação | Base do sistema | Migrations do banco, models (entidades e regras de pré-requisito), repositories, diagrama de classes e seed com os dados da UFC (cursos, estruturas curriculares, cadeiras, pré-requisitos, equivalências e trilhas) |
 | Ícaro Adriano de Santana Marreira | 609310 | Engenharia de Computação | Serviços da aplicação | Services (progresso, disponibilidade e plano de estudos), DTOs e controllers da API |
 | José Herbet Vieira Câmara | 607864 | Engenharia Elétrica | Frontend | Páginas, componentes e composables do frontend, integração com a API e manual de instruções |
 

@@ -18,8 +18,9 @@ EQUIPE
 Alex Candido Mourão - 606243
 Papel: Base do sistema
 Implementou: as migrations do banco, os models (entidades e regras de
-pré-requisito), os repositories, o seed com os dados da UFC e o diagrama
-de classes.
+pré-requisito), os repositories e o diagrama de classes. Montou o seed com
+os dados da UFC: cursos, estruturas curriculares, cadeiras, pré-requisitos,
+equivalências e as trilhas de interesse de cada curso.
 
 Ícaro Adriano de Santana Marreira - 609310
 Papel: Serviços da aplicação
