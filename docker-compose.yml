@@ -1,10 +1,20 @@
-# Ambiente completo do Planejador de Curso.
+# Ambiente completo do Integra (Planejador de Curso).
 # Configuração no .env (copie de .env.example), lido automaticamente pelo Docker Compose.
 # Uso:
-#   docker compose up --build                  banco + aplicação: http://localhost:8080
-#   docker compose --profile dev up dev assets desenvolvimento: Pug e CSS recarregados sem rebuild
-#   docker compose run --rm test               testes (base courseplanner_test)
+#   docker compose up --build                db + api + web (build de produção): http://localhost:3000
+#   docker compose up -d db api web-dev      front com hot reload (perfil dev, chamado pelo nome)
+#   docker compose run --rm test             testes do backend (base courseplanner_test)
 name: course-planner
+
+x-maven: &maven
+  image: maven:3-eclipse-temurin-21
+  working_dir: /app
+  user: "${UID:-1000}:${GID:-1000}"
+  volumes:
+    - ./backend:/app
+  depends_on:
+    db:
+      condition: service_healthy
 
 services:
   # PostgreSQL
@@ -23,71 +33,58 @@ services:
       timeout: 3s
       retries: 20
 
-  # A aplicação (Spring Boot + Pug)
-  app:
-    build: .
+  # API (Spring Boot): só JSON em /api/**
+  api:
+    build: ./backend
     environment:
       DB_URL: ${DB_URL:?defina DB_URL no .env}
       DB_USER: ${DB_USER:?defina DB_USER no .env}
       DB_PASSWORD: ${DB_PASSWORD:?defina DB_PASSWORD no .env}
       SEED_ENABLED: ${SEED_ENABLED:?defina SEED_ENABLED no .env}
     ports:
-      - "${APP_PORT:-8080}:8080"
+      - "${API_PORT:-8080}:8080"
     depends_on:
       db:
         condition: service_healthy
 
-  # Desenvolvimento: código montado, templates Pug lidos direto da pasta (perfil Spring "dev")
-  dev:
-    profiles: [dev]
-    image: maven:3-eclipse-temurin-21
-    working_dir: /app
-    user: "${UID:-1000}:${GID:-1000}"
+  # Frontend (Nuxt, SSR): repassa /api/** para o serviço api. Abra http://localhost:3000
+  web:
+    build: ./frontend
     environment:
-      DB_URL: ${DB_URL:?defina DB_URL no .env}
-      DB_USER: ${DB_USER:?defina DB_USER no .env}
-      DB_PASSWORD: ${DB_PASSWORD:?defina DB_PASSWORD no .env}
-      SEED_ENABLED: ${SEED_ENABLED:?defina SEED_ENABLED no .env}
-      MAVEN_OPTS: -Dmaven.repo.local=/app/.m2/repository
-    volumes:
-      - .:/app
+      INTEGRA_API_URL: http://api:8080
     ports:
-      - "${APP_PORT:-8080}:8080"
-    command: mvn -B spring-boot:run -Dspring-boot.run.profiles=dev
+      - "${WEB_PORT:-3000}:3000"
     depends_on:
-      db:
-        condition: service_healthy
+      - api
 
-  # CSS em modo watch (desenvolvimento): o Tailwind recompila a cada mudança nos templates
-  assets:
+  # Frontend em desenvolvimento (hot reload): docker compose up -d db api web-dev
+  web-dev:
     profiles: [dev]
-    image: node:22-alpine
+    image: oven/bun:1.4.5
     working_dir: /app
     user: "${UID:-1000}:${GID:-1000}"
     environment:
-      npm_config_cache: /tmp/.npm
+      INTEGRA_API_URL: http://api:8080
+      BUN_INSTALL_CACHE_DIR: /tmp/.bun-cache
     volumes:
-      - .:/app
-    command: sh -c "npm install --no-audit --no-fund && npm run watch"
+      - ./frontend:/app
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+    command: sh -c "bun install && bun run dev"
+    depends_on:
+      - api
 
   # Testes: docker compose run --rm test (base separada courseplanner_test)
   test:
+    <<: *maven
     profiles: [test]
-    image: maven:3-eclipse-temurin-21
-    working_dir: /app
-    user: "${UID:-1000}:${GID:-1000}"
     environment:
       DB_URL: jdbc:postgresql://db:5432/courseplanner_test
       DB_USER: ${DB_USER:?defina DB_USER no .env}
       DB_PASSWORD: ${DB_PASSWORD:?defina DB_PASSWORD no .env}
-      # Cache do Maven dentro do projeto (.m2/, fora do git): o container roda com o seu usuário
+      # Cache do Maven dentro do backend (.m2/, fora do git)
       MAVEN_OPTS: -Dmaven.repo.local=/app/.m2/repository
-    volumes:
-      - .:/app
     command: mvn -B test
-    depends_on:
-      db:
-        condition: service_healthy
 
 volumes:
   db-data:
