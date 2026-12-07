@@ -1,6 +1,6 @@
 <!-- Atividades (TCC, estágio, complementares, extensão): horas informadas em vez de check. -->
 <script setup lang="ts">
-import type { CurriculumItem } from '~/types/api'
+import type { CurriculumItem } from '~/types/integra'
 
 defineProps<{ items: CurriculumItem[], informed: Record<string, number>, countLabel: string, open: boolean }>()
 const emit = defineEmits<{ change: [code: string, value: string] }>()

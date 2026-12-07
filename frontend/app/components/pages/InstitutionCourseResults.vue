@@ -1,13 +1,12 @@
 <!-- Cursos agrupados por campus (prévia de 6 com "ver todos"), ou o aviso de que não há nada. -->
 <script setup lang="ts">
 import { ArrowRight, SearchX } from '@lucide/vue'
-import type { InstitutionDetail } from '~/types/api'
+import type { CampusCourses } from '~/types/integra'
 
 const PREVIEW = 6
-type Campus = InstitutionDetail['campuses'][number]
-const props = defineProps<{ campuses: Campus[], acronym: string, filtered: boolean, hasCourses: boolean, campus: string }>()
+const props = defineProps<{ campuses: CampusCourses[], acronym: string, filtered: boolean, hasCourses: boolean, campus: string }>()
 const emit = defineEmits<{ clear: [], showCampus: [slug: string] }>()
-const found = computed(() => props.campuses.reduce((n, c) => n + c.courses.length, 0))
+const found = computed(() => props.campuses.reduce((n, c) => n + (c.courses?.length ?? 0), 0))
 </script>
 
 <template lang="pug">

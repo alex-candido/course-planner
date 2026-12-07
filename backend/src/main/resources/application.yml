@@ -18,6 +18,14 @@ spring:
   flyway:
     locations: classpath:db/migration
 
+# Contrato da API (o front gera os tipos dele daqui: bun run api:types)
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+
 planner:
   seed:
     enabled: ${SEED_ENABLED:}

@@ -1,33 +1,32 @@
 <script setup lang="ts">
-import type { PlanView } from '~/types/api'
-
-const { slug, detail, crumbs } = await useCurriculum()
-useHead({ title: `Plano · ${detail.value.course.name} · Integra` })
+// Etapa 3: o plano até a formatura, com opções (trilha, carga) e "adiar" na URL.
 const route = useRoute()
-const router = useRouter()
-const { studentQuery } = useStudentState()
-
-const { data: plan } = await useFetch<PlanView>(`/api/curricula/${slug}/plan`, {
-  query: computed(() => route.query), key: `plan:${slug}`,
-})
-
-const editTo = computed(() => ({ path: `/curricula/${slug}`, query: studentQuery.value }))
-// mudar uma opção desfaz os "adiar" (eles valem para o plano em que foram feitos)
-function setOption(name: 'track' | 'hours' | 'courses', value: string) {
-  router.replace({ query: { ...route.query, [name]: value || undefined, skip: undefined } })
+const slug = route.params.slug as string
+const { fetchCurriculum, fetchPlan } = useCurricula()
+const { data: detail, error } = await useAsyncData(`curriculum:${slug}`, () => fetchCurriculum(slug))
+if (error.value || !detail.value) {
+  throw createError({ statusCode: 404, statusMessage: 'Estrutura curricular não encontrada', fatal: true })
 }
-const deferTo = (code: string, term: number) => ({
-  query: { ...route.query, skip: [...toArray(route.query.skip), `${code}-${term}`] },
+const course = computed(() => detail.value?.course ?? {})
+useSeoMeta({ title: () => `Plano · ${course.value.name} · Integra Universidade` })
+
+const { student } = useStudentState()
+const { options, update, deferTo } = usePlanOptions()
+const { data: plan } = await useAsyncData(`plan:${slug}`, () => fetchPlan(slug, student.value, options.value), {
+  watch: [student, options],
 })
 
-const course = detail.value.course
-const context = `${course.institutionAcronym} · ${course.campusName} · Estrutura ${detail.value.code}`
+const crumbs = computed(() => detail.value ? courseCrumbs(detail.value) : [])
+const context = computed(() => detail.value ? curriculumContext(detail.value) : '')
+const editTo = computed(() => ({ path: `/curricula/${slug}`, query: student.value }))
+// resumo congelado ao salvar (aparece em Meus planos)
 const summary = computed(() => {
   if (!plan.value) return ''
-  const { total } = plan.value.progress
-  const track = detail.value.tracks.find(t => t.slug === plan.value!.track)
-  return [`${percent(total.doneHours, total.requiredHours)}% concluído`,
-    plan.value.graduation ? `formatura em ${plan.value.graduation} (${count(plan.value.terms.length, 'semestre', 'semestres')})` : 'pronto para se formar',
+  const total = plan.value.progress?.total ?? {}
+  const track = detail.value?.tracks?.find(t => t.slug === plan.value?.track)
+  const terms = plan.value.terms?.length ?? 0
+  return [`${percent(total.doneHours ?? 0, total.requiredHours ?? 0)}% concluído`,
+    plan.value.graduation ? `formatura em ${plan.value.graduation} (${count(terms, 'semestre', 'semestres')})` : 'pronto para se formar',
     track ? `trilha ${track.name}` : null].filter(Boolean).join(' · ')
 })
 </script>
@@ -37,17 +36,17 @@ const summary = computed(() => {
   .plan-top
     SiteContainer
       .plan-top-inner
-        SiteBreadcrumb(:items="[...crumbs, { label: course.name, to: editTo }, { label: 'Plano' }]")
+        SiteBreadcrumb(:items="[...crumbs, { label: course.name ?? '', to: editTo }, { label: 'Plano' }]")
         .plan-heading
           div
             h1.plan-title {{ course.name }}
             p.plan-facts {{ context }}
-          PlanActions(:edit-to="editTo" :course="course.name" :context="context" :summary="summary")
+          PlanActions(:edit-to="editTo" :course="course.name ?? ''" :context="context" :summary="summary")
         CommonSteps(:current="3")
   SiteContainer
     .plan-body(v-if="plan")
       PlanSummary(:plan="plan")
-      PlanOptions(:plan="plan" :tracks="detail.tracks" @change="setOption")
+      PlanOptions(:plan="plan" :tracks="detail?.tracks ?? []" @change="update")
       PlanTabs(:plan="plan" :defer-to="deferTo")
 </template>
 

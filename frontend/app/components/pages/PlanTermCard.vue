@@ -1,9 +1,9 @@
 <!-- Um semestre do plano: cadeiras (★ da trilha) e "adiar" (tira deste semestre e refaz o plano). -->
 <script setup lang="ts">
 import type { RouteLocationRaw } from 'vue-router'
-import type { PlanView } from '~/types/api'
+import type { PlanTerm } from '~/types/integra'
 
-defineProps<{ term: PlanView['terms'][number], deferTo: (code: string) => RouteLocationRaw }>()
+defineProps<{ term: PlanTerm, deferTo: (code: string) => RouteLocationRaw }>()
 </script>
 
 <template lang="pug">

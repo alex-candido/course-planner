@@ -1,10 +1,10 @@
 <!-- Card do curso: leva à etapa 2 na estrutura vigente; quem entrou antes escolhe outra. -->
 <script setup lang="ts">
 import { ArrowRight } from '@lucide/vue'
-import type { InstitutionDetail } from '~/types/api'
+import type { CourseCard } from '~/types/integra'
 
-const props = defineProps<{ course: InstitutionDetail['campuses'][number]['courses'][number] }>()
-const others = computed(() => props.course.curricula.filter(c => !c.current))
+const props = defineProps<{ course: CourseCard }>()
+const others = computed(() => (props.course.curricula ?? []).filter(c => !c.current))
 </script>
 
 <template lang="pug">

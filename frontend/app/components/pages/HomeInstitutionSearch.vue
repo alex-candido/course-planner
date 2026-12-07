@@ -1,11 +1,11 @@
 <!-- Busca de instituições (sigla, nome ou cidade) com os filtros de categoria e estado. -->
 <script setup lang="ts">
 import { Search } from '@lucide/vue'
+import type { InstitutionFilters } from '~/composables/useInstitutionSearch'
 
-defineProps<{ states: string[] }>()
-const q = defineModel<string>('q', { required: true })
-const category = defineModel<string>('category', { required: true })
-const uf = defineModel<string>('uf', { required: true })
+defineProps<{ filters: InstitutionFilters, states: string[] }>()
+const emit = defineEmits<{ update: [patch: Partial<InstitutionFilters>] }>()
+const value = (event: Event) => (event.target as HTMLInputElement).value
 
 const categories = [
   { value: '', label: 'Todas' }, { value: 'federal', label: 'Federais' }, { value: 'state', label: 'Estaduais' },
@@ -17,16 +17,16 @@ const categories = [
 form.integra-home-institution-search(role="search" @submit.prevent)
   .institution-search-field
     Search.institution-search-icon
-    input.institution-search-input(v-model="q" type="search" placeholder="Sigla, nome ou cidade (ex.: UFC, Fortaleza)" aria-label="Buscar instituição" autocomplete="off")
+    input.institution-search-input(:value="filters.q" type="search" placeholder="Sigla, nome ou cidade (ex.: UFC, Fortaleza)" aria-label="Buscar instituição" autocomplete="off" @input="emit('update', { q: value($event) })")
   .institution-search-filters
     fieldset.institution-search-categories
       legend.sr-only Categoria administrativa
       label.chip(v-for="option in categories" :key="option.value")
-        input.sr-only(v-model="category" type="radio" name="category" :value="option.value")
+        input.sr-only(type="radio" name="category" :value="option.value" :checked="filters.category === option.value" @change="emit('update', { category: option.value })")
         span {{ option.label }}
     label.institution-search-uf
       span.sr-only Estado
-      select(v-model="uf")
+      select(:value="filters.uf" @change="emit('update', { uf: value($event) })")
         option(value="") Todos os estados
         option(v-for="state in states" :key="state" :value="state") {{ state }}
 </template>

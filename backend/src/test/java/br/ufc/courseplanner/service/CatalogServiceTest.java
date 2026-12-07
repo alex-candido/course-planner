@@ -49,7 +49,7 @@ class CatalogServiceTest {
 	void shouldListTheCoursesOfTheInstitutionByCampus() {
 		var ufc = catalog.find("ufc").orElseThrow();
 
-		assertThat(ufc.campuses()).singleElement().extracting(InstitutionDetail.Campus::name)
+		assertThat(ufc.campuses()).singleElement().extracting(InstitutionDetail.CampusCourses::name)
 				.isEqualTo("Campus do Pici");
 		assertThat(ufc.campuses().get(0).courses()).filteredOn(c -> c.name().equals("Engenharia de Computação"))
 				.singleElement().satisfies(course -> {

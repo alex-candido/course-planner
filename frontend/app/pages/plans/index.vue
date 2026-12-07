@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { Bookmark } from '@lucide/vue'
 
-useHead({ title: 'Meus planos · Integra' })
+// Meus planos: os planos salvos neste navegador (localStorage).
+useSeoMeta({ title: 'Meus planos · Integra Universidade' })
 const { plans } = useSavedPlans()
 </script>
 

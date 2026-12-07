@@ -1,7 +1,7 @@
 <!-- Abas: o plano, o que pode cursar agora e o que está bloqueado (com o nome do que falta). -->
 <script setup lang="ts">
 import type { RouteLocationRaw } from 'vue-router'
-import type { PlanView } from '~/types/api'
+import type { PlanView } from '~/types/integra'
 
 defineProps<{ plan: PlanView, deferTo: (code: string, term: number) => RouteLocationRaw }>()
 const tab = ref<'plan' | 'available' | 'blocked'>('plan')

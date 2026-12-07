@@ -1,6 +1,6 @@
 <!-- Seção recolhível da matriz (um semestre ou as optativas): "x de y", marcar todas e, nas optativas, busca. -->
 <script setup lang="ts">
-import type { CurriculumItem } from '~/types/api'
+import type { CurriculumItem } from '~/types/integra'
 
 const props = defineProps<{
   anchor: string, title: string, countLabel: string, items: CurriculumItem[]
@@ -12,7 +12,7 @@ const visible = computed(() => !q.value ? props.items
   : props.items.filter(i => plain(`${i.name} ${i.code}`).includes(plain(q.value.trim()))))
 
 function markAll() {
-  done.value = [...new Set([...done.value, ...props.items.map(i => i.code)])]
+  done.value = [...new Set([...done.value, ...props.items.map(i => i.code ?? '')])]
 }
 </script>
 

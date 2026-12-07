@@ -1,7 +1,7 @@
 <!-- Cabeçalho da instituição: sigla, selos, nome, sede e resumo. -->
 <script setup lang="ts">
 import { MapPin } from '@lucide/vue'
-import type { InstitutionSummary } from '~/types/api'
+import type { InstitutionSummary } from '~/types/integra'
 
 defineProps<{ institution: InstitutionSummary, summary: string }>()
 </script>

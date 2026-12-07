@@ -1,14 +1,15 @@
 <!-- Opções do plano: trilha, horas e cadeiras por semestre. Mudar refaz o plano na hora. -->
 <script setup lang="ts">
-import type { CurriculumDetail, PlanView } from '~/types/api'
+import type { PlanView, TrackView } from '~/types/integra'
 
-const props = defineProps<{ plan: PlanView, tracks: CurriculumDetail['tracks'] }>()
+const props = defineProps<{ plan: PlanView, tracks: TrackView[] }>()
 const emit = defineEmits<{ change: [name: 'track' | 'hours' | 'courses', value: string] }>()
 
 const hourOptions = computed(() => {
+  const max = props.plan.maxHoursAllowed ?? 0
   const values: number[] = []
-  for (let h = Math.max(128, props.plan.minHoursPerTerm); h < props.plan.maxHoursAllowed; h += 64) values.push(h)
-  values.push(props.plan.maxHoursAllowed)
+  for (let h = Math.max(128, props.plan.minHoursPerTerm ?? 0); h < max; h += 64) values.push(h)
+  values.push(max)
   return values
 })
 const pick = (name: 'track' | 'hours' | 'courses') => (event: Event) => emit('change', name, (event.target as HTMLSelectElement).value)

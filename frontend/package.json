@@ -8,7 +8,8 @@
     "build": "nuxt build",
     "preview": "nuxt preview",
     "typecheck": "nuxt typecheck",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "api:types": "openapi-typescript ${INTEGRA_API_URL:-http://api:8080}/v3/api-docs -o app/types/api.d.ts"
   },
   "dependencies": {
     "@lucide/vue": "1.84.0",
@@ -23,11 +24,17 @@
   "devDependencies": {
     "@tailwindcss/vite": "4.3.5",
     "@types/node": "24.19.4",
+    "openapi-typescript": "7.13.0",
     "pug": "3.0.3",
     "shadcn-nuxt": "2.9.0",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
     "vue-tsc": "3.3.14"
   },
-  "trustedDependencies": ["@parcel/watcher", "@tailwindcss/oxide", "esbuild", "vue-demi"]
+  "trustedDependencies": [
+    "@parcel/watcher",
+    "@tailwindcss/oxide",
+    "esbuild",
+    "vue-demi"
+  ]
 }

@@ -1,36 +1,17 @@
 <script setup lang="ts">
-import type { InstitutionDetail } from '~/types/api'
-
+// Instituição: cabeçalho e os cursos por campus, com filtros na URL.
 const route = useRoute()
-const { data, error } = await useFetch<InstitutionDetail>(`/api/institutions/${route.params.slug}`)
-if (error.value || !data.value) throw createError({ statusCode: 404, statusMessage: 'Instituição não encontrada', fatal: true })
-const detail = data as Ref<InstitutionDetail>
-useHead({ title: `${detail.value.institution.acronym} · Integra` })
-
-const q = useQueryState('q')
-const campus = useQueryState('campus')
-const shift = useQueryState('shift')
-const degree = useQueryState('degree')
-
-const allCourses = computed(() => detail.value.campuses.flatMap(c => c.courses))
-const unique = (pairs: [string, string][]) => [...new Map(pairs).entries()].map(([value, label]) => ({ value, label }))
-const campuses = computed(() => detail.value.campuses.map(c => ({ value: c.slug, label: c.name.replace(/^Campus d[aeo]s? /, '') })))
-const shifts = computed(() => unique(allCourses.value.map(c => [c.shift, c.shiftLabel])))
-const degrees = computed(() => unique(allCourses.value.map(c => [c.degree, c.degreeLabel])))
-const summary = computed(() => `${count(allCourses.value.length, 'curso', 'cursos')} · ${count(detail.value.campuses.length, 'campus', 'campi')}`)
-
-const filtered = computed(() => !!(q.value || campus.value || shift.value || degree.value))
-const groups = computed(() => detail.value.campuses
-  .filter(c => !campus.value || c.slug === campus.value)
-  .map(c => ({ ...c, courses: c.courses.filter(course =>
-    (!q.value || plain(course.name).includes(plain(q.value.trim())))
-    && (!shift.value || course.shift === shift.value)
-    && (!degree.value || course.degree === degree.value)) }))
-  .filter(c => c.courses.length))
-
-function clear() {
-  navigateTo({ query: {} }, { replace: true })
+const slug = route.params.slug as string
+const { fetchInstitution } = useInstitutions()
+const { data: detail, error } = await useAsyncData(`institution:${slug}`, () => fetchInstitution(slug))
+if (error.value || !detail.value) {
+  throw createError({ statusCode: 404, statusMessage: 'Instituição não encontrada', fatal: true })
 }
+const institution = computed(() => detail.value?.institution ?? {})
+useSeoMeta({ title: () => `${institution.value.acronym} · Integra Universidade`, description: () => institution.value.name })
+
+const { filters, filtered, options, allCourses, groups, update, clear } = useCourseSearch(detail)
+const summary = computed(() => `${count(allCourses.value.length, 'curso', 'cursos')} · ${count(detail.value?.campuses?.length ?? 0, 'campus', 'campi')}`)
 </script>
 
 <template lang="pug">
@@ -38,12 +19,12 @@ function clear() {
   .institution-top
     SiteContainer
       .institution-top-inner
-        SiteBreadcrumb(:items="[{ label: 'Início', to: '/' }, { label: detail.institution.acronym }]")
-        InstitutionHeader(:institution="detail.institution" :summary="summary")
+        SiteBreadcrumb(:items="[{ label: 'Início', to: '/' }, { label: institution.acronym ?? '' }]")
+        InstitutionHeader(:institution="institution" :summary="summary")
   SiteContainer
     .institution-body
-      InstitutionCourseSearch(v-if="allCourses.length" v-model:q="q" v-model:campus="campus" v-model:shift="shift" v-model:degree="degree" :campuses="campuses" :shifts="shifts" :degrees="degrees")
-      InstitutionCourseResults(:campuses="groups" :acronym="detail.institution.acronym" :filtered="filtered" :has-courses="allCourses.length > 0" :campus="campus" @clear="clear" @show-campus="campus = $event")
+      InstitutionCourseSearch(v-if="allCourses.length" :filters="filters" :campuses="options.campuses" :shifts="options.shifts" :degrees="options.degrees" @update="update")
+      InstitutionCourseResults(:campuses="groups" :acronym="institution.acronym ?? ''" :filtered="filtered" :has-courses="allCourses.length > 0" :campus="filters.campus" @clear="clear" @show-campus="update({ campus: $event })")
 </template>
 
 <style>

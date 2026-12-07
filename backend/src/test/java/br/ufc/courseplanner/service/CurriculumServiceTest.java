@@ -36,8 +36,8 @@ class CurriculumServiceTest {
 			assertThat(b2.mandatory()).isTrue();
 			assertThat(b2.activity()).isFalse();
 		});
-		assertThat(detail.components()).filteredOn(CurriculumDetail.Item::activity)
-				.extracting(CurriculumDetail.Item::code).containsExactly("T1", "C1");
+		assertThat(detail.components()).filteredOn(CurriculumDetail.CurriculumItem::activity)
+				.extracting(CurriculumDetail.CurriculumItem::code).containsExactly("T1", "C1");
 		assertThat(detail.tracks()).singleElement().satisfies(track -> assertThat(track.components())
 				.containsExactlyInAnyOrder("E1", "E2"));
 	}
@@ -65,7 +65,7 @@ class CurriculumServiceTest {
 	void shouldNameEachTermByTheCalendarStartingNextTerm() {
 		var plan = service.plan(sample.curriculum, List.of(), Map.of(), null, new PlanOptions(192, null, Set.of()));
 
-		assertThat(plan.terms()).extracting(PlanView.Term::label).containsExactly("2027.1", "2027.2", "2028.1");
+		assertThat(plan.terms()).extracting(PlanView.PlanTerm::label).containsExactly("2027.1", "2027.2", "2028.1");
 		assertThat(plan.graduation()).isEqualTo("2028.1");
 		assertThat(plan.blocked()).filteredOn(c -> c.code().equals("B1")).singleElement()
 				.satisfies(b1 -> assertThat(b1.missing()).containsExactly("Disciplina A1"));

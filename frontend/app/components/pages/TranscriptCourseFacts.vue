@@ -1,20 +1,20 @@
 <!-- Ficha do curso numa linha e o seletor da estrutura curricular. -->
 <script setup lang="ts">
-import type { CurriculumDetail } from '~/types/api'
+import type { CurriculumDetail } from '~/types/integra'
 
 const props = defineProps<{ detail: CurriculumDetail }>()
-const others = computed(() => props.detail.curricula.filter(c => c.slug !== props.detail.slug))
+const others = computed(() => (props.detail.curricula ?? []).filter(c => c.slug !== props.detail.slug))
 const facts = computed(() => {
-  const { course, standardSemesters, limits } = props.detail
+  const { course = {}, standardSemesters, limits = {} } = props.detail
   return [course.institutionAcronym, course.campusName, course.degree, course.shift,
-    `${standardSemesters} semestres`, hours(limits.totalMinHours)].join(' · ')
+    `${standardSemesters} semestres`, hours(limits.totalMinHours ?? 0)].join(' · ')
 })
 </script>
 
 <template lang="pug">
 header.integra-transcript-course-facts
   div
-    h1.course-facts-name {{ detail.course.name }}
+    h1.course-facts-name {{ detail.course?.name }}
     p.course-facts-line {{ facts }}
   details.course-facts-curricula(v-if="others.length")
     summary.course-facts-curricula-toggle

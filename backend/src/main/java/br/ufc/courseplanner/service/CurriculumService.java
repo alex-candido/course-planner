@@ -80,7 +80,7 @@ public class CurriculumService {
 		var plan = studyPlan.plan(curriculum, transcript, track, options);
 		var report = availability.check(curriculum, transcript, track);
 		int[] start = startTerm();
-		var terms = plan.terms().stream().map(t -> new PlanView.Term(t.number(), termLabel(start, t.number() - 1),
+		var terms = plan.terms().stream().map(t -> new PlanView.PlanTerm(t.number(), termLabel(start, t.number() - 1),
 				t.hours(), t.components())).toList();
 		return new PlanView(progress.calculate(curriculum, transcript, track), track.map(Track::getSlug).orElse(null),
 				maxHours, maxComponents, new TreeSet<>(options.deferred()).stream().toList(),

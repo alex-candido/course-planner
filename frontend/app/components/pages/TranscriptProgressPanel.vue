@@ -2,10 +2,10 @@
 <script setup lang="ts">
 import { ArrowRight } from '@lucide/vue'
 import type { RouteLocationRaw } from 'vue-router'
-import type { TranscriptCheck } from '~/types/api'
+import type { TranscriptCheck } from '~/types/integra'
 
 const props = defineProps<{ check: TranscriptCheck, planTo: RouteLocationRaw }>()
-const total = computed(() => props.check.progress.total)
+const total = computed(() => ({ doneHours: props.check.progress?.total?.doneHours ?? 0, requiredHours: props.check.progress?.total?.requiredHours ?? 0 }))
 </script>
 
 <template lang="pug">
@@ -14,12 +14,12 @@ aside.integra-transcript-progress-panel#progress-panel
     span.progress-panel-percent {{ percent(total.doneHours, total.requiredHours) }}%
     span.progress-panel-hours {{ hours(Math.min(total.doneHours, total.requiredHours)) }} de {{ hours(total.requiredHours) }}
   .progress-panel-groups
-    CommonProgressLine(v-for="g in check.progress.groups" :key="g.label" :label="g.label" :done="g.doneHours" :required="g.requiredHours")
-  .progress-panel-alerts(v-if="check.alerts.length")
-    p.progress-panel-alerts-title {{ count(check.alerts.length, 'aviso', 'avisos') }}
+    CommonProgressLine(v-for="g in check.progress?.groups ?? []" :key="g.label" :label="g.label" :done="g.doneHours ?? 0" :required="g.requiredHours ?? 0")
+  .progress-panel-alerts(v-if="check.alerts?.length")
+    p.progress-panel-alerts-title {{ count(check.alerts?.length ?? 0, 'aviso', 'avisos') }}
     ul.progress-panel-alerts-list
       li(v-for="alert in check.alerts" :key="alert.message")
-        a.progress-panel-alert(:href="alert.target.startsWith('term-') ? `#${alert.target}` : `#c-${alert.target}`") {{ alert.message }}
+        a.progress-panel-alert(:href="alert.target?.startsWith('term-') ? `#${alert.target}` : `#c-${alert.target}`") {{ alert.message }}
     p.progress-panel-alerts-note Os avisos não impedem nada: pode haver equivalência ou dispensa.
   NuxtLink.btn-primary.progress-panel-action(:to="planTo")
     span Ver meu plano
