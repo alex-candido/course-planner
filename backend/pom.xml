@@ -14,7 +14,7 @@
 	<artifactId>course-planner</artifactId>
 	<version>1.0.0</version>
 	<name>course-planner</name>
-	<description>Planejador de Curso: calculadora de integralização e plano de estudos para cursos de graduação (trabalho final de POO, SMD0017)</description>
+	<description>Integra Universidade: planejador de curso, uma calculadora de integralização e plano de estudos para cursos de graduação (trabalho final de POO, SMD0017)</description>
 
 	<properties>
 		<java.version>21</java.version>

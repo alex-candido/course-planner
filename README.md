@@ -1,4 +1,4 @@
-# Integra · Planejador de Curso
+# Integra Universidade · Planejador de Curso
 
 **Quanto falta para você se formar?** Escolha o seu curso de graduação, marque o que já cursou e descubra:
 

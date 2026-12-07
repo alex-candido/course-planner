@@ -1,4 +1,4 @@
-# Ambiente completo do Integra (Planejador de Curso).
+# Ambiente completo do Integra Universidade.
 # Configuração no .env (copie de .env.example), lido automaticamente pelo Docker Compose.
 # Uso:
 #   docker compose up --build                db + api + web (build de produção): http://localhost:3000

@@ -1,0 +1,31 @@
+UNIVERSIDADE FEDERAL DO CEARÁ - UFC
+SMD0017 - Programação Orientada a Objetos - 2026.1
+Professor: Gilvan Maia
+Trabalho Final
+
+Projeto: Integra Universidade (planejador de curso)
+Calcula quanto falta para concluir um curso de graduação e monta um plano de
+estudos até a formatura, com dados públicos da UFC.
+
+Origem: a ideia nasceu de um projeto pessoal do Alex, criado para resolver um
+problema que ele tinha como aluno: saber quanto faltava para concluir o curso
+e em quantos semestres conseguiria se formar. No Trabalho Final de POO, a
+equipe aproveitou essa ideia e a transformou em uma aplicação completa.
+
+EQUIPE
+
+Alex Candido Mourão - 606243
+Papel: Base do sistema
+Implementou: as migrations do banco, os models (entidades e regras de
+pré-requisito), os repositories, o seed com os dados da UFC e o diagrama
+de classes.
+
+Ícaro Adriano de Santana Marreira - 609310
+Papel: Serviços da aplicação
+Implementou: os services (progresso, disponibilidade e plano de estudos),
+os DTOs e os controllers da API.
+
+José Herbet Vieira Câmara - 607864
+Papel: Frontend
+Implementou: as páginas, os componentes e os composables do frontend,
+a integração com a API e o manual de instruções.

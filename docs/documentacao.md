@@ -14,7 +14,7 @@ Turma 01A.
 
 ## 2. O projeto
 
-O **Integra** é uma calculadora de integralização para cursos de graduação. O aluno escolhe a instituição e o curso, marca o que já cursou e recebe:
+O **Integra Universidade** é um planejador de curso: funciona como uma calculadora de integralização para cursos de graduação. O aluno escolhe a instituição e o curso, marca o que já cursou e recebe:
 
 - **quanto falta** para se formar, por grupo de horas (obrigatórias, optativas e atividades);
 - **o que pode cursar agora** e o que está bloqueado, com o pré-requisito que falta;

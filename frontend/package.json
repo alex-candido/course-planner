@@ -2,7 +2,7 @@
   "name": "integra-web",
   "private": true,
   "type": "module",
-  "description": "Integra, frontend: Nuxt 4 (SSR) consumindo a API Spring (o Nuxt repassa /api/** para o backend).",
+  "description": "Integra Universidade, frontend: Nuxt 4 (SSR) consumindo a API Spring (o Nuxt repassa /api/** para o backend).",
   "scripts": {
     "dev": "nuxt dev --host 0.0.0.0",
     "build": "nuxt build",

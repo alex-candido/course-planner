@@ -28,7 +28,7 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'pt-BR' },
-      title: 'Integra · Planejador de Curso',
+      title: 'Integra Universidade · Planejador de Curso',
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'description', content: 'Quanto falta, o que dá para cursar agora e um plano até a formatura.' },
