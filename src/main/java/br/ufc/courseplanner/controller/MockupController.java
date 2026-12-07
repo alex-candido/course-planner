@@ -19,7 +19,6 @@ import br.ufc.courseplanner.dto.Crumb;
 @Controller
 public class MockupController {
 	private final MockupCatalog catalog = new MockupCatalog();
-	private final MockupCurriculum curriculum = new MockupCurriculum();
 
 	// GET /mockups/home?q=&category=&uf=
 	@GetMapping("/mockups/home")
@@ -42,7 +41,7 @@ public class MockupController {
 	@GetMapping("/mockups/curricula/{slug}")
 	public String curriculum(@PathVariable String slug, @RequestParam(required = false) List<String> done,
 			@RequestParam Map<String, String> params, Model model) {
-		model.addAttribute("page", curriculum.page(slug, done == null ? List.of() : done, activityHours(params)));
+		model.addAttribute("page", MockupCurriculum.forSlug(slug).page(slug, done == null ? List.of() : done, activityHours(params)));
 		return "pages/mockups/curriculum";
 	}
 
@@ -52,7 +51,7 @@ public class MockupController {
 			@RequestParam(required = false) String track, @RequestParam(required = false) Integer hours,
 			@RequestParam(required = false) Integer courses, @RequestParam(required = false) List<String> skip,
 			@RequestParam Map<String, String> params, Model model) {
-		model.addAttribute("page", curriculum.plan(slug, done == null ? List.of() : done, activityHours(params), track,
+		model.addAttribute("page", MockupCurriculum.forSlug(slug).plan(slug, done == null ? List.of() : done, activityHours(params), track,
 				hours, courses, skip));
 		return "pages/mockups/plan";
 	}

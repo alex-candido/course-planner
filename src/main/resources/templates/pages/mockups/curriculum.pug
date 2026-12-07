@@ -13,7 +13,9 @@ block content
     +container("curriculum-body")
       form.curriculum-form(action=page.planPath method="get" hx-get=page.path hx-trigger="change" hx-select="#progress-panel" hx-target="#progress-panel" hx-swap="outerHTML" hx-select-oob=page.liveSelectors hx-push-url="true")
         div.curriculum-matrix
-          p.curriculum-hint Marque o que você já cursou. Os semestres completos ficam recolhidos.
+          p.curriculum-hint Marque o que você já cursou. Os semestres completos ficam agrupados no topo.
+          if page.doneSummary
+            +doneTerms(page)
           each section in page.terms
             +termSection(section)
           +electiveSection(page.electives)

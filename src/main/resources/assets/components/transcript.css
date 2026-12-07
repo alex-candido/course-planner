@@ -15,12 +15,23 @@
     @apply overflow-hidden rounded-xl border border-line bg-white;
     .term-section-head { @apply flex cursor-pointer list-none items-center justify-between px-5 py-3.5 font-semibold hover:bg-canvas/60; }
     .term-section-count { @apply text-sm font-medium text-muted; }
-    &.is-complete .term-section-count { @apply text-success; }
+    &.is-complete { @apply bg-white/80; }
+    &.is-complete .term-section-count { @apply font-semibold text-success; }
     .term-section-body { @apply border-t border-line px-5 py-3; }
     .term-section-all { @apply mb-2 text-sm font-semibold text-brand hover:underline; }
     .term-section-search { @apply field mb-3 h-9 w-full; }
     .term-section-list { @apply divide-y divide-line/70; }
     &.is-electives .term-section-list { @apply max-h-96 overflow-y-auto; }
+  }
+
+  .integra-transcript-done-terms {
+    @apply rounded-xl border border-success/30 bg-success-soft/60;
+    .done-terms-head { @apply flex cursor-pointer list-none items-center justify-between px-5 py-3.5; }
+    .done-terms-title { @apply flex items-center gap-2 font-semibold text-ink; }
+    .done-terms-check { @apply flex size-5 items-center justify-center rounded-full bg-success text-xs text-white; }
+    .done-terms-toggle { @apply text-sm font-medium text-success; }
+    .done-terms-body { @apply space-y-3 px-3 pb-3; }
+    .integra-transcript-term-section { @apply border-success/20; }
   }
 
   .integra-transcript-component-check {

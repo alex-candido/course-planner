@@ -28,6 +28,18 @@ mixin termSection(section)
         each component in section.components
           +componentCheck(component)
 
+//- Semestres já completos, juntos numa linha só; abrem para revisar ou desmarcar algo
+mixin doneTerms(page)
+  details.integra-transcript-done-terms
+    summary.done-terms-head
+      span.done-terms-title
+        span.done-terms-check ✓
+        span Concluídos: #{page.doneSummary}
+      span.done-terms-toggle revisar
+    div.done-terms-body
+      each section in page.doneTerms
+        +termSection(section)
+
 //- Optativas: a mesma seção, com busca pelo nome ou código (Alpine)
 mixin electiveSection(section)
   details.integra-transcript-term-section.is-electives(id=section.anchor open=section.open x-data="{ q: '' }")

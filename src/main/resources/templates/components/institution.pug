@@ -56,30 +56,35 @@ mixin courseResults(page)
       each group in page.groups
         +campusGroup(group)
 
-//- Um campus e os cursos dele
+//- Um campus e os cursos dele: até 6 cards na prévia e "Ver todos (N)", como os grupos da página inicial
 mixin campusGroup(group)
   section.integra-institution-campus-group
     header.campus-group-head
-      h2.campus-group-title= group.name
-      span.campus-group-meta #{group.place} · #{group.countLabel}
-    ul.campus-group-list
+      h2.campus-group-title
+        span= group.name
+        span.campus-group-meta #{group.place} · #{group.countLabel}
+      if group.moreHref
+        a.campus-group-more(href=group.moreHref)
+          span= group.moreLabel
+          +icon("arrow-right")
+    div.campus-group-grid
       each course in group.courses
-        +courseRow(course)
+        +courseCard(course)
 
-//- Linha do curso: leva à etapa 2 na estrutura vigente; "outras estruturas" para quem entrou antes
-mixin courseRow(course)
-  li.integra-institution-course-row
-    a.course-row-link(href=course.path)
-      span.course-row-text
-        span.course-row-name= course.name
-        span.course-row-profile= course.profile
-      span.course-row-action
+//- Card do curso: leva à etapa 2 na estrutura vigente; "outras estruturas" para quem entrou antes
+mixin courseCard(course)
+  article.integra-institution-course-card
+    a.course-card-link(href=course.path)
+      span.course-card-name= course.name
+      span.course-card-kind= course.kind
+      span.course-card-profile= course.profile
+      span.course-card-action
         span Estrutura #{course.currentCode}
         +icon("arrow-right")
     if course.hasOtherCurricula
-      details.course-row-others
-        summary.course-row-others-toggle Entrou antes? Outras estruturas
-        ul.course-row-others-list
+      details.course-card-others
+        summary.course-card-others-toggle Entrou antes? Outras estruturas
+        ul.course-card-others-list
           each choice in course.otherCurricula
             li
-              a.course-row-others-link(href=choice.path) Estrutura #{choice.code}
+              a.course-card-others-link(href=choice.path) Estrutura #{choice.code}

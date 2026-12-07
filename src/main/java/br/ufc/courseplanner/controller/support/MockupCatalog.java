@@ -23,6 +23,7 @@ import br.ufc.courseplanner.dto.InstitutionSection;
 // Dados de mentira dos protótipos (/mockups), no formato dos DTOs que os services vão devolver.
 public class MockupCatalog {
 	private static final int PREVIEW = 4;
+	private static final int CAMPUS_PREVIEW = 6;
 
 	enum Category {
 		FEDERAL("federal", "Federais", "Federal"), STATE("state", "Estaduais", "Estadual"),
@@ -78,6 +79,9 @@ public class MockupCatalog {
 			new Course(PICI, "engenharia-eletrica", "Engenharia Elétrica", "Bacharelado", "Integral", 10, 3788, List.of("2023.1", "2006.1")),
 			new Course(PICI, "engenharia-de-telecomunicacoes", "Engenharia de Telecomunicações", "Bacharelado", "Integral", 10, 3600, List.of("2024.1")),
 			new Course(PICI, "ciencia-da-computacao", "Ciência da Computação", "Bacharelado", "Integral", 8, 3200, List.of("2024.1")),
+			new Course(PICI, "engenharia-civil", "Engenharia Civil", "Bacharelado", "Integral", 10, 3700, List.of("2022.1")),
+			new Course(PICI, "engenharia-mecanica", "Engenharia Mecânica", "Bacharelado", "Integral", 10, 3760, List.of("2020.1", "2009.1")),
+			new Course(PICI, "engenharia-quimica", "Engenharia Química", "Bacharelado", "Integral", 10, 3712, List.of("2021.1")),
 			new Course(PICI, "fisica", "Física", "Licenciatura", "Noturno", 9, 3240, List.of("2019.1")),
 			new Course(SOBRAL, "engenharia-de-computacao", "Engenharia de Computação", "Bacharelado", "Integral", 10, 3648, List.of("2019.1")),
 			new Course(SOBRAL, "engenharia-eletrica", "Engenharia Elétrica", "Bacharelado", "Integral", 10, 3712, List.of("2019.1")),
@@ -101,7 +105,14 @@ public class MockupCatalog {
 					.filter(course -> query == null || plain(course.name).contains(plain(query)))
 					.map(course -> row(slug, course)).toList();
 			if (!rows.isEmpty()) {
-				groups.add(new CampusCourses(c.name, c.city + "/" + c.uf, count(rows.size(), "curso", "cursos"), rows));
+				boolean preview = campusSlug == null && rows.size() > CAMPUS_PREVIEW;
+				String more = UriComponentsBuilder.fromPath("/mockups/institutions/" + slug)
+						.queryParamIfPresent("q", Optional.ofNullable(query)).queryParam("campus", c.slug)
+						.queryParamIfPresent("shift", Optional.ofNullable(shiftValue))
+						.queryParamIfPresent("degree", Optional.ofNullable(degreeValue)).encode().build().toUriString();
+				groups.add(new CampusCourses(c.name, c.city + "/" + c.uf, count(rows.size(), "curso", "cursos"),
+						preview ? rows.subList(0, CAMPUS_PREVIEW) : rows, preview ? "Ver todos (" + rows.size() + ")" : null,
+						preview ? more : null));
 			}
 		}
 		int found = groups.stream().mapToInt(g -> g.courses().size()).sum();
@@ -124,9 +135,8 @@ public class MockupCatalog {
 		String base = "/mockups/curricula/" + institution + "-" + course.campus.slug + "-" + course.slug + "-";
 		List<CurriculumChoice> choices = course.curricula.stream()
 				.map(code -> new CurriculumChoice(code, base + code.replace('.', '-'))).toList();
-		String profile = course.degree + " · " + course.shift + " · " + course.semesters + " semestres · "
-				+ String.format("%,d", course.hours).replace(',', '.') + " h";
-		return new CourseRow(course.name, profile, choices.get(0).code(), choices.get(0).path(),
+		String profile = course.semesters + " semestres · " + String.format("%,d", course.hours).replace(',', '.') + " h";
+		return new CourseRow(course.name, course.degree + " · " + course.shift, profile, choices.get(0).code(), choices.get(0).path(),
 				choices.subList(1, choices.size()), choices.size() > 1);
 	}
 

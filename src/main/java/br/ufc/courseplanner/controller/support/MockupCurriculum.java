@@ -34,11 +34,24 @@ import br.ufc.courseplanner.dto.ProgressLine;
 import br.ufc.courseplanner.dto.TermSection;
 import br.ufc.courseplanner.dto.TranscriptPage;
 
-// Protótipo da etapa 2 com a matriz de Engenharia de Computação 2024.1, lida dos CSVs do seed (sem o banco).
-// Todo slug de estrutura mostra essa mesma matriz.
+// Protótipos da etapa 2 e do plano com uma matriz real do seed (Computação, Elétrica ou Telecomunicações),
+// lida dos CSVs sem passar pelo banco. Uma instância por estrutura; forSlug escolhe pelo endereço.
 public class MockupCurriculum {
-	private static final String COURSE = "engenharia-de-computacao", CURRICULUM = "2024.1";
-	private static final int ELECTIVE_HOURS = 512;
+	private static final Map<String, MockupCurriculum> BY_SLUG = new LinkedHashMap<>();
+
+	static {
+		read("courses.csv").forEach(course -> read("curricula.csv").stream().filter(c -> c[2].equals(course[2]))
+				.forEach(c -> BY_SLUG.put(c[0] + "-" + c[1] + "-" + c[2] + "-" + c[3].replace('.', '-'),
+						new MockupCurriculum(c[2], c[3], course[3], Integer.parseInt(c[7]), Integer.parseInt(c[13])))));
+	}
+
+	// Estrutura que não está no seed (ex.: 2015.1) mostra Engenharia de Computação 2024.1.
+	public static MockupCurriculum forSlug(String slug) {
+		return BY_SLUG.getOrDefault(slug, BY_SLUG.get("ufc-pici-engenharia-de-computacao-2024-1"));
+	}
+
+	private final String course, curriculum, courseName;
+	private final int electiveHours, semesters;
 
 	record Item(String code, String name, int hours, boolean activity, String activityType, boolean mandatory,
 			Integer term) {
@@ -55,18 +68,23 @@ public class MockupCurriculum {
 	private final Map<String, List<String>> prerequisites = new LinkedHashMap<>();
 	private final List<Track> tracks = new ArrayList<>();
 
-	public MockupCurriculum() {
+	private MockupCurriculum(String course, String curriculum, String courseName, int electiveHours, int semesters) {
+		this.course = course;
+		this.curriculum = curriculum;
+		this.courseName = courseName;
+		this.electiveHours = electiveHours;
+		this.semesters = semesters;
 		Map<String, String[]> catalog = new LinkedHashMap<>();
 		read("components.csv").forEach(r -> catalog.put(r[1], r));
-		read("curriculum-components.csv").stream().filter(r -> r[2].equals(COURSE) && r[3].equals(CURRICULUM))
+		read("curriculum-components.csv").stream().filter(r -> r[2].equals(course) && r[3].equals(curriculum))
 				.forEach(r -> {
 					String[] c = catalog.get(r[4]);
 					items.add(new Item(r[4], c[2], Integer.parseInt(c[3]), c[4].equals("ACTIVITY"), c[5],
 							r[5].equals("MANDATORY"), !r[6].isBlank() ? Integer.parseInt(r[6]) : null));
 				});
-		read("prerequisites.csv").stream().filter(r -> r[2].equals(COURSE) && r[3].equals(CURRICULUM))
+		read("prerequisites.csv").stream().filter(r -> r[2].equals(course) && r[3].equals(curriculum))
 				.forEach(r -> prerequisites.computeIfAbsent(r[4], k -> new ArrayList<>()).add(r[5]));
-		read("tracks.csv").stream().filter(r -> r[2].equals(COURSE) && r[3].equals(CURRICULUM))
+		read("tracks.csv").stream().filter(r -> r[2].equals(course) && r[3].equals(curriculum))
 				.forEach(r -> tracks.add(new Track(r[4], r[5], Set.of(r[7].split(" ")))));
 	}
 
@@ -86,14 +104,14 @@ public class MockupCurriculum {
 			boolean complete = checked == inTerm.size();
 			boolean open = !complete && !opened;
 			opened |= open;
-			terms.add(new TermSection("term-" + t, t + "º semestre", checked + " de " + inTerm.size(), open, complete,
+			terms.add(new TermSection("term-" + t, t + "º semestre", complete ? "✓ Concluído" : checked + " de " + inTerm.size(), open, complete,
 					inTerm.stream().map(i -> check(i, done)).toList()));
 		}
 
 		List<Item> electiveItems = items.stream().filter(i -> !i.mandatory && !i.activity).toList();
 		int electiveDone = electiveItems.stream().filter(i -> done.contains(i.code)).mapToInt(Item::hours).sum();
-		TermSection electives = new TermSection("electives", "Optativas", hours(electiveDone) + " de " + hours(ELECTIVE_HOURS),
-				false, electiveDone >= ELECTIVE_HOURS, electiveItems.stream().map(i -> check(i, done)).toList());
+		TermSection electives = new TermSection("electives", "Optativas", hours(electiveDone) + " de " + hours(electiveHours),
+				false, electiveDone >= electiveHours, electiveItems.stream().map(i -> check(i, done)).toList());
 
 		List<Item> activityItems = items.stream().filter(i -> i.activity).toList();
 		List<ActivityInput> activities = activityItems.stream().map(i -> new ActivityInput(i.code, i.name,
@@ -104,8 +122,8 @@ public class MockupCurriculum {
 
 		int mandatoryRequired = items.stream().filter(i -> i.mandatory && !i.activity).mapToInt(Item::hours).sum();
 		int mandatoryDone = items.stream().filter(i -> i.mandatory && !i.activity && done.contains(i.code)).mapToInt(Item::hours).sum();
-		int required = mandatoryRequired + ELECTIVE_HOURS + activitiesRequired;
-		int counted = mandatoryDone + Math.min(electiveDone, ELECTIVE_HOURS) + activitiesDone;
+		int required = mandatoryRequired + electiveHours + activitiesRequired;
+		int counted = mandatoryDone + Math.min(electiveDone, electiveHours) + activitiesDone;
 
 		List<CoherenceAlert> alerts = new ArrayList<>();
 		items.stream().filter(i -> done.contains(i.code)).forEach(i -> prerequisites.getOrDefault(i.code, List.of())
@@ -134,21 +152,22 @@ public class MockupCurriculum {
 
 		return new TranscriptPage(List.of(new Crumb("Início", "/mockups/home"),
 				new Crumb("UFC", "/mockups/institutions/ufc"), new Crumb("Campus do Pici", "/mockups/institutions/ufc?campus=pici"),
-				new Crumb("Engenharia de Computação", null)), "Engenharia de Computação",
-				"UFC · Campus do Pici · Bacharelado · Integral · 10 semestres · " + hours(required), CURRICULUM,
-				List.of(new CurriculumChoice("2015.1", "/mockups/curricula/ufc-pici-engenharia-de-computacao-2015-1")),
-				path, path + "/plan", terms, electives, activities, hours(activitiesDone) + " de " + hours(activitiesRequired),
+				new Crumb(courseName, null)), courseName,
+				"UFC · Campus do Pici · Bacharelado · Integral · 10 semestres · " + hours(required), curriculum,
+				List.of(new CurriculumChoice("2015.1", "/mockups/curricula/ufc-pici-" + course + "-2015-1")),
+				path, path + "/plan", terms.stream().filter(t -> !t.complete()).toList(),
+				terms.stream().filter(TermSection::complete).toList(), doneSummary(terms), electives, activities, hours(activitiesDone) + " de " + hours(activitiesRequired),
 				opened ? false : activitiesDone < activitiesRequired,
 				counted * 100 / required, hours(counted) + " de " + hours(required),
 				List.of(line("Obrigatórias", mandatoryDone, mandatoryRequired),
-						line("Optativas", Math.min(electiveDone, ELECTIVE_HOURS), ELECTIVE_HOURS),
+						line("Optativas", Math.min(electiveDone, electiveHours), electiveHours),
 						line("Atividades", activitiesDone, activitiesRequired)),
 				alerts, alerts.size() == 1 ? "1 aviso" : alerts.size() + " avisos", !alerts.isEmpty(),
 				live(terms));
 	}
 
 	private static final List<Integer> HOUR_LIMITS = List.of(240, 320, 400, 480);
-	private static final List<Integer> COURSE_LIMITS = List.of(4, 5, 6, 7, 8);
+	private static final List<Integer> course_LIMITS = List.of(4, 5, 6, 7, 8);
 	private static final int MAX_TERMS = 20;
 
 	// O plano: semestre a semestre, as obrigatórias liberadas primeiro (pelo semestre sugerido), depois as
@@ -162,7 +181,7 @@ public class MockupCurriculum {
 		Track track = tracks.stream().filter(t -> t.slug.equals(trackSlug)).findFirst().orElse(null);
 		Set<String> trackCodes = track == null ? Set.of() : track.components;
 		int hoursPerTerm = hourLimit != null && HOUR_LIMITS.contains(hourLimit) ? hourLimit : 400;
-		Integer coursesPerTerm = courseLimit != null && COURSE_LIMITS.contains(courseLimit) ? courseLimit : null;
+		Integer coursesPerTerm = courseLimit != null && course_LIMITS.contains(courseLimit) ? courseLimit : null;
 		Set<String> skipped = skips == null ? Set.of() : Set.copyOf(skips);
 
 		String path = "/mockups/curricula/" + slug;
@@ -182,7 +201,7 @@ public class MockupCurriculum {
 
 		// quanto falta de cada coisa
 		int electiveDone = items.stream().filter(i -> !i.mandatory && !i.activity && done.contains(i.code)).mapToInt(Item::hours).sum();
-		int electiveNeed = Math.max(0, ELECTIVE_HOURS - electiveDone);
+		int electiveNeed = Math.max(0, electiveHours - electiveDone);
 		Map<String, Integer> remainingHours = new LinkedHashMap<>();
 		items.stream().filter(i -> i.mandatory).forEach(i -> {
 			int left = i.activity ? Math.max(0, i.hours - activityHours.getOrDefault(i.code, 0)) : (done.contains(i.code) ? 0 : i.hours);
@@ -190,7 +209,7 @@ public class MockupCurriculum {
 				remainingHours.put(i.code, left);
 			}
 		});
-		int required = items.stream().filter(i -> i.mandatory).mapToInt(Item::hours).sum() + ELECTIVE_HOURS;
+		int required = items.stream().filter(i -> i.mandatory).mapToInt(Item::hours).sum() + electiveHours;
 		int missing = remainingHours.values().stream().mapToInt(Integer::intValue).sum() + electiveNeed;
 
 		Comparator<Item> byTerm = Comparator.comparing((Item i) -> i.term == null ? 99 : i.term).thenComparing(Item::code);
@@ -270,7 +289,7 @@ public class MockupCurriculum {
 		tracks.forEach(t -> trackOptions.add(new FilterOption(t.slug, t.name, t == track)));
 		List<FilterOption> hourOptions = HOUR_LIMITS.stream().map(h -> new FilterOption(String.valueOf(h), "até " + hours(h), h == hoursPerTerm)).toList();
 		List<FilterOption> courseOptions = new ArrayList<>(List.of(new FilterOption("", "Sem limite", coursesPerTerm == null)));
-		COURSE_LIMITS.forEach(c -> courseOptions.add(new FilterOption(String.valueOf(c), "até " + c + " cadeiras", c.equals(coursesPerTerm))));
+		course_LIMITS.forEach(c -> courseOptions.add(new FilterOption(String.valueOf(c), "até " + c + " cadeiras", c.equals(coursesPerTerm))));
 		List<HiddenField> hidden = new ArrayList<>();
 		doneCodes.forEach(c -> hidden.add(new HiddenField("done", c)));
 		activityHours.forEach((c, h) -> hidden.add(new HiddenField("h." + c, String.valueOf(h))));
@@ -281,14 +300,14 @@ public class MockupCurriculum {
 		String date = terms.isEmpty() ? "" : "Começando em " + termLabel(start, 0) + ", termina em " + termLabel(start, terms.size() - 1) + ".";
 		return new PlanPage(List.of(new Crumb("Início", "/mockups/home"), new Crumb("UFC", "/mockups/institutions/ufc"),
 				new Crumb("Campus do Pici", "/mockups/institutions/ufc?campus=pici"),
-				new Crumb("Engenharia de Computação", path + (state.isEmpty() ? "" : "?" + String.join("&", state))),
-				new Crumb("Plano", null)), "Engenharia de Computação",
-				"UFC · Campus do Pici · Estrutura " + CURRICULUM, planPath,
+				new Crumb(courseName, path + (state.isEmpty() ? "" : "?" + String.join("&", state))),
+				new Crumb("Plano", null)), courseName,
+				"UFC · Campus do Pici · Estrutura " + curriculum, planPath,
 				path + (state.isEmpty() ? "" : "?" + String.join("&", state)),
 				"Faltam " + hours(missing), percent, hours(required - missing) + " de " + hours(required) + " (" + percent + "%)",
 				graduation, date, warning, trackOptions, hourOptions, courseOptions, hidden, terms, ongoing, !ongoing.isEmpty(),
 				available, available.size() + " cadeiras", blocked, blocked.size() + " cadeiras",
-				"Engenharia de Computação", "UFC · Campus do Pici · Estrutura " + CURRICULUM,
+				courseName, "UFC · Campus do Pici · Estrutura " + curriculum,
 				percent + "% concluído · " + (terms.isEmpty() ? "pronto para se formar" : "formatura em " + terms.size()
 						+ " semestres (" + termLabel(start, terms.size() - 1) + ")") + (track == null ? "" : " · trilha " + track.name));
 	}
@@ -310,6 +329,17 @@ public class MockupCurriculum {
 	private static String termLabel(int[] start, int offset) {
 		int index = (start[1] - 1) + offset;
 		return (start[0] + index / 2) + "." + (index % 2 + 1);
+	}
+
+	// "1º e 2º semestres" (os semestres já completos, agrupados no topo da matriz)
+	private static String doneSummary(List<TermSection> terms) {
+		List<String> done = terms.stream().filter(TermSection::complete).map(t -> t.title().replace(" semestre", "")).toList();
+		if (done.isEmpty()) {
+			return "";
+		}
+		String list = done.size() == 1 ? done.get(0)
+				: String.join(", ", done.subList(0, done.size() - 1)) + " e " + done.getLast();
+		return list + (done.size() == 1 ? " semestre" : " semestres");
 	}
 
 	private static String live(List<TermSection> terms) {
