@@ -8,7 +8,7 @@
 
 Funciona como uma calculadora: sem cadastro e sem login. Trabalho final de Programação Orientada a Objetos (SMD0017, UFC).
 
-> Estado atual e próximos passos: [docs/next-steps.md](docs/next-steps.md).
+> Documentação completa (manual, diagrama de classes e critérios de POO): [docs/documentacao.md](docs/documentacao.md).
 
 ## Como rodar
 
@@ -36,7 +36,7 @@ docker compose run --rm test
 
 ## Como usar
 
-Passo a passo para executar e um roteiro de uso: [docs/manual.md](docs/manual.md).
+Passo a passo para executar e um roteiro de uso: seção 3 de [docs/documentacao.md](docs/documentacao.md).
 
 ## Arquitetura
 
@@ -51,8 +51,8 @@ Passo a passo para executar e um roteiro de uso: [docs/manual.md](docs/manual.md
 | `GET /api/curricula/{slug}/check?done=…&h.CODIGO=…` | progresso e avisos de coerência (etapa 2) |
 | `GET /api/curricula/{slug}/plan?…&track=&hours=&courses=&skip=&add=` | plano até a formatura, com os semestres no calendário |
 
-Camadas do backend: `model` (entidades e regras) → `repository` (Spring Data) → `service` (progresso, disponibilidade, plano) → `controller` (API). Diagrama de classes: [docs/class-diagram.md](docs/class-diagram.md).
+Camadas do backend: `model` (entidades e regras) → `repository` (Spring Data) → `service` (progresso, disponibilidade, plano) → `controller` (API). Diagrama de classes: seção 5 de [docs/documentacao.md](docs/documentacao.md).
 
 ## Orientação a objetos
 
-Onde cada critério do trabalho final está no código (arquivo e linha): [docs/oop-criteria.md](docs/oop-criteria.md). Checklist da entrega: [docs/delivery.md](docs/delivery.md).
+Onde cada critério do trabalho final está no código (arquivo e linha): seção 6 de [docs/documentacao.md](docs/documentacao.md).
