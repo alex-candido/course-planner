@@ -5,17 +5,29 @@
   .integra-layout-site-header {
     @apply border-b border-line bg-white;
     .site-header-bar { @apply flex h-16 items-center justify-between; }
-    .site-header-tagline { @apply hidden text-sm text-muted sm:block; }
+    .site-header-nav { @apply flex items-center gap-1 text-sm font-medium; }
+    .site-header-link { @apply inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-muted hover:bg-canvas hover:text-ink; }
   }
 
   .integra-layout-site-footer {
-    @apply py-8 text-center text-sm text-muted;
+    @apply border-t border-line bg-white py-8 text-sm text-muted;
+    .site-footer-bar { @apply flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between; }
+    .site-footer-text { @apply mt-2 max-w-sm; }
+    .site-footer-note { @apply text-xs; }
   }
 
   .integra-layout-section {
     @apply py-12;
     .section-title { @apply font-display text-xl font-bold; }
     .section-subtitle { @apply mt-1 text-muted; }
-    .section-title + *, .section-subtitle + * { @apply mt-6; }
+    .section-title + :not(.section-subtitle), .section-subtitle + * { @apply mt-6; }
+  }
+
+  .integra-layout-breadcrumb {
+    @apply text-sm;
+    .breadcrumb-list { @apply flex flex-wrap items-center gap-1.5 text-muted; }
+    .breadcrumb-item + .breadcrumb-item::before { content: "›"; @apply mr-1.5 text-line; }
+    .breadcrumb-link { @apply hover:text-brand hover:underline; }
+    .breadcrumb-current { @apply font-medium text-ink; }
   }
 }

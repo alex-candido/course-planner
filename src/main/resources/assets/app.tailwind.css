@@ -11,7 +11,17 @@
 @import "./components/course.css";
 @import "./components/curriculum.css";
 @import "./components/result.css";
+@import "./components/home.css";
+@import "./components/institution.css";
+@import "./components/transcript.css";
+@import "./components/plan.css";
+@import "./components/plans.css";
 @import "./pages/result.css";
+@import "./pages/home.css";
+@import "./pages/institution.css";
+@import "./pages/curriculum.css";
+@import "./pages/plan.css";
+@import "./pages/plans.css";
 
 @source "../templates";
 
@@ -41,3 +51,14 @@
 @utility btn { @apply inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition; }
 @utility btn-primary { @apply btn bg-brand text-white hover:bg-brand/90; }
 @utility btn-secondary { @apply btn border border-line bg-white text-ink hover:border-brand; }
+/* filtro em botão: um label com um radio escondido dentro; marcado quando o radio está marcado */
+@utility chip {
+  @apply cursor-pointer rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-medium text-muted transition hover:border-brand hover:text-ink;
+  &:has(:checked) { @apply border-brand bg-brand text-white; }
+  &:has(:focus-visible) { @apply ring-2 ring-brand/30; }
+}
+/* campo de texto ou lista */
+@utility field {
+  @apply rounded-lg border border-line bg-white px-3 text-sm outline-none;
+  &:focus { @apply border-brand ring-2 ring-brand/20; }
+}

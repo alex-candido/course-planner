@@ -26,3 +26,66 @@ mixin statusBadge(status)
       | ● Pode cursar
     else
       | ○ Bloqueada
+
+//- Ícone Lucide (lucide.dev) desenhado inline; o tamanho vem do CSS (padrão 16 px) ou da classe extra
+mixin icon(name, extraClass)
+  svg.integra-ui-icon(class=extraClass xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true")
+    case name
+      when "search"
+        circle(cx="11" cy="11" r="8")
+        path(d="m21 21-4.3-4.3")
+      when "search-x"
+        path(d="m13.5 8.5-5 5")
+        path(d="m8.5 8.5 5 5")
+        circle(cx="11" cy="11" r="8")
+        path(d="m21 21-4.3-4.3")
+      when "map-pin"
+        path(d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0")
+        circle(cx="12" cy="10" r="3")
+      when "book-open"
+        path(d="M12 7v14")
+        path(d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z")
+      when "arrow-right"
+        path(d="M5 12h14")
+        path(d="m12 5 7 7-7 7")
+      when "landmark"
+        path(d="M3 22h18")
+        path(d="M6 18v-7")
+        path(d="M10 18v-7")
+        path(d="M14 18v-7")
+        path(d="M18 18v-7")
+        path(d="M12 2 20 7H4z")
+      when "list-checks"
+        path(d="m3 17 2 2 4-4")
+        path(d="m3 7 2 2 4-4")
+        path(d="M13 6h8")
+        path(d="M13 12h8")
+        path(d="M13 18h8")
+      when "route"
+        circle(cx="6" cy="19" r="3")
+        path(d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15")
+        circle(cx="18" cy="5" r="3")
+      when "bookmark"
+        path(d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z")
+
+//- Barra de progresso já calculada no Java (ProgressLine: rótulo, "x de y h" e percentual)
+mixin progressLine(line)
+  div.integra-ui-progress-line
+    div.progress-line-head
+      span.progress-line-label= line.label
+      span.progress-line-hours= line.hoursLabel
+    div.progress-line-track
+      div.progress-line-fill(style="width: " + line.percent + "%")
+
+//- Indicador de etapas: ① Curso – ② O que já cursei – ③ Plano; current é o número da etapa atual
+mixin steps(current)
+  ol.integra-ui-steps
+    li.steps-item(class=current == 1 ? "is-current" : (current > 1 ? "is-done" : ""))
+      span.steps-number 1
+      span Curso
+    li.steps-item(class=current == 2 ? "is-current" : (current > 2 ? "is-done" : ""))
+      span.steps-number 2
+      span O que já cursei
+    li.steps-item(class=current == 3 ? "is-current" : "")
+      span.steps-number 3
+      span Plano

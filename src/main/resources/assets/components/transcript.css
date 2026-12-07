@@ -1,0 +1,63 @@
+/* Estilos de templates/components/transcript.pug, aninhados sob o rótulo de cada componente. */
+@layer components {
+  .integra-transcript-course-facts {
+    @apply mt-4 flex flex-wrap items-end justify-between gap-3;
+    .course-facts-name { @apply font-display text-3xl font-bold tracking-tight; }
+    .course-facts-line { @apply mt-1 text-sm text-muted; }
+    .course-facts-curricula { @apply relative text-sm; }
+    .course-facts-curricula-toggle { @apply btn-secondary cursor-pointer list-none gap-1.5; }
+    .course-facts-curricula-hint { @apply font-normal text-muted; }
+    .course-facts-curricula-list { @apply absolute right-0 z-10 mt-1 min-w-40 rounded-lg border border-line bg-white p-1 shadow-md; }
+    .course-facts-curricula-link { @apply block rounded-md px-3 py-2 hover:bg-canvas; }
+  }
+
+  .integra-transcript-term-section {
+    @apply overflow-hidden rounded-xl border border-line bg-white;
+    .term-section-head { @apply flex cursor-pointer list-none items-center justify-between px-5 py-3.5 font-semibold hover:bg-canvas/60; }
+    .term-section-count { @apply text-sm font-medium text-muted; }
+    &.is-complete .term-section-count { @apply text-success; }
+    .term-section-body { @apply border-t border-line px-5 py-3; }
+    .term-section-all { @apply mb-2 text-sm font-semibold text-brand hover:underline; }
+    .term-section-search { @apply field mb-3 h-9 w-full; }
+    .term-section-list { @apply divide-y divide-line/70; }
+    &.is-electives .term-section-list { @apply max-h-96 overflow-y-auto; }
+  }
+
+  .integra-transcript-component-check {
+    @apply flex cursor-pointer items-center gap-3 py-2.5;
+    .component-check-box { @apply size-4 shrink-0 accent-success; }
+    .component-check-name { @apply flex-1 text-sm; }
+    .component-check-meta { @apply shrink-0 text-xs text-muted; }
+    &:has(:checked) .component-check-name { @apply text-muted line-through decoration-success/60; }
+  }
+
+  .integra-transcript-activity-input {
+    @apply flex flex-wrap items-center justify-between gap-3 py-2.5;
+    .activity-input-name { @apply text-sm; }
+    .activity-input-field { @apply flex items-center gap-2; }
+    .activity-input-hours { @apply field h-9 w-24 text-right; }
+    .activity-input-required { @apply w-16 text-xs text-muted; }
+  }
+
+  .integra-transcript-progress-panel {
+    @apply card space-y-5;
+    .progress-panel-total { @apply flex items-baseline justify-between; }
+    .progress-panel-percent { @apply font-display text-4xl font-bold text-brand; }
+    .progress-panel-hours { @apply text-sm text-muted; }
+    .progress-panel-groups { @apply space-y-3; }
+    .progress-panel-alerts { @apply rounded-lg bg-accent-soft p-3 text-sm; }
+    .progress-panel-alerts-title { @apply font-semibold text-ink; }
+    .progress-panel-alerts-list { @apply mt-2 space-y-1.5; }
+    .progress-panel-alert { @apply block hover:underline; }
+    .progress-panel-alerts-note { @apply mt-2 text-xs text-muted; }
+    .progress-panel-action { @apply w-full gap-2 py-3; }
+    .progress-panel-refresh { @apply mt-2 w-full; }
+  }
+
+  .integra-transcript-mobile-bar {
+    @apply fixed inset-x-0 bottom-0 z-20 flex items-center justify-between gap-3 border-t border-line bg-white px-4 py-3 shadow-lg lg:hidden;
+    .mobile-bar-summary { @apply flex items-baseline gap-3; }
+    .mobile-bar-percent { @apply font-display text-2xl font-bold text-brand; }
+    .mobile-bar-alerts { @apply rounded-full bg-accent-soft px-2 py-0.5 text-xs font-semibold; }
+  }
+}

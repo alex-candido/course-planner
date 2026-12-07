@@ -1,0 +1,51 @@
+/* Estilos de templates/components/institution.pug, aninhados sob o rótulo de cada componente. */
+@layer components {
+  .integra-institution-header {
+    @apply mt-4;
+    .header-title { @apply flex flex-wrap items-center gap-2; }
+    .header-acronym { @apply mr-1 font-display text-4xl font-bold tracking-tight text-brand; }
+    .header-badge { @apply bg-brand-soft text-brand; }
+    .header-badge.is-outline { @apply border border-line bg-white text-muted; }
+    .header-name { @apply mt-1 text-lg font-medium; }
+    .header-meta { @apply mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted; }
+    .header-place { @apply inline-flex items-center gap-1; }
+  }
+
+  .integra-institution-course-search {
+    @apply space-y-3;
+    .course-search-row { @apply flex flex-wrap gap-2; }
+    .course-search-field { @apply relative min-w-60 flex-1; }
+    .course-search-icon { @apply pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted; }
+    .course-search-input { @apply field h-10 w-full pl-9; }
+    .course-search-select { @apply field h-10; }
+    .course-search-submit { @apply h-10; }
+    .course-search-campuses { @apply flex flex-wrap gap-2; }
+  }
+
+  .integra-institution-course-results {
+    @apply mt-8 space-y-8;
+    .course-results-count { @apply text-sm text-muted; }
+    .course-results-empty { @apply card flex flex-col items-center gap-3 py-12 text-center; }
+    .course-results-empty-icon { @apply size-10 text-blocked; }
+    .course-results-empty-title { @apply font-display text-lg font-bold; }
+  }
+
+  .integra-institution-campus-group {
+    .campus-group-head { @apply mb-3 flex flex-wrap items-baseline gap-x-3; }
+    .campus-group-title { @apply font-display text-lg font-bold; }
+    .campus-group-meta { @apply text-sm text-muted; }
+    .campus-group-list { @apply divide-y divide-line overflow-hidden rounded-xl border border-line bg-white; }
+  }
+
+  .integra-institution-course-row {
+    .course-row-link { @apply flex items-center justify-between gap-4 px-5 py-4 transition hover:bg-brand-soft/40; }
+    .course-row-text { @apply flex flex-col; }
+    .course-row-name { @apply font-semibold; }
+    .course-row-profile { @apply text-sm text-muted; }
+    .course-row-action { @apply inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-brand; }
+    .course-row-others { @apply px-5 pb-3 -mt-2 text-sm; }
+    .course-row-others-toggle { @apply cursor-pointer text-muted hover:text-brand; }
+    .course-row-others-list { @apply mt-2 flex flex-wrap gap-2; }
+    .course-row-others-link { @apply badge border border-line bg-white text-ink hover:border-brand; }
+  }
+}

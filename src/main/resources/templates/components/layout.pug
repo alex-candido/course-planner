@@ -6,13 +6,20 @@ mixin siteHeader
     +container("site-header-bar")
       a.site-header-home(href="/" aria-label="Integra, página inicial")
         +logo
-      span.site-header-tagline Planejador de Curso
+      nav.site-header-nav(aria-label="Principal")
+        a.site-header-link(href="/mockups/plans")
+          +icon("bookmark")
+          span Meus planos
+        a.site-header-link(href="/mockups/home#como-funciona") Sobre
 
 //- Rodapé do site
 mixin siteFooter
   footer.integra-layout-site-footer
-    +container
-      p.site-footer-text Trabalho final de Programação Orientada a Objetos (SMD0017) · UFC
+    +container("site-footer-bar")
+      div.site-footer-brand
+        +logo
+        p.site-footer-text Quanto falta, o que dá para cursar agora e um plano até a formatura.
+      p.site-footer-note Trabalho final de Programação Orientada a Objetos (SMD0017) · UFC
 
 //- Contêiner centralizado na largura da página; classes extras são opcionais
 mixin container(extraClass)
@@ -28,3 +35,14 @@ mixin section(title, subtitle)
         if subtitle
           p.section-subtitle= subtitle
       block
+
+//- Trilha (Início › UFC › ...): todos os itens são links, menos o último, que é a página atual
+mixin breadcrumb(items)
+  nav.integra-layout-breadcrumb(aria-label="Trilha")
+    ol.breadcrumb-list
+      each item in items
+        li.breadcrumb-item
+          if item.href
+            a.breadcrumb-link(href=item.href)= item.label
+          else
+            span.breadcrumb-current(aria-current="page")= item.label

@@ -1,0 +1,107 @@
+//- Componentes da etapa 3 (o plano). Rótulo na raiz: integra-plan-<mixin>; estilos em assets/components/plan.css.
+
+//- Resumo: quanto falta, a barra do total, a formatura prevista e o aviso se o plano não fecha
+mixin summary(page)
+  section.integra-plan-summary
+    div.summary-main
+      p.summary-remaining= page.remainingLabel
+      div.summary-track
+        div.summary-fill(style="width: " + page.percent + "%")
+      p.summary-total= page.totalLabel
+    div.summary-graduation
+      p.summary-graduation-title= page.graduationLabel
+      if page.dateLabel
+        p.summary-graduation-date= page.dateLabel
+    if page.warning
+      p.summary-warning= page.warning
+
+//- Opções: trilha de interesse e carga por semestre. Sem JS, o botão Atualizar; com htmx, o plano muda na hora.
+mixin options(page)
+  form.integra-plan-options(action=page.path method="get" hx-get=page.path hx-trigger="change" hx-select="#plan-result" hx-target="#plan-result" hx-swap="outerHTML" hx-push-url="true")
+    each field in page.hidden
+      input(type="hidden" name=field.name value=field.value)
+    label.options-field
+      span.options-label Trilha de interesse
+      select.options-select(name="track")
+        each option in page.tracks
+          option(value=option.value selected=option.selected)= option.label
+    label.options-field
+      span.options-label Horas por semestre
+      select.options-select(name="hours")
+        each option in page.hourOptions
+          option(value=option.value selected=option.selected)= option.label
+    label.options-field
+      span.options-label Cadeiras por semestre
+      select.options-select(name="courses")
+        each option in page.courseOptions
+          option(value=option.value selected=option.selected)= option.label
+    noscript
+      button.btn-secondary(type="submit") Atualizar
+
+//- Abas: Plano, Pode cursar agora, Bloqueadas (Alpine). Sem JS, as três aparecem uma embaixo da outra.
+mixin tabs(page)
+  div.integra-plan-tabs(x-data="{ tab: 'plan' }")
+    div.tabs-bar(role="tablist" style="display: none" x-show="true")
+      button.tabs-button(type="button" role="tab" x-on:click="tab = 'plan'" x-bind:class="tab === 'plan' && 'is-active'") Plano
+      button.tabs-button(type="button" role="tab" x-on:click="tab = 'available'" x-bind:class="tab === 'available' && 'is-active'") Pode cursar agora (#{page.availableLabel})
+      button.tabs-button(type="button" role="tab" x-on:click="tab = 'blocked'" x-bind:class="tab === 'blocked' && 'is-active'") Bloqueadas (#{page.blockedLabel})
+    section.tabs-panel(x-show="tab === 'plan'")
+      h2.tabs-panel-title Plano
+      div.tabs-terms(hx-boost="true" hx-select="#plan-result" hx-target="#plan-result" hx-swap="outerHTML")
+        each term in page.terms
+          +termCard(term)
+      if page.hasOngoing
+        div.tabs-ongoing
+          p.tabs-ongoing-title Ao longo do curso
+          ul.tabs-ongoing-list
+            each item in page.ongoing
+              li.tabs-ongoing-item
+                span= item.name
+                span.tabs-ongoing-hours= item.hoursLabel
+    section.tabs-panel(x-show="tab === 'available'")
+      h2.tabs-panel-title Pode cursar agora
+      ul.tabs-list
+        each item in page.available
+          li.tabs-list-item
+            span.tabs-list-name
+              if item.track
+                span.plan-star(title="Da sua trilha") ★
+              | #{item.name}
+            span.tabs-list-meta #{item.kindLabel} · #{item.hoursLabel}
+    section.tabs-panel(x-show="tab === 'blocked'")
+      h2.tabs-panel-title Bloqueadas
+      ul.tabs-list
+        each item in page.blocked
+          li.tabs-list-item.is-blocked
+            span.tabs-list-name= item.name
+            span.tabs-list-missing= item.missingLabel
+
+//- Cartão de um semestre: título, carga e as cadeiras, cada uma com "adiar"
+mixin termCard(term)
+  article.integra-plan-term-card
+    header.term-card-head
+      h3.term-card-title= term.title
+      span.term-card-load= term.loadLabel
+    ul.term-card-list
+      each item in term.items
+        li.term-card-item
+          span.term-card-name
+            if item.track
+              span.plan-star(title="Da sua trilha") ★
+            | #{item.name}
+          span.term-card-meta #{item.kindLabel} · #{item.hoursLabel}
+          a.term-card-defer(href=item.deferHref title="Tirar deste semestre e refazer o plano") adiar
+
+//- Ações: voltar à etapa 2 e salvar o plano no navegador (Alpine + localStorage)
+mixin actions(page)
+  div.integra-plan-actions(x-data="savePlan" data-course=page.saveCourse data-context=page.saveContext)
+    a.btn-secondary(href=page.editHref) Editar o que cursei
+    button.btn-primary(type="button" style="display: none" x-show="!naming && !saved" x-on:click="naming = true; $nextTick(() => $refs.name.select())")
+      +icon("bookmark")
+      span.actions-label Salvar plano
+    form.actions-name(style="display: none" x-show="naming" x-on:submit.prevent="save()")
+      input.actions-input(type="text" x-ref="name" x-model="name" aria-label="Nome do plano" maxlength="60")
+      button.btn-primary(type="submit") Salvar
+    span.actions-saved(style="display: none" x-show="saved")
+      | Salvo ✓
+      a.actions-link(href="/mockups/plans") Ver meus planos

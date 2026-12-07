@@ -1,0 +1,14 @@
+extends ../../layouts/default
+
+block title
+  | #{page.institution.acronym} · Integra
+
+block content
+  div.integra-page-institution
+    div.institution-top
+      +container("institution-top-inner")
+        +breadcrumb(page.breadcrumb)
+        +header(page.institution, page.summary)
+    +container("institution-body")
+      +courseSearch(page)
+      +courseResults(page)

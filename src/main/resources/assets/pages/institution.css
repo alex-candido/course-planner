@@ -1,0 +1,8 @@
+/* Estilos de templates/pages/mockups/institution.pug. */
+@layer components {
+  .integra-page-institution {
+    .institution-top { @apply border-b border-line bg-white; }
+    .institution-top-inner { @apply py-6; }
+    .institution-body { @apply py-8; }
+  }
+}

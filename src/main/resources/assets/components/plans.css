@@ -1,0 +1,29 @@
+/* Estilos de templates/components/plans.pug, aninhados sob o rótulo de cada componente. */
+@layer components {
+  .integra-plans-saved-plan-list {
+    .saved-plan-list-noscript { @apply card text-sm text-muted; }
+    .saved-plan-list-empty { @apply card flex max-w-3xl flex-col items-center gap-2 py-14 text-center; }
+    .saved-plan-list-empty-icon { @apply mb-2 size-10 text-blocked; }
+    .saved-plan-list-empty-title { @apply font-display text-lg font-bold; }
+    .saved-plan-list-empty-text { @apply mb-4 text-sm text-muted; }
+    .saved-plan-list-items { @apply max-w-3xl space-y-4; }
+  }
+
+  .integra-plans-saved-plan {
+    @apply card space-y-2;
+    .saved-plan-head { @apply flex flex-wrap items-center justify-between gap-2; }
+    .saved-plan-name { @apply font-display text-lg font-bold; }
+    .saved-plan-date { @apply text-xs text-muted; }
+    .saved-plan-rename { @apply flex flex-wrap gap-2; }
+    .saved-plan-rename-input { @apply field h-10 w-64; }
+    .saved-plan-course { @apply flex flex-wrap gap-x-2 text-sm; }
+    .saved-plan-course-name { @apply font-medium; }
+    .saved-plan-context { @apply text-muted; }
+    .saved-plan-summary { @apply rounded-lg bg-canvas px-3 py-2 text-sm; }
+    .saved-plan-actions { @apply flex flex-wrap items-center gap-2 pt-2; }
+    .saved-plan-actions .btn-primary { @apply gap-1.5; }
+    .saved-plan-delete { @apply btn ml-auto text-muted hover:text-ink hover:underline; }
+    .saved-plan-confirm { @apply flex flex-wrap items-center gap-2 rounded-lg bg-accent-soft px-3 py-2 text-sm; }
+    .saved-plan-delete-confirm { @apply btn bg-ink text-white hover:bg-ink/90; }
+  }
+}

@@ -1,0 +1,4 @@
+/* Estilos de templates/pages/mockups/home.pug. */
+@layer components {
+  .integra-page-home-how { @apply border-t border-line bg-white; }
+}

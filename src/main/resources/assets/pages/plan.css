@@ -1,0 +1,12 @@
+/* Estilos de templates/pages/mockups/plan.pug. */
+@layer components {
+  .integra-page-plan {
+    .plan-top { @apply border-b border-line bg-white; }
+    .plan-top-inner { @apply space-y-5 py-6; }
+    .plan-heading { @apply flex flex-wrap items-end justify-between gap-4; }
+    .plan-title { @apply font-display text-3xl font-bold tracking-tight; }
+    .plan-facts { @apply mt-1 text-sm text-muted; }
+    .plan-body { @apply py-8; }
+    .plan-result { @apply space-y-6; }
+  }
+}

@@ -1,0 +1,95 @@
+//- Componentes da página inicial. Rótulo na raiz: integra-home-<mixin>; estilos em assets/components/home.css.
+
+//- Banner: o que o produto faz, em uma frase
+mixin hero
+  section.integra-home-hero
+    +container("hero-inner")
+      p.hero-kicker Planejador de curso
+      h1.hero-title Saiba quanto falta para você se formar
+      p.hero-text Encontre sua instituição, escolha o curso, marque o que já cursou e receba um plano, semestre a semestre, até a formatura.
+
+//- Busca de instituições (sigla, nome ou cidade) com os filtros de categoria e estado. Funciona sem JS
+//- (botão Buscar); com htmx, os resultados mudam enquanto a pessoa digita ou troca um filtro.
+mixin institutionSearch(page)
+  form.integra-home-institution-search(action="/mockups/home" method="get" role="search" hx-get="/mockups/home" hx-trigger="input delay:300ms, submit" hx-target="#institution-results" hx-select="#institution-results" hx-swap="outerHTML" hx-push-url="true")
+    div.institution-search-field
+      +icon("search", "institution-search-icon")
+      input.institution-search-input(type="search" name="q" value=page.q placeholder="Sigla, nome ou cidade (ex.: UFC, Fortaleza)" aria-label="Buscar instituição" autocomplete="off")
+      button.btn-primary.institution-search-submit(type="submit") Buscar
+    div.institution-search-filters
+      fieldset.institution-search-categories
+        legend.sr-only Categoria administrativa
+        each option in page.categories
+          label.chip
+            input.sr-only(type="radio" name="category" value=option.value checked=option.selected)
+            span= option.label
+      label.institution-search-uf
+        span.sr-only Estado
+        select(name="uf")
+          each option in page.ufs
+            option(value=option.value selected=option.selected)= option.label
+
+//- Resultados: grupos por categoria, ou o aviso de que não há nada com a busca
+mixin institutionResults(page)
+  div.integra-home-institution-results#institution-results(aria-live="polite")
+    if page.filtered && !page.nothingFound
+      p.institution-results-count= page.resultLabel
+    if page.nothingFound
+      div.institution-results-empty
+        +icon("search-x", "institution-results-empty-icon")
+        p.institution-results-empty-title= page.emptyMessage
+        p.institution-results-empty-text Confira a grafia, busque pela cidade ou tire algum filtro.
+        a.btn-secondary(href="/mockups/home") Limpar busca e filtros
+    else
+      each section in page.sections
+        +institutionGroup(section)
+
+//- Um grupo (Federais, Estaduais...): título, total e até 4 cards na prévia
+mixin institutionGroup(group)
+  section.integra-home-institution-group
+    header.institution-group-head
+      h3.institution-group-title
+        span= group.title
+        span.institution-group-total= group.total
+      if group.moreHref
+        a.institution-group-more(href=group.moreHref)
+          span= group.moreLabel
+          +icon("arrow-right")
+    div.institution-group-grid
+      each item in group.items
+        +institutionCard(item)
+
+//- Card de instituição: leva à página dela
+mixin institutionCard(item)
+  a.integra-home-institution-card(href=item.path)
+    div.institution-card-head
+      span.institution-card-acronym= item.acronym
+      span.badge.institution-card-category= item.categoryLabel
+    p.institution-card-name= item.name
+    div.institution-card-meta
+      span= item.typeLabel
+      span.institution-card-place
+        +icon("map-pin")
+        span #{item.city}/#{item.uf}
+    span.institution-card-courses
+      +icon("book-open")
+      span= item.coursesLabel
+
+//- Como funciona: os três passos do produto
+mixin howItWorks
+  ol.integra-home-how-it-works
+    li.how-it-works-step
+      span.how-it-works-icon
+        +icon("landmark")
+      p.how-it-works-title 1. Encontre seu curso
+      p.how-it-works-text Busque a instituição e escolha o curso e a estrutura curricular em que você está.
+    li.how-it-works-step
+      span.how-it-works-icon
+        +icon("list-checks")
+      p.how-it-works-title 2. Marque o que já cursou
+      p.how-it-works-text Semestre a semestre, sem precisar de login: tudo fica no seu navegador.
+    li.how-it-works-step
+      span.how-it-works-icon
+        +icon("route")
+      p.how-it-works-title 3. Receba seu plano
+      p.how-it-works-text Veja quanto falta, o que pode cursar agora e um plano até a formatura.

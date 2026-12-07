@@ -1,0 +1,23 @@
+extends ../../layouts/default
+
+block title
+  | #{page.courseName} · Integra
+
+block content
+  div.integra-page-curriculum
+    div.curriculum-top
+      +container("curriculum-top-inner")
+        +breadcrumb(page.breadcrumb)
+        +courseFacts(page)
+        +steps(2)
+    +container("curriculum-body")
+      form.curriculum-form(action=page.planPath method="get" hx-get=page.path hx-trigger="change" hx-select="#progress-panel" hx-target="#progress-panel" hx-swap="outerHTML" hx-select-oob=page.liveSelectors hx-push-url="true")
+        div.curriculum-matrix
+          p.curriculum-hint Marque o que você já cursou. Os semestres completos ficam recolhidos.
+          each section in page.terms
+            +termSection(section)
+          +electiveSection(page.electives)
+          +activitySection(page)
+        div.curriculum-side
+          +progressPanel(page)
+        +mobileBar(page)

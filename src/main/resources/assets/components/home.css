@@ -1,0 +1,58 @@
+/* Estilos de templates/components/home.pug, aninhados sob o rótulo de cada componente. */
+@layer components {
+  .integra-home-hero {
+    @apply border-b border-line bg-white;
+    .hero-inner { @apply py-10 sm:py-12; }
+    .hero-kicker { @apply text-sm font-semibold uppercase tracking-wider text-brand; }
+    .hero-title { @apply mt-2 max-w-2xl font-display text-3xl font-bold tracking-tight sm:text-4xl; }
+    .hero-text { @apply mt-3 max-w-xl text-muted; }
+  }
+
+  .integra-home-institution-search {
+    @apply space-y-4;
+    .institution-search-field { @apply relative flex gap-2; }
+    .institution-search-icon { @apply pointer-events-none absolute top-1/2 left-3.5 size-5 -translate-y-1/2 text-muted; }
+    .institution-search-input { @apply field h-12 w-full pr-4 pl-11 text-base placeholder:text-muted/70; }
+    .institution-search-submit { @apply h-12 px-6; }
+    .institution-search-filters { @apply flex flex-wrap items-center justify-between gap-3; }
+    .institution-search-categories { @apply flex flex-wrap gap-2; }
+    .institution-search-uf select { @apply field h-9; }
+  }
+
+  .integra-home-institution-results {
+    @apply mt-8 space-y-10;
+    .institution-results-count { @apply text-sm text-muted; }
+    .institution-results-empty { @apply card flex flex-col items-center gap-2 py-12 text-center; }
+    .institution-results-empty-icon { @apply mb-2 size-10 text-blocked; }
+    .institution-results-empty-title { @apply font-display text-lg font-bold; }
+    .institution-results-empty-text { @apply mb-4 text-sm text-muted; }
+  }
+
+  .integra-home-institution-group {
+    .institution-group-head { @apply mb-4 flex items-center justify-between; }
+    .institution-group-title { @apply flex items-center gap-2 font-display text-lg font-bold; }
+    .institution-group-total { @apply rounded-full bg-brand-soft px-2 py-0.5 font-sans text-xs font-semibold text-brand; }
+    .institution-group-more { @apply inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline; }
+    .institution-group-grid { @apply grid gap-4 sm:grid-cols-2 lg:grid-cols-4; }
+  }
+
+  .integra-home-institution-card {
+    @apply card flex flex-col gap-2 transition hover:-translate-y-0.5 hover:border-brand hover:shadow-md;
+    .institution-card-head { @apply flex items-start justify-between gap-2; }
+    .institution-card-acronym { @apply font-display text-2xl font-bold text-brand; }
+    .institution-card-category { @apply bg-brand-soft text-brand; }
+    .institution-card-name { @apply line-clamp-2 text-sm font-medium; }
+    .institution-card-meta { @apply flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted; }
+    .institution-card-place { @apply inline-flex items-center gap-1; }
+    .institution-card-courses { @apply mt-auto inline-flex items-center gap-1.5 pt-2 text-xs font-semibold; }
+  }
+
+  .integra-home-how-it-works {
+    @apply grid gap-4 sm:grid-cols-3;
+    .how-it-works-step { @apply card; }
+    .how-it-works-icon { @apply flex size-10 items-center justify-center rounded-lg bg-brand-soft text-brand; }
+    .how-it-works-icon svg { @apply size-5; }
+    .how-it-works-title { @apply mt-4 font-semibold; }
+    .how-it-works-text { @apply mt-1 text-sm text-muted; }
+  }
+}
