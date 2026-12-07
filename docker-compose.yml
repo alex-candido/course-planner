@@ -1,19 +1,12 @@
-# Ambiente completo do Integra Universidade.
-# Configuração no .env (copie de .env.example), lido automaticamente pelo Docker Compose.
-# Uso:
-#   docker compose up --build                db + api + web (build de produção): http://localhost:3000
-#   docker compose up -d db api web-dev      front com hot reload (perfil dev, chamado pelo nome)
 name: course-planner
 
 services:
-  # PostgreSQL
   db:
     image: postgres:17
     environment:
       POSTGRES_DB: ${INTEGRA_DB_NAME:?defina INTEGRA_DB_NAME no .env}
       POSTGRES_USER: ${INTEGRA_DB_USER:?defina INTEGRA_DB_USER no .env}
       POSTGRES_PASSWORD: ${INTEGRA_DB_PASSWORD:?defina INTEGRA_DB_PASSWORD no .env}
-    # para abrir o banco de fora do Docker (VS Code, DBeaver): localhost:5437
     ports:
       - "127.0.0.1:${INTEGRA_DB_PORT:-5437}:5432"
     volumes:
@@ -24,7 +17,6 @@ services:
       timeout: 3s
       retries: 20
 
-  # API (Spring Boot): só JSON em /api/**
   api:
     build: ./backend
     environment:
@@ -38,7 +30,6 @@ services:
       db:
         condition: service_healthy
 
-  # Frontend (Nuxt, SSR): repassa /api/** para o serviço api. Abra http://localhost:3000
   web:
     build: ./frontend
     environment:
@@ -48,7 +39,6 @@ services:
     depends_on:
       - api
 
-  # Frontend em desenvolvimento (hot reload): docker compose up -d db api web-dev
   web-dev:
     profiles: [dev]
     image: oven/bun:1.4.5

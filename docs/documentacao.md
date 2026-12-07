@@ -1,35 +1,38 @@
 # Integra Universidade · Planejador de Curso
 
-Trabalho final de **Programação Orientada a Objetos (SMD0017)**, Universidade Federal do Ceará.
+Trabalho final de Programação Orientada a Objetos (SMD0017), Universidade Federal do Ceará.
 
 ## 1. Equipe
 
 Turma 01A.
 
-| Nome | Matrícula | Curso | Papel | O que implementou |
-|---|---|---|---|---|
-| Alex Candido Mourão | 606243 | Engenharia de Computação | Base do sistema | Migrations do banco, models (entidades e regras de pré-requisito), repositories, diagrama de classes e seed com os dados da UFC (cursos, estruturas curriculares, cadeiras, pré-requisitos, equivalências e trilhas) |
-| Ícaro Adriano de Santana Marreira | 609310 | Engenharia de Computação | Serviços da aplicação | Services (progresso, disponibilidade e plano de estudos), DTOs e controllers da API |
-| José Herbet Vieira Câmara | 607864 | Engenharia Elétrica | Frontend | Páginas, componentes e composables do frontend, integração com a API e manual de instruções |
+Alex Candido Mourão, 606243, Engenharia de Computação.
+Papel: base do sistema. Implementou as migrations do banco, os models (entidades e regras de pré-requisito), os repositories, o diagrama de classes e o seed com os dados da UFC (cursos, estruturas curriculares, cadeiras, pré-requisitos, equivalências e trilhas).
+
+Ícaro Adriano de Santana Marreira, 609310, Engenharia de Computação.
+Papel: serviços da aplicação. Implementou os services (progresso, disponibilidade e plano de estudos), os DTOs e os controllers da API.
+
+José Herbet Vieira Câmara, 607864, Engenharia Elétrica.
+Papel: frontend. Implementou as páginas, os componentes e os composables do frontend, a integração com a API e o manual de instruções.
 
 ## 2. O projeto
 
-O **Integra Universidade** é um planejador de curso: funciona como uma calculadora de integralização para cursos de graduação. O aluno escolhe a instituição e o curso, marca o que já cursou e recebe:
+O Integra Universidade é um planejador de curso: funciona como uma calculadora de integralização para cursos de graduação. O aluno escolhe a instituição e o curso, marca o que já cursou e recebe:
 
-- **quanto falta** para se formar, por grupo de horas (obrigatórias, optativas e atividades);
-- **o que pode cursar agora** e o que está bloqueado, com o pré-requisito que falta;
-- **um plano semestre a semestre** até a formatura, respeitando pré-requisitos, carga por semestre e uma trilha de interesse opcional.
+- quanto falta para se formar, por grupo de horas (obrigatórias, optativas e atividades);
+- o que pode cursar agora e o que está bloqueado, com o pré-requisito que falta;
+- um plano semestre a semestre até a formatura, respeitando pré-requisitos, carga por semestre e uma trilha de interesse opcional.
 
 Não há cadastro nem login. Tudo o que o aluno marca fica no endereço da página (copiar o link compartilha o plano), e os planos salvos ficam no próprio navegador.
 
-O sistema é genérico para qualquer curso de graduação. Os dados carregados são **reais**, tirados das fontes públicas da UFC (seção 7): o Campus do Pici, com Engenharia de Computação (2024.1), Engenharia Elétrica (2023.1) e Engenharia de Telecomunicações (2024.1), num catálogo de 259 cadeiras.
+O sistema é genérico para qualquer curso de graduação. Os dados carregados são reais, tirados das fontes públicas da UFC (seção 7): o Campus do Pici, com Engenharia de Computação (2024.1), Engenharia Elétrica (2023.1) e Engenharia de Telecomunicações (2024.1), num catálogo de 259 cadeiras.
 
 ## 3. Manual de instruções
 
 ### 3.1 O que é preciso
 
-- **Docker** com o **Compose** (Docker Desktop no Windows e no macOS; `docker` e `docker compose` no Linux).
-- Portas livres: **3000** (site), **8080** (API) e **5437** (banco, opcional).
+- Docker com o Compose (Docker Desktop no Windows e no macOS; `docker` e `docker compose` no Linux).
+- Portas livres: 3000 (site), 8080 (API) e 5437 (banco, opcional).
 
 Não é preciso instalar Java, Maven, Node nem PostgreSQL: tudo roda em containers.
 
@@ -44,40 +47,40 @@ docker compose up --build
 
 A primeira vez demora alguns minutos (baixa as imagens e compila). Está pronto quando aparecer no log `Started CoursePlannerApplication` e o site responder.
 
-| O quê | Endereço |
-|---|---|
-| Site | http://localhost:3000 |
-| API (JSON) | http://localhost:8080/api/institutions |
-| Documentação da API (Swagger) | http://localhost:8080/swagger-ui.html |
+- Site: http://localhost:3000
+- API (JSON): http://localhost:8080/api/institutions
+- Documentação da API (Swagger): http://localhost:8080/swagger-ui.html
 
 Na primeira subida o banco é criado e carregado com os dados da UFC. Para parar: `Ctrl+C` e depois `docker compose down` (os dados ficam guardados para a próxima vez).
 
 ### 3.3 Roteiro de uso
 
-1. **Início**: busque "ufc" (ou "fortaleza") e clique no card da **UFC**.
-2. **Instituição**: escolha **Engenharia de Computação** (há filtros por campus, turno e grau).
-3. **Etapa 2, o que já cursei**:
-   - marque as cadeiras que você já fez (há "marcar todas" em cada semestre);
-   - informe as horas de atividades (complementares e extensão);
-   - o painel à direita mostra o progresso e avisa incoerências: marque **Cálculo II** sem **Cálculo I** e veja o alerta de pré-requisito;
-   - clique em **Ver meu plano**.
-4. **Etapa 3, o plano**:
-   - veja quanto falta e a formatura prevista;
-   - escolha uma **trilha** (as optativas dela vêm primeiro, marcadas com ★), a **carga** e o limite de **cadeiras** por semestre;
-   - em cada semestre, **adiar** tira a cadeira dali (o que depende dela desce junto) e **+ adicionar cadeira** põe uma cadeira ali (só aparece o que tem os pré-requisitos cumpridos antes);
-   - "Seus ajustes" mostra o efeito de cada mudança, e o ✕ desfaz;
-   - as abas **Pode cursar agora**, **Bloqueadas** (com o que falta) e **Cursadas** completam a visão;
-   - **Salvar plano** guarda o plano no navegador.
-5. **Meus planos** (no topo): abrir, duplicar, renomear ou apagar os planos salvos.
+1. Início: busque "ufc" (ou "fortaleza") e clique no card da UFC.
+
+   ![Tela inicial](telas/1-inicio.png)
+
+2. Instituição: escolha Engenharia de Computação (há filtros por campus, turno e grau).
+
+   ![Cursos da instituição](telas/2-instituicao.png)
+
+3. Etapa 2, o que já cursei: marque as cadeiras que você já fez (há "marcar todas" em cada semestre) e informe as horas de atividades (complementares e extensão). O painel à direita mostra o progresso e avisa incoerências: marque Cálculo II sem Cálculo I e veja o alerta de pré-requisito. Depois, clique em "Ver meu plano".
+
+   ![O que já cursei](telas/3-o-que-ja-cursei.png)
+
+4. Etapa 3, o plano: veja quanto falta e a formatura prevista. Escolha uma trilha (as optativas dela vêm primeiro, marcadas com estrela), a carga e o limite de cadeiras por semestre. Em cada semestre, "adiar" tira a cadeira dali (o que depende dela desce junto) e "+ adicionar cadeira" põe uma cadeira ali (só aparece o que tem os pré-requisitos cumpridos antes). "Seus ajustes" mostra o efeito de cada mudança, e o X desfaz. As abas "Pode cursar agora", "Bloqueadas" (com o que falta) e "Cursadas" completam a visão. "Salvar plano" guarda o plano no navegador.
+
+   ![Plano até a formatura](telas/4-plano.png)
+
+5. Meus planos (no topo): abrir, duplicar, renomear ou apagar os planos salvos.
+
+   ![Meus planos](telas/5-meus-planos.png)
 
 ### 3.4 Problemas comuns
 
-| Sintoma | Solução |
-|---|---|
-| `port is already allocated` | Outra aplicação usa a porta. Troque no `.env` (`INTEGRA_WEB_PORT`, `INTEGRA_API_PORT`, `INTEGRA_DB_PORT`) e suba de novo. |
-| `required variable INTEGRA_... is missing` | Falta o `.env`: rode `cp .env.example .env`. |
-| O site abre, mas sem instituições | A API ainda está subindo: espere o `Started CoursePlannerApplication` e recarregue. |
-| Quero começar do zero | `docker compose down -v` apaga o banco; na próxima subida ele é recarregado. |
+- `port is already allocated`: outra aplicação usa a porta. Troque no `.env` (`INTEGRA_WEB_PORT`, `INTEGRA_API_PORT`, `INTEGRA_DB_PORT`) e suba de novo.
+- `required variable INTEGRA_... is missing`: falta o `.env`. Rode `cp .env.example .env`.
+- O site abre, mas sem instituições: a API ainda está subindo. Espere o `Started CoursePlannerApplication` e recarregue.
+- Para começar do zero: `docker compose down -v` apaga o banco; na próxima subida ele é recarregado.
 
 ### 3.5 Acessar o banco (opcional)
 
@@ -85,27 +88,25 @@ Com o projeto no ar, conecte um cliente PostgreSQL (DBeaver, extensão do VS Cod
 
 ## 4. Arquitetura
 
-| Parte | Tecnologia | Papel |
-|---|---|---|
-| `backend/` | Java 21, Spring Boot 4, Spring Data JPA, Flyway, Lombok | O domínio, as regras e a API JSON em `/api/**` |
-| `frontend/` | Nuxt 4 (Vue), Tailwind CSS | As páginas; consome a API |
-| banco | PostgreSQL 17 | Instituições, cursos, matrizes, cadeiras, pré-requisitos e trilhas |
+- `backend/`: Java 21, Spring Boot 4, Spring Data JPA, Flyway e Lombok. O domínio, as regras e a API JSON em `/api/**`.
+- `frontend/`: Nuxt 4 (Vue) e Tailwind CSS. As páginas; consome a API.
+- Banco: PostgreSQL 17. Instituições, cursos, matrizes, cadeiras, pré-requisitos e trilhas.
 
-O backend é organizado em camadas: `model` (entidades e regras) → `repository` (acesso ao banco) → `service` (progresso, disponibilidade e plano) → `controller` (API).
+O backend é organizado em camadas: `model` (entidades e regras), `repository` (acesso ao banco), `service` (progresso, disponibilidade e plano) e `controller` (API).
 
-| API | O que devolve |
-|---|---|
-| `GET /api/institutions` | as instituições |
-| `GET /api/institutions/{slug}` | os cursos da instituição, por campus |
-| `GET /api/curricula/{slug}` | a estrutura curricular: cadeiras, pré-requisitos e trilhas |
-| `GET /api/curricula/{slug}/check` | o progresso e os avisos de coerência do que o aluno marcou |
-| `GET /api/curricula/{slug}/plan` | o plano até a formatura |
+Rotas da API:
+
+- `GET /api/institutions`: as instituições.
+- `GET /api/institutions/{slug}`: os cursos da instituição, por campus.
+- `GET /api/curricula/{slug}`: a estrutura curricular, com cadeiras, pré-requisitos e trilhas.
+- `GET /api/curricula/{slug}/check`: o progresso e os avisos de coerência do que o aluno marcou.
+- `GET /api/curricula/{slug}/plan`: o plano até a formatura.
 
 ## 5. Diagrama de classes
 
-O diagrama representa o código Java do backend (`backend/src/main/java/br/ufc/courseplanner`) e está dividido em duas partes: o **modelo** (`model` e `model.support`) e os **serviços e a API** (`service`, `service.support`, `controller`). As respostas da API (`dto/`) e os repositórios (interfaces do Spring Data) foram omitidos para não poluir.
+O diagrama representa o código Java do backend (`backend/src/main/java/br/ufc/courseplanner`) e está dividido em duas partes: o modelo (`model` e `model.support`) e os serviços e a API (`service`, `service.support`, `controller`). As respostas da API (`dto/`) e os repositórios (interfaces do Spring Data) foram omitidos para não poluir.
 
-> Para o documento final, cole cada bloco em https://mermaid.live e exporte a imagem em PNG ou SVG.
+Para o documento final, cole cada bloco em https://mermaid.live e exporte a imagem em PNG ou SVG.
 
 ### 5.1 Modelo
 
@@ -539,72 +540,62 @@ Onde cada critério do trabalho está no código. Caminhos a partir de `backend/
 
 O backend tem 62 tipos. As classes centrais do domínio:
 
-| Classe | Papel |
-|---|---|
-| `model/Institution` | universidade (UFC), dona do catálogo de cadeiras |
-| `model/Campus` | espaço físico (Campus do Pici) |
-| `model/Course` | curso de graduação |
-| `model/Curriculum` | estrutura curricular (a matriz 2024.1) |
-| `model/CurricularComponent` | a cadeira (abstrata) |
-| `model/Discipline`, `model/Activity` | disciplina e atividade (TCC, estágio, complementares, extensão) |
-| `model/CurriculumComponent` | a cadeira dentro de uma matriz (natureza, semestre e pré-requisitos) |
-| `model/Track` | trilha sugerida de optativas |
-| `model/support/Transcript` | o histórico informado pelo aluno |
-| `model/support/Requirement` e subclasses | as regras de pré-requisito e de equivalência |
-| `service/*Service`, `service/support/TermPlanner` | progresso, disponibilidade e o plano |
+- `model/Institution`: universidade (UFC), dona do catálogo de cadeiras.
+- `model/Campus`: espaço físico (Campus do Pici).
+- `model/Course`: curso de graduação.
+- `model/Curriculum`: estrutura curricular (a matriz 2024.1).
+- `model/CurricularComponent`: a cadeira (abstrata).
+- `model/Discipline` e `model/Activity`: disciplina e atividade (TCC, estágio, complementares, extensão).
+- `model/CurriculumComponent`: a cadeira dentro de uma matriz (natureza, semestre e pré-requisitos).
+- `model/Track`: trilha sugerida de optativas.
+- `model/support/Transcript`: o histórico informado pelo aluno.
+- `model/support/Requirement` e subclasses: as regras de pré-requisito e de equivalência.
+- `service/*Service` e `service/support/TermPlanner`: progresso, disponibilidade e o plano.
 
 ### b) Pelo menos 3 heranças genuínas
 
-| Herança | Por que é genuína |
-|---|---|
-| `Discipline extends CurricularComponent` | conta como cursada quando foi aprovada ou por equivalência (`model/Discipline.java:19`) |
-| `Activity extends CurricularComponent` | conta pelas horas informadas, até a carga exigida (`model/Activity.java:29`) |
-| `ComponentRequirement extends Requirement` | regra-folha: exige uma cadeira |
-| `AllOfRequirement extends RequirementGroup extends Requirement` | exige todas as regras filhas (pré-requisitos "E") |
-| `AnyOfRequirement extends RequirementGroup extends Requirement` | basta uma alternativa (equivalências "OU") |
+- `Discipline extends CurricularComponent`: conta como cursada quando foi aprovada ou por equivalência (`model/Discipline.java:19`).
+- `Activity extends CurricularComponent`: conta pelas horas informadas, até a carga exigida (`model/Activity.java:29`).
+- `ComponentRequirement extends Requirement`: regra-folha, exige uma cadeira.
+- `AllOfRequirement extends RequirementGroup extends Requirement`: exige todas as regras filhas (pré-requisitos "E").
+- `AnyOfRequirement extends RequirementGroup extends Requirement`: basta uma alternativa (equivalências "OU").
 
-O progresso, o plano e a disponibilidade tratam qualquer cadeira como `CurricularComponent` e qualquer regra como `Requirement`, sem `if` por tipo. As regras formam o padrão **Composite**: um grupo contém regras, que podem ser outros grupos.
+O progresso, o plano e a disponibilidade tratam qualquer cadeira como `CurricularComponent` e qualquer regra como `Requirement`, sem `if` por tipo. As regras formam o padrão Composite: um grupo contém regras, que podem ser outros grupos.
 
 ### c) Pelo menos 5 associações, com os 4 tipos
 
-| Tipo | Onde |
-|---|---|
-| **Composição** | `Institution ◆ Campus ◆ Course ◆ Curriculum ◆ CurriculumComponent` e `Curriculum ◆ Track`, com `@OneToMany(cascade = ALL, orphanRemoval = true)` em `model/Institution.java:45`, `model/Campus.java:42`, `model/Course.java:55` e `model/Curriculum.java:48` e `:51`; `RequirementGroup` compõe as regras filhas |
-| **Agregação** | `Track` agrupa cadeiras que existem sem ela (`model/Track.java:34`, `@ManyToMany`); os pré-requisitos de `CurriculumComponent` (`model/CurriculumComponent.java:43`) |
-| **Associação simples** | `CurriculumComponent → CurricularComponent` (`model/CurriculumComponent.java:32`); `CurriculumService → ProgressService`, `AvailabilityService` e `StudyPlanService` (`service/CurriculumService.java:46-48`); `TermPlanner → PlanOptions` (`service/support/TermPlanner.java:13`) |
-| **Dependência** | `CurricularComponent.completedHours(Transcript)` e `Requirement.isSatisfiedBy(Transcript)` recebem o histórico sem guardá-lo; `StudyPlanService` cria o `TermPlanner` (`service/StudyPlanService.java:27`) |
+- Composição: `Institution`, `Campus`, `Course`, `Curriculum` e `CurriculumComponent`, uma dentro da outra, e `Curriculum` com `Track`. Usam `@OneToMany(cascade = ALL, orphanRemoval = true)` em `model/Institution.java:45`, `model/Campus.java:42`, `model/Course.java:55` e `model/Curriculum.java:48` e `:51`. `RequirementGroup` também compõe as regras filhas.
+- Agregação: `Track` agrupa cadeiras que existem sem ela (`model/Track.java:34`, `@ManyToMany`); o mesmo vale para os pré-requisitos de `CurriculumComponent` (`model/CurriculumComponent.java:43`).
+- Associação simples: `CurriculumComponent` guarda a `CurricularComponent` (`model/CurriculumComponent.java:32`); `CurriculumService` guarda `ProgressService`, `AvailabilityService` e `StudyPlanService` (`service/CurriculumService.java:46-48`); `TermPlanner` guarda `PlanOptions` (`service/support/TermPlanner.java:13`).
+- Dependência: `CurricularComponent.completedHours(Transcript)` e `Requirement.isSatisfiedBy(Transcript)` recebem o histórico sem guardá-lo; `StudyPlanService` cria o `TermPlanner` (`service/StudyPlanService.java:27`).
 
 ### d) 2 classes abstratas ou interfaces
 
-| Tipo | O que abstrai |
-|---|---|
-| `abstract class CurricularComponent` (`model/CurricularComponent.java:36`) | "quanto desta cadeira o aluno cumpriu": `completedHours`, `kindLabel`, `isScheduledInTerms` e `hourGroup` são abstratos (linhas 67 a 73) |
-| `abstract class Requirement` (`model/support/Requirement.java:6`) | "esta regra está cumprida?": `isSatisfiedBy`, `missingFor` e `describe` |
-| `abstract class RequirementGroup` (`model/support/RequirementGroup.java:7`) | método-gabarito `describe()` (linha 17) que usa o `connector()` abstrato ("E" ou "OU") |
-| `StudyPriority implements Comparator` (`service/support/StudyPriority.java:9`) | a ordem em que as cadeiras pendentes são sugeridas |
-| `CurriculumSeeder implements ApplicationRunner` (`config/CurriculumSeeder.java:37`) | a carga dos dados na subida |
+- `abstract class CurricularComponent` (`model/CurricularComponent.java:36`): abstrai "quanto desta cadeira o aluno cumpriu". `completedHours`, `kindLabel`, `isScheduledInTerms` e `hourGroup` são abstratos (linhas 67 a 73).
+- `abstract class Requirement` (`model/support/Requirement.java:6`): abstrai "esta regra está cumprida?", com `isSatisfiedBy`, `missingFor` e `describe`.
+- `abstract class RequirementGroup` (`model/support/RequirementGroup.java:7`): o método-gabarito `describe()` (linha 17) usa o `connector()` abstrato ("E" ou "OU").
+- `StudyPriority implements Comparator` (`service/support/StudyPriority.java:9`): a ordem em que as cadeiras pendentes são sugeridas.
+- `CurriculumSeeder implements ApplicationRunner` (`config/CurriculumSeeder.java:37`): a carga dos dados na subida.
 
 ### e) Pelo menos 3 chamadas polimórficas
 
-| Chamada | Onde | O que muda conforme a subclasse |
-|---|---|---|
-| `getComponent().completedHours(transcript)` | `service/ProgressService.java:35`, `model/CurricularComponent.java:76` | disciplina: tudo ou nada; atividade: as horas informadas |
-| `getComponent().isScheduledInTerms()` | `service/StudyPlanService.java:53` | a disciplina entra num semestre; complementares e extensão ficam "ao longo do curso" |
-| `component.kindLabel()` | `dto/ComponentView.java:26` | "Disciplina" ou o tipo da atividade ("Trabalho de Conclusão de Curso"…) |
-| `component.hourGroup(nature)` | `model/CurriculumComponent.java:61` | em qual grupo de horas a cadeira conta |
-| `prerequisite().isSatisfiedBy(transcript)` | `model/CurriculumComponent.java:78`, `service/CurriculumService.java:132`, `service/support/TermPlanner.java:47` | uma cadeira, todas (E) ou uma das alternativas (OU) |
-| `prerequisite().missingFor(transcript)` | `service/AvailabilityService.java:26` | o que falta, conforme a regra |
+- `getComponent().completedHours(transcript)`, em `service/ProgressService.java:35` e `model/CurricularComponent.java:76`: na disciplina é tudo ou nada; na atividade, as horas informadas.
+- `getComponent().isScheduledInTerms()`, em `service/StudyPlanService.java:53`: a disciplina entra num semestre; complementares e extensão ficam "ao longo do curso".
+- `component.kindLabel()`, em `dto/ComponentView.java:26`: "Disciplina" ou o tipo da atividade ("Trabalho de Conclusão de Curso"…).
+- `component.hourGroup(nature)`, em `model/CurriculumComponent.java:61`: em qual grupo de horas a cadeira conta.
+- `prerequisite().isSatisfiedBy(transcript)`, em `model/CurriculumComponent.java:78`, `service/CurriculumService.java:132` e `service/support/TermPlanner.java:47`: uma cadeira, todas (E) ou uma das alternativas (OU).
+- `prerequisite().missingFor(transcript)`, em `service/AvailabilityService.java:26`: o que falta, conforme a regra.
 
 ### f) Modificadores public, protected e private
 
-- **public**: a interface das classes (`Curriculum.resolve` em `model/Curriculum.java:83`, `Transcript.of`…).
-- **protected**: `code`, `name` e `workloadHours` de `CurricularComponent` (`model/CurricularComponent.java:45-51`), usados pelas subclasses; os construtores protegidos das entidades (`model/Discipline.java:11`); `RequirementGroup.connector()` (`model/support/RequirementGroup.java:14`).
-- **private**: os atributos das entidades (`model/Curriculum.java:28-52`), lidos por getters que o Lombok gera (`@Getter` na classe; coleções têm getter próprio que devolve cópia só de leitura) e os métodos auxiliares dos services (`service/StudyPlanService.java:58`).
+- public: a interface das classes (`Curriculum.resolve` em `model/Curriculum.java:83`, `Transcript.of`…).
+- protected: `code`, `name` e `workloadHours` de `CurricularComponent` (`model/CurricularComponent.java:45-51`), usados pelas subclasses; os construtores protegidos das entidades (`model/Discipline.java:11`); `RequirementGroup.connector()` (`model/support/RequirementGroup.java:14`).
+- private: os atributos das entidades (`model/Curriculum.java:28-52`), lidos por getters que o Lombok gera (`@Getter` na classe; as coleções têm getter próprio que devolve uma cópia só de leitura), e os métodos auxiliares dos services (`service/StudyPlanService.java:58`).
 
 ### g) Atributo e método estáticos (além do main)
 
-- **Atributos**: `Course.DEFAULT_ICON` (`model/Course.java:26`); `StudyPlanService.MAX_TERMS` (`service/StudyPlanService.java:23`).
-- **Métodos** (fábricas): `Requirement.none()`, `allOf()` e `anyOf()` (`model/support/Requirement.java:13-29`), `Transcript.of()` (`model/support/Transcript.java:19`), `Semester.after()` (`service/support/Semester.java:6`), `CoherenceAlerts.of()` (`service/support/CoherenceAlerts.java:20`) e `ComponentNames.of()` (`service/support/ComponentNames.java:12`).
+- Atributos: `Course.DEFAULT_ICON` (`model/Course.java:26`) e `StudyPlanService.MAX_TERMS` (`service/StudyPlanService.java:23`).
+- Métodos (fábricas): `Requirement.none()`, `allOf()` e `anyOf()` (`model/support/Requirement.java:13-29`), `Transcript.of()` (`model/support/Transcript.java:19`), `Semester.after()` (`service/support/Semester.java:6`), `CoherenceAlerts.of()` (`service/support/CoherenceAlerts.java:20`) e `ComponentNames.of()` (`service/support/ComponentNames.java:12`).
 
 ### h) Diagrama de classes
 
@@ -616,13 +607,11 @@ Seção 3: o que é preciso, como executar, roteiro de uso e problemas comuns.
 
 ### Padrões de projeto usados
 
-| Padrão | Onde |
-|---|---|
-| **Composite** | `Requirement`, `RequirementGroup`, `AllOfRequirement` e `AnyOfRequirement` |
-| **Template Method** | `RequirementGroup.describe()` chama o `connector()` das subclasses |
-| **Strategy** | `StudyPriority` (um `Comparator`) define a ordem das sugestões |
-| **Factory Method** | `Requirement.allOf`, `anyOf` e `none`, `Transcript.of`, `ComponentView.of` |
-| **Value Object** | `Transcript` (imutável), `PlanOptions`, `HourLimits` |
+- Composite: `Requirement`, `RequirementGroup`, `AllOfRequirement` e `AnyOfRequirement`.
+- Template Method: `RequirementGroup.describe()` chama o `connector()` das subclasses.
+- Strategy: `StudyPriority` (um `Comparator`) define a ordem das sugestões.
+- Factory Method: `Requirement.allOf`, `anyOf` e `none`, `Transcript.of` e `ComponentView.of`.
+- Value Object: `Transcript` (imutável), `PlanOptions` e `HourLimits`.
 
 ## 7. Fontes dos dados
 

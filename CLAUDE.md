@@ -30,7 +30,7 @@ docker compose up -d db api web-dev                  # front com hot reload
 - **Dados reais apenas:** o seed só tem o que veio das fontes públicas (hoje, a UFC); nada de dados fictícios no site.
 - **Nomes em inglês** no código; textos da interface em português.
 - **Enums gravados como número fixo** (como o `enum` do Rails): campo `int value` com `@EnumeratedValue` no enum e `@Enumerated(EnumType.ORDINAL)` na entidade; coluna `SMALLINT` com CHECK e comentário na migration dizendo o que cada número significa. Discriminador de herança também numérico (`INTEGER`).
-- **Sem comentários no Java**: o código precisa se explicar pelos nomes (o professor avalia um projeto enxuto).
+- **Sem comentários no código**: o código precisa se explicar pelos nomes (o professor avalia um projeto enxuto). Só têm comentários os CSVs do seed, as rotas dos controllers e as migrations.
 - **Configuração por variáveis de ambiente**, documentadas no `.env.example` e validadas na subida (`PlannerProperties`).
 - **Migrations**: uma por model (`V1__create_institution` … `V7__create_track`); nunca editar uma que já foi commitada, crie a próxima (`V8__...`).
 - Commits em português, no formato `tipo(escopo): descrição`.
