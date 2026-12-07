@@ -19,7 +19,6 @@ public enum AdministrativeCategory {
 		this.pluralLabel = pluralLabel;
 	}
 
-	public int getValue() { return value; }
 	public String getLabel() { return label; }
 	public String getPluralLabel() { return pluralLabel; }
 }

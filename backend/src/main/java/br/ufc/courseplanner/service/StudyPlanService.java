@@ -44,7 +44,7 @@ public class StudyPlanService {
 				unplanned(planner.remaining(), transcript), planner.missingElectiveHours());
 	}
 
-	private static List<CurriculumComponent> scheduledInTerms(Curriculum curriculum, Transcript transcript,
+	static List<CurriculumComponent> scheduledInTerms(Curriculum curriculum, Transcript transcript,
 			StudyPriority priority) {
 		return curriculum.pendingFor(transcript).stream()
 				.filter(item -> item.getComponent().isScheduledInTerms())

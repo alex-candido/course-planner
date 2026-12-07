@@ -448,6 +448,7 @@ classDiagram
     added
     maxHoursWithAdded
     +hours(max)$ PlanOptions
+    +within(HourLimits) PlanOptions
     +isDeferred(code, term) bool
     +addedTerm(code) OptionalInt
     +without(adjustment) PlanOptions
@@ -466,6 +467,25 @@ classDiagram
     <<record>>
     +of(Curriculum)$ ComponentNames
     +namesOf(codes) List~String~
+  }
+  class Semester {
+    <<record>>
+    year
+    half
+    +after(today)$ Semester
+    +labelOf(term) String
+  }
+  class PlanChange {
+    <<record>>
+    kind
+    code
+    term
+    raw
+    +parseAll(kind, values)$ Stream~PlanChange~
+  }
+  class CoherenceAlerts {
+    <<final>>
+    +of(Curriculum, Transcript)$ List~CoherenceAlert~
   }
   class Text {
     <<final>>
@@ -492,7 +512,10 @@ classDiagram
   CurriculumService --> ProgressService : associação
   CurriculumService --> AvailabilityService : associação
   CurriculumService --> StudyPlanService : associação
-  CurriculumService ..> ComponentNames : dependência
+  CurriculumService ..> CoherenceAlerts : dependência
+  CurriculumService ..> Semester : dependência
+  CurriculumService ..> PlanChange : dependência
+  CoherenceAlerts ..> ComponentNames : dependência
   CurriculumService ..> StudyPriority : dependência
   StudyPlanService ..> TermPlanner : dependência (cria)
   StudyPlanService ..> StudyPriority : dependência
@@ -560,7 +583,7 @@ O progresso, o plano e a disponibilidade tratam qualquer cadeira como `Curricula
 |---|---|
 | **Composição** | `Institution ◆ Campus ◆ Course ◆ Curriculum ◆ CurriculumComponent` e `Curriculum ◆ Track`, com `@OneToMany(cascade = ALL, orphanRemoval = true)` em `model/Institution.java:43`, `model/Campus.java:40`, `model/Course.java:53` e `model/Curriculum.java:46` e `:49`; `RequirementGroup` compõe as regras filhas |
 | **Agregação** | `Track` agrupa cadeiras que existem sem ela (`model/Track.java:32`, `@ManyToMany`); os pré-requisitos de `CurriculumComponent` (`model/CurriculumComponent.java:41`) |
-| **Associação simples** | `CurriculumComponent → CurricularComponent` (`model/CurriculumComponent.java:30`); `CurriculumService → ProgressService`, `AvailabilityService` e `StudyPlanService` (`service/CurriculumService.java:39-41`); `TermPlanner → PlanOptions` (`service/support/TermPlanner.java:13`) |
+| **Associação simples** | `CurriculumComponent → CurricularComponent` (`model/CurriculumComponent.java:30`); `CurriculumService → ProgressService`, `AvailabilityService` e `StudyPlanService` (`service/CurriculumService.java:44-46`); `TermPlanner → PlanOptions` (`service/support/TermPlanner.java:13`) |
 | **Dependência** | `CurricularComponent.completedHours(Transcript)` e `Requirement.isSatisfiedBy(Transcript)` recebem o histórico sem guardá-lo; `StudyPlanService` cria o `TermPlanner` (`service/StudyPlanService.java:31`) |
 
 ### d) 2 classes abstratas ou interfaces
@@ -571,7 +594,7 @@ O progresso, o plano e a disponibilidade tratam qualquer cadeira como `Curricula
 | `abstract class Requirement` (`model/support/Requirement.java:6`) | "esta regra está cumprida?": `isSatisfiedBy`, `missingFor` e `describe` |
 | `abstract class RequirementGroup` (`model/support/RequirementGroup.java:5`) | método-gabarito `describe()` (linha 15) que usa o `connector()` abstrato ("E" ou "OU") |
 | `StudyPriority implements Comparator` (`service/support/StudyPriority.java:9`) | a ordem em que as cadeiras pendentes são sugeridas |
-| `CurriculumSeeder implements ApplicationRunner` (`config/CurriculumSeeder.java:34`) | a carga dos dados na subida |
+| `CurriculumSeeder implements ApplicationRunner` (`config/CurriculumSeeder.java:35`) | a carga dos dados na subida |
 
 ### e) Pelo menos 3 chamadas polimórficas
 
@@ -588,12 +611,12 @@ O progresso, o plano e a disponibilidade tratam qualquer cadeira como `Curricula
 
 - **public**: a interface das classes (`Curriculum.resolve` em `model/Curriculum.java:81`, `Transcript.of`…).
 - **protected**: `code`, `name` e `workloadHours` de `CurricularComponent` (`model/CurricularComponent.java:45-51`), usados pelas subclasses; os construtores protegidos das entidades (`model/Discipline.java:11`); `RequirementGroup.connector()` (`model/support/RequirementGroup.java:12`).
-- **private**: os atributos das entidades (`model/Curriculum.java:26-50`) e os métodos auxiliares dos services (`service/StudyPlanService.java:47`).
+- **private**: os atributos das entidades (`model/Curriculum.java:26-50`) e os métodos auxiliares dos services (`service/StudyPlanService.java:55`).
 
 ### g) Atributo e método estáticos (além do main)
 
 - **Atributos**: `CurricularComponent.HOURS_PER_CREDIT` (`model/CurricularComponent.java:38`), usado em `credits()` (linha 98); `Course.DEFAULT_ICON` (`model/Course.java:24`); `StudyPlanService.MAX_TERMS` (`service/StudyPlanService.java:23`).
-- **Métodos** (fábricas): `Requirement.none()`, `allOf()` e `anyOf()` (`model/support/Requirement.java:13-24`), `Transcript.of()` (`model/support/Transcript.java:17`), `PlanOptions.hours()` (`service/support/PlanOptions.java:22`) e `ComponentNames.of()` (`service/support/ComponentNames.java:12`).
+- **Métodos** (fábricas): `Requirement.none()`, `allOf()` e `anyOf()` (`model/support/Requirement.java:13-24`), `Transcript.of()` (`model/support/Transcript.java:17`), `PlanOptions.hours()` (`service/support/PlanOptions.java:24`), `Semester.after()` (`service/support/Semester.java:6`), `CoherenceAlerts.of()` (`service/support/CoherenceAlerts.java:20`) e `ComponentNames.of()` (`service/support/ComponentNames.java:12`).
 
 ### h) Diagrama de classes
 

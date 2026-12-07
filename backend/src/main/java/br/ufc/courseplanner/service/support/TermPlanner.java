@@ -59,13 +59,15 @@ public class TermPlanner {
 	}
 
 	private boolean addedHere(CurriculumComponent item) {
-		var added = options.addedTerm(item.getComponent().getCode());
-		return added.isPresent() && added.getAsInt() == term;
+		return addedTerm(item) == term;
 	}
 
 	private boolean addedLater(CurriculumComponent item) {
-		var added = options.addedTerm(item.getComponent().getCode());
-		return added.isPresent() && added.getAsInt() > term;
+		return addedTerm(item) > term;
+	}
+
+	private int addedTerm(CurriculumComponent item) {
+		return options.addedTerm(item.getComponent().getCode()).orElse(0);
 	}
 
 	private boolean fits(CurriculumComponent item, int load, int count) {

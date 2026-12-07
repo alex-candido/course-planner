@@ -11,6 +11,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 import br.ufc.courseplanner.config.support.CsvFile;
+import br.ufc.courseplanner.config.support.CsvFile.Row;
 import br.ufc.courseplanner.model.Activity;
 import br.ufc.courseplanner.model.ActivityType;
 import br.ufc.courseplanner.model.Campus;
@@ -50,10 +51,7 @@ public class CurriculumSeeder implements ApplicationRunner {
 	@Override
 	@Transactional
 	public void run(ApplicationArguments args) {
-		if (!properties.seed().enabled()) {
-			return;
-		}
-		if (courses.count() > 0) {
+		if (!properties.seed().enabled() || courses.count() > 0) {
 			return;
 		}
 		Map<String, Institution> institutionsBySlug = seedInstitutions();
@@ -77,7 +75,7 @@ public class CurriculumSeeder implements ApplicationRunner {
 		Map<String, Institution> bySlug = new HashMap<>();
 		for (var row : CsvFile.read("seed/institutions.csv")) {
 			bySlug.put(row.get("slug"), new Institution(row.get("slug"), row.get("acronym"), row.get("name"),
-					AdministrativeCategory.valueOf(row.get("category")), AcademicOrganization.valueOf(row.get("organization")),
+					row.option(AdministrativeCategory.class, "category"), row.option(AcademicOrganization.class, "organization"),
 					row.get("city"), row.get("state")));
 		}
 		return bySlug;
@@ -87,7 +85,7 @@ public class CurriculumSeeder implements ApplicationRunner {
 		Map<String, Campus> byKey = new HashMap<>();
 		for (var row : CsvFile.read("seed/campuses.csv")) {
 			var institution = required(institutionsBySlug, row.get("institution_slug"), "campuses.csv: instituição");
-			byKey.put(key(row.get("institution_slug"), row.get("slug")),
+			byKey.put(institutionKey(row, "slug"),
 					institution.addCampus(row.get("slug"), row.get("name"), row.get("city"), row.get("state"),
 							row.get("country")));
 		}
@@ -99,35 +97,34 @@ public class CurriculumSeeder implements ApplicationRunner {
 		for (var row : CsvFile.read("seed/components.csv")) {
 			var institution = required(institutionsBySlug, row.get("institution_slug"), "components.csv: instituição");
 			String code = row.get("code");
-			int hours = Integer.parseInt(row.get("workload_hours"));
+			int hours = row.number("workload_hours");
 			CurricularComponent component = switch (row.get("kind")) {
 				case "DISCIPLINE" -> new Discipline(code, row.get("name"), hours);
-				case "ACTIVITY" -> new Activity(code, row.get("name"), hours, ActivityType.valueOf(row.get("activity_type")));
+				case "ACTIVITY" -> new Activity(code, row.get("name"), hours, row.option(ActivityType.class, "activity_type"));
 				default -> throw new IllegalStateException("components.csv: kind desconhecido em " + code);
 			};
-			catalog.put(key(row.get("institution_slug"), code), institution.addComponent(component));
+			catalog.put(institutionKey(row, "code"), institution.addComponent(component));
 		}
 		return catalog;
 	}
 
 	private void seedEquivalences(Map<String, CurricularComponent> catalog) {
 		for (var row : CsvFile.read("seed/equivalences.csv")) {
-			var component = required(catalog, key(row.get("institution_slug"), row.get("component_code")),
+			var component = required(catalog, institutionKey(row, "component_code"),
 					"equivalences.csv: cadeira");
-			component.addEquivalence(Integer.parseInt(row.get("alternative")), row.get("code"));
+			component.addEquivalence(row.number("alternative"), row.get("code"));
 		}
 	}
 
 	private Map<String, Course> seedCourses(Map<String, Campus> campuses) {
 		Map<String, Course> byKey = new HashMap<>();
 		for (var row : CsvFile.read("seed/courses.csv")) {
-			String campusKey = key(row.get("institution_slug"), row.get("campus_slug"));
+			String campusKey = institutionKey(row, "campus_slug");
 			var campus = required(campuses, campusKey, "courses.csv: campus");
-			String color = row.get("color");
 			byKey.put(key(campusKey, row.get("slug")),
-					campus.addCourse(row.get("slug"), row.get("name"), row.get("icon"), color.isEmpty() ? null : color,
-							Degree.valueOf(row.get("degree")), Modality.valueOf(row.get("modality")),
-							Shift.valueOf(row.get("shift"))));
+					campus.addCourse(row.get("slug"), row.get("name"), row.get("icon"), row.textOrNull("color"),
+							row.option(Degree.class, "degree"), row.option(Modality.class, "modality"),
+							row.option(Shift.class, "shift")));
 		}
 		return byKey;
 	}
@@ -137,15 +134,15 @@ public class CurriculumSeeder implements ApplicationRunner {
 		for (var row : CsvFile.read("seed/curricula.csv")) {
 			Course course = required(coursesByKey, courseKey(row), "curricula.csv: curso");
 			var limits = new Curriculum.HourLimits(
-					Integer.parseInt(row.get("total_min_hours")),
-					Integer.parseInt(row.get("mandatory_hours")),
-					Integer.parseInt(row.get("elective_min_hours")),
-					Integer.parseInt(row.get("activity_hours")),
-					Integer.parseInt(row.get("min_hours_per_term")),
-					Integer.parseInt(row.get("max_hours_per_term")));
+					row.number("total_min_hours"),
+					row.number("mandatory_hours"),
+					row.number("elective_min_hours"),
+					row.number("activity_hours"),
+					row.number("min_hours_per_term"),
+					row.number("max_hours_per_term"));
 			Curriculum curriculum = course.addCurriculum(row.get("code"), limits,
-					Integer.parseInt(row.get("min_semesters")), Integer.parseInt(row.get("max_semesters")),
-					Integer.parseInt(row.get("standard_semesters")));
+					row.number("min_semesters"), row.number("max_semesters"),
+					row.number("standard_semesters"));
 			if (Boolean.parseBoolean(row.get("current"))) {
 				curriculum.markAsCurrent();
 			}
@@ -160,11 +157,10 @@ public class CurriculumSeeder implements ApplicationRunner {
 		for (var row : CsvFile.read("seed/curriculum-components.csv")) {
 			String curriculumKey = curriculumKey(row);
 			Curriculum curriculum = required(curricula, curriculumKey, "curriculum-components.csv: estrutura");
-			var component = required(catalog, key(row.get("institution_slug"), row.get("component_code")),
+			var component = required(catalog, institutionKey(row, "component_code"),
 					"curriculum-components.csv: cadeira");
-			String term = row.get("suggested_term");
-			var item = curriculum.include(component, Nature.valueOf(row.get("nature")),
-					term.isEmpty() ? null : Integer.valueOf(term));
+			var item = curriculum.include(component, row.option(Nature.class, "nature"),
+					row.numberOrNull("suggested_term"));
 			items.put(key(curriculumKey, component.getCode()), item);
 		}
 		return items;
@@ -174,7 +170,7 @@ public class CurriculumSeeder implements ApplicationRunner {
 		for (var row : CsvFile.read("seed/prerequisites.csv")) {
 			var item = required(items, key(curriculumKey(row), row.get("component_code")),
 					"prerequisites.csv: cadeira da estrutura");
-			item.addPrerequisite(required(catalog, key(row.get("institution_slug"), row.get("prerequisite_code")),
+			item.addPrerequisite(required(catalog, institutionKey(row, "prerequisite_code"),
 					"prerequisites.csv: pré-requisito"));
 		}
 	}
@@ -189,11 +185,15 @@ public class CurriculumSeeder implements ApplicationRunner {
 		}
 	}
 
-	private static String courseKey(Map<String, String> row) {
+	private static String institutionKey(Row row, String column) {
+		return key(row.get("institution_slug"), row.get(column));
+	}
+
+	private static String courseKey(Row row) {
 		return key(row.get("institution_slug"), row.get("campus_slug"), row.get("course_slug"));
 	}
 
-	private static String curriculumKey(Map<String, String> row) {
+	private static String curriculumKey(Row row) {
 		return key(courseKey(row), row.get("curriculum_code"));
 	}
 

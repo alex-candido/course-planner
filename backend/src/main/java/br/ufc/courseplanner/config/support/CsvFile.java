@@ -16,13 +16,13 @@ public final class CsvFile {
 	private CsvFile() {
 	}
 
-	public static List<Map<String, String>> read(String path) {
+	public static List<Row> read(String path) {
 		List<String> lines = lines(path);
 		if (lines.isEmpty()) {
 			return List.of();
 		}
 		String[] header = lines.getFirst().split(SEPARATOR, -1);
-		List<Map<String, String>> rows = new ArrayList<>();
+		List<Row> rows = new ArrayList<>();
 		for (int i = 1; i < lines.size(); i++) {
 			String[] values = lines.get(i).split(SEPARATOR, -1);
 			if (values.length != header.length) {
@@ -33,9 +33,31 @@ public final class CsvFile {
 			for (int column = 0; column < header.length; column++) {
 				row.put(header[column].trim(), values[column].trim());
 			}
-			rows.add(row);
+			rows.add(new Row(row));
 		}
 		return rows;
+	}
+
+	public record Row(Map<String, String> values) {
+		public String get(String column) {
+			return values.get(column);
+		}
+
+		public String textOrNull(String column) {
+			return get(column).isEmpty() ? null : get(column);
+		}
+
+		public int number(String column) {
+			return Integer.parseInt(get(column));
+		}
+
+		public Integer numberOrNull(String column) {
+			return get(column).isEmpty() ? null : number(column);
+		}
+
+		public <E extends Enum<E>> E option(Class<E> type, String column) {
+			return Enum.valueOf(type, get(column));
+		}
 	}
 
 	private static List<String> lines(String path) {

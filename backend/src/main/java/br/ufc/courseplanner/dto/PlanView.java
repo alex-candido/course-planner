@@ -2,13 +2,30 @@ package br.ufc.courseplanner.dto;
 
 import java.util.List;
 
+import br.ufc.courseplanner.model.Activity;
+import br.ufc.courseplanner.model.CurriculumComponent;
+import br.ufc.courseplanner.model.support.Transcript;
 import io.swagger.v3.oas.annotations.media.Schema;
 
-public record PlanView(ProgressReport progress, @Schema(nullable = true) String track, int maxHoursPerTerm,
+public record PlanView(
+		ProgressReport progress,
+		@Schema(nullable = true) String track,
+		int maxHoursPerTerm,
 		@Schema(nullable = true) Integer maxComponentsPerTerm,
-		List<String> deferred, List<String> added, int minHoursPerTerm, int maxHoursAllowed, List<PlanTerm> terms,
-		List<ComponentView> alongTheWay, List<ComponentView> unplanned, int missingElectiveHours,
-		List<ComponentView> available, List<ComponentView> blocked, List<Completed> completed, List<Adjustment> adjustments, @Schema(nullable = true) String graduation) {
+		List<String> deferred,
+		List<String> added,
+		int minHoursPerTerm,
+		int maxHoursAllowed,
+		List<PlanTerm> terms,
+		List<ComponentView> alongTheWay,
+		List<ComponentView> unplanned,
+		int missingElectiveHours,
+		List<ComponentView> available,
+		List<ComponentView> blocked,
+		List<Completed> completed,
+		List<Adjustment> adjustments,
+		@Schema(nullable = true) String graduation) {
+
 	public record PlanTerm(int number, String label, int hours, List<ComponentView> components, List<String> addable) {
 	}
 
@@ -18,5 +35,13 @@ public record PlanView(ProgressReport progress, @Schema(nullable = true) String 
 
 	public record Completed(String code, String name, int workloadHours, int completedHours, String kind,
 			String nature, boolean mandatory, @Schema(nullable = true) Integer suggestedTerm, boolean byEquivalence) {
+
+		public static Completed of(CurriculumComponent item, Transcript transcript, List<String> informed) {
+			var c = item.getComponent();
+			boolean byEquivalence = !(c instanceof Activity) && !informed.contains(c.getCode());
+			return new Completed(c.getCode(), c.getName(), c.getWorkloadHours(), c.completedHours(transcript),
+					c.kindLabel(), item.getNature().getLabel(), item.isMandatory(), item.getSuggestedTerm(),
+					byEquivalence);
+		}
 	}
 }

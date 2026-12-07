@@ -21,6 +21,5 @@ public enum ActivityType {
 
 	public boolean isScheduledInTerms() { return scheduledInTerms; }
 
-	public int getValue() { return value; }
 	public String getLabel() { return label; }
 }

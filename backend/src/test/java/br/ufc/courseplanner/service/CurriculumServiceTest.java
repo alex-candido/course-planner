@@ -25,7 +25,7 @@ class CurriculumServiceTest {
 
 	@Test
 	void shouldDescribeTheCurriculumWithPrerequisitesAndTracks() {
-		var detail = service.detail(sample.curriculum);
+		var detail = CurriculumDetail.of(sample.curriculum);
 
 		assertThat(detail.slug()).isEqualTo("exemplo-sede-curso-exemplo-2024-1");
 		assertThat(detail.components()).filteredOn(c -> c.code().equals("B2")).singleElement().satisfies(b2 -> {

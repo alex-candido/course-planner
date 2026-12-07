@@ -3,6 +3,8 @@ package br.ufc.courseplanner.service.support;
 import java.util.OptionalInt;
 import java.util.Set;
 
+import br.ufc.courseplanner.model.Curriculum.HourLimits;
+
 public record PlanOptions(int maxHoursPerTerm, Integer maxComponentsPerTerm, Set<String> deferred, Set<String> added,
 		int maxHoursWithAdded) {
 	public PlanOptions {
@@ -21,6 +23,13 @@ public record PlanOptions(int maxHoursPerTerm, Integer maxComponentsPerTerm, Set
 
 	public static PlanOptions hours(int maxHoursPerTerm) {
 		return new PlanOptions(maxHoursPerTerm, null, Set.of());
+	}
+
+	public PlanOptions within(HourLimits limits) {
+		int hours = maxHoursPerTerm <= 0 ? limits.maxHoursPerTerm()
+				: Math.clamp(maxHoursPerTerm, limits.minHoursPerTerm(), limits.maxHoursPerTerm());
+		Integer components = maxComponentsPerTerm == null || maxComponentsPerTerm < 1 ? null : maxComponentsPerTerm;
+		return new PlanOptions(hours, components, deferred, added, limits.maxHoursPerTerm());
 	}
 
 	public boolean isDeferred(String code, int term) {
