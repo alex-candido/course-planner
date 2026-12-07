@@ -4,7 +4,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-// O que o aluno informou, na URL: done=CODIGO (repetido) e h.CODIGO=horas das atividades.
 public final class StudentParams {
 	private StudentParams() {
 	}
