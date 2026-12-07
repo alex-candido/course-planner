@@ -8,7 +8,4 @@ public record PlanResult(
 		List<ComponentView> alongTheWay,
 		List<ComponentView> unplanned,
 		int missingElectiveHours) {
-	public boolean isComplete() {
-		return unplanned.isEmpty() && missingElectiveHours == 0;
-	}
 }

@@ -61,13 +61,13 @@ public class CurriculumService {
 		return curricula.findByPublicSlug(slug).map(c -> plan(c, done, hours, track, options));
 	}
 
-	TranscriptCheck check(Curriculum curriculum, List<String> done, Map<String, Integer> hours) {
+	private TranscriptCheck check(Curriculum curriculum, List<String> done, Map<String, Integer> hours) {
 		var informed = Transcript.of(new HashSet<>(done), hours);
 		var report = progress.calculate(curriculum, curriculum.resolve(informed), Optional.empty());
 		return new TranscriptCheck(report, CoherenceAlerts.of(curriculum, informed));
 	}
 
-	PlanView plan(Curriculum curriculum, List<String> done, Map<String, Integer> hours, String trackSlug,
+	private PlanView plan(Curriculum curriculum, List<String> done, Map<String, Integer> hours, String trackSlug,
 			PlanOptions requested) {
 		var track = Optional.ofNullable(trackSlug).flatMap(curriculum::findTrack);
 		var limits = curriculum.getLimits();

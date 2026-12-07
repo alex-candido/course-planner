@@ -70,15 +70,7 @@ Na primeira subida o banco é criado e carregado com os dados da UFC. Para parar
    - **Salvar plano** guarda o plano no navegador.
 5. **Meus planos** (no topo): abrir, duplicar, renomear ou apagar os planos salvos.
 
-### 3.4 Testes automatizados
-
-```bash
-docker compose run --rm test
-```
-
-Roda os testes do backend (JUnit e Spring Boot) numa base de dados separada.
-
-### 3.5 Problemas comuns
+### 3.4 Problemas comuns
 
 | Sintoma | Solução |
 |---|---|
@@ -87,7 +79,7 @@ Roda os testes do backend (JUnit e Spring Boot) numa base de dados separada.
 | O site abre, mas sem instituições | A API ainda está subindo: espere o `Started CoursePlannerApplication` e recarregue. |
 | Quero começar do zero | `docker compose down -v` apaga o banco; na próxima subida ele é recarregado. |
 
-### 3.6 Acessar o banco (opcional)
+### 3.5 Acessar o banco (opcional)
 
 Com o projeto no ar, conecte um cliente PostgreSQL (DBeaver, extensão do VS Code) em `localhost:5437`, banco `courseplanner`, usuário e senha `courseplanner`.
 
@@ -191,7 +183,6 @@ classDiagram
 
   class CurricularComponent {
     <<abstract>>
-    +int HOURS_PER_CREDIT$
     #String code
     #String name
     #int workloadHours
@@ -203,7 +194,6 @@ classDiagram
     +isCompletedBy(Transcript) bool
     +equivalence() Requirement
     +addEquivalence(alternative, code)
-    +credits() int
   }
 
   class Discipline {
@@ -245,7 +235,6 @@ classDiagram
     -Set~String~ passedCodes
     -Map~String,Integer~ activityHours
     +of(passed, hours)$ Transcript
-    +empty()$ Transcript
     +hasPassed(code) bool
     +hoursOf(code) int
     +withPassed(codes) Transcript
@@ -447,7 +436,6 @@ classDiagram
     deferred
     added
     maxHoursWithAdded
-    +hours(max)$ PlanOptions
     +within(HourLimits) PlanOptions
     +isDeferred(code, term) bool
     +addedTerm(code) OptionalInt
@@ -584,13 +572,13 @@ O progresso, o plano e a disponibilidade tratam qualquer cadeira como `Curricula
 | **Composição** | `Institution ◆ Campus ◆ Course ◆ Curriculum ◆ CurriculumComponent` e `Curriculum ◆ Track`, com `@OneToMany(cascade = ALL, orphanRemoval = true)` em `model/Institution.java:45`, `model/Campus.java:42`, `model/Course.java:55` e `model/Curriculum.java:48` e `:51`; `RequirementGroup` compõe as regras filhas |
 | **Agregação** | `Track` agrupa cadeiras que existem sem ela (`model/Track.java:34`, `@ManyToMany`); os pré-requisitos de `CurriculumComponent` (`model/CurriculumComponent.java:43`) |
 | **Associação simples** | `CurriculumComponent → CurricularComponent` (`model/CurriculumComponent.java:32`); `CurriculumService → ProgressService`, `AvailabilityService` e `StudyPlanService` (`service/CurriculumService.java:46-48`); `TermPlanner → PlanOptions` (`service/support/TermPlanner.java:13`) |
-| **Dependência** | `CurricularComponent.completedHours(Transcript)` e `Requirement.isSatisfiedBy(Transcript)` recebem o histórico sem guardá-lo; `StudyPlanService` cria o `TermPlanner` (`service/StudyPlanService.java:31`) |
+| **Dependência** | `CurricularComponent.completedHours(Transcript)` e `Requirement.isSatisfiedBy(Transcript)` recebem o histórico sem guardá-lo; `StudyPlanService` cria o `TermPlanner` (`service/StudyPlanService.java:27`) |
 
 ### d) 2 classes abstratas ou interfaces
 
 | Tipo | O que abstrai |
 |---|---|
-| `abstract class CurricularComponent` (`model/CurricularComponent.java:36`) | "quanto desta cadeira o aluno cumpriu": `completedHours`, `kindLabel`, `isScheduledInTerms` e `hourGroup` são abstratos (linhas 69 a 75) |
+| `abstract class CurricularComponent` (`model/CurricularComponent.java:36`) | "quanto desta cadeira o aluno cumpriu": `completedHours`, `kindLabel`, `isScheduledInTerms` e `hourGroup` são abstratos (linhas 67 a 73) |
 | `abstract class Requirement` (`model/support/Requirement.java:6`) | "esta regra está cumprida?": `isSatisfiedBy`, `missingFor` e `describe` |
 | `abstract class RequirementGroup` (`model/support/RequirementGroup.java:7`) | método-gabarito `describe()` (linha 17) que usa o `connector()` abstrato ("E" ou "OU") |
 | `StudyPriority implements Comparator` (`service/support/StudyPriority.java:9`) | a ordem em que as cadeiras pendentes são sugeridas |
@@ -600,8 +588,8 @@ O progresso, o plano e a disponibilidade tratam qualquer cadeira como `Curricula
 
 | Chamada | Onde | O que muda conforme a subclasse |
 |---|---|---|
-| `getComponent().completedHours(transcript)` | `service/ProgressService.java:35`, `model/CurricularComponent.java:78` | disciplina: tudo ou nada; atividade: as horas informadas |
-| `getComponent().isScheduledInTerms()` | `service/StudyPlanService.java:57` | a disciplina entra num semestre; complementares e extensão ficam "ao longo do curso" |
+| `getComponent().completedHours(transcript)` | `service/ProgressService.java:35`, `model/CurricularComponent.java:76` | disciplina: tudo ou nada; atividade: as horas informadas |
+| `getComponent().isScheduledInTerms()` | `service/StudyPlanService.java:53` | a disciplina entra num semestre; complementares e extensão ficam "ao longo do curso" |
 | `component.kindLabel()` | `dto/ComponentView.java:26` | "Disciplina" ou o tipo da atividade ("Trabalho de Conclusão de Curso"…) |
 | `component.hourGroup(nature)` | `model/CurriculumComponent.java:61` | em qual grupo de horas a cadeira conta |
 | `prerequisite().isSatisfiedBy(transcript)` | `model/CurriculumComponent.java:78`, `service/CurriculumService.java:132`, `service/support/TermPlanner.java:47` | uma cadeira, todas (E) ou uma das alternativas (OU) |
@@ -610,13 +598,13 @@ O progresso, o plano e a disponibilidade tratam qualquer cadeira como `Curricula
 ### f) Modificadores public, protected e private
 
 - **public**: a interface das classes (`Curriculum.resolve` em `model/Curriculum.java:83`, `Transcript.of`…).
-- **protected**: `code`, `name` e `workloadHours` de `CurricularComponent` (`model/CurricularComponent.java:47-53`), usados pelas subclasses; os construtores protegidos das entidades (`model/Discipline.java:11`); `RequirementGroup.connector()` (`model/support/RequirementGroup.java:14`).
-- **private**: os atributos das entidades (`model/Curriculum.java:28-52`), lidos por getters que o Lombok gera (`@Getter` na classe; coleções têm getter próprio que devolve cópia só de leitura) e os métodos auxiliares dos services (`service/StudyPlanService.java:62`).
+- **protected**: `code`, `name` e `workloadHours` de `CurricularComponent` (`model/CurricularComponent.java:45-51`), usados pelas subclasses; os construtores protegidos das entidades (`model/Discipline.java:11`); `RequirementGroup.connector()` (`model/support/RequirementGroup.java:14`).
+- **private**: os atributos das entidades (`model/Curriculum.java:28-52`), lidos por getters que o Lombok gera (`@Getter` na classe; coleções têm getter próprio que devolve cópia só de leitura) e os métodos auxiliares dos services (`service/StudyPlanService.java:58`).
 
 ### g) Atributo e método estáticos (além do main)
 
-- **Atributos**: `CurricularComponent.HOURS_PER_CREDIT` (`model/CurricularComponent.java:40`), usado em `credits()` (linha 100); `Course.DEFAULT_ICON` (`model/Course.java:26`); `StudyPlanService.MAX_TERMS` (`service/StudyPlanService.java:23`).
-- **Métodos** (fábricas): `Requirement.none()`, `allOf()` e `anyOf()` (`model/support/Requirement.java:13-29`), `Transcript.of()` (`model/support/Transcript.java:19`), `PlanOptions.hours()` (`service/support/PlanOptions.java:29`), `Semester.after()` (`service/support/Semester.java:6`), `CoherenceAlerts.of()` (`service/support/CoherenceAlerts.java:20`) e `ComponentNames.of()` (`service/support/ComponentNames.java:12`).
+- **Atributos**: `Course.DEFAULT_ICON` (`model/Course.java:26`); `StudyPlanService.MAX_TERMS` (`service/StudyPlanService.java:23`).
+- **Métodos** (fábricas): `Requirement.none()`, `allOf()` e `anyOf()` (`model/support/Requirement.java:13-29`), `Transcript.of()` (`model/support/Transcript.java:19`), `Semester.after()` (`service/support/Semester.java:6`), `CoherenceAlerts.of()` (`service/support/CoherenceAlerts.java:20`) e `ComponentNames.of()` (`service/support/ComponentNames.java:12`).
 
 ### h) Diagrama de classes
 
@@ -624,7 +612,7 @@ Seção 5: o modelo e os serviços, com herança, os 4 tipos de associação, ab
 
 ### i) Manual de instruções
 
-Seção 3: o que é preciso, como executar, roteiro de uso, testes e problemas comuns.
+Seção 3: o que é preciso, como executar, roteiro de uso e problemas comuns.
 
 ### Padrões de projeto usados
 

@@ -18,16 +18,8 @@ public record PlanOptions(
 		maxHoursWithAdded = Math.max(maxHoursWithAdded, maxHoursPerTerm);
 	}
 
-	public PlanOptions(int maxHoursPerTerm, Integer maxComponentsPerTerm, Set<String> deferred) {
-		this(maxHoursPerTerm, maxComponentsPerTerm, deferred, Set.of(), maxHoursPerTerm);
-	}
-
 	public PlanOptions(int maxHoursPerTerm, Integer maxComponentsPerTerm, Set<String> deferred, Set<String> added) {
 		this(maxHoursPerTerm, maxComponentsPerTerm, deferred, added, maxHoursPerTerm);
-	}
-
-	public static PlanOptions hours(int maxHoursPerTerm) {
-		return new PlanOptions(maxHoursPerTerm, null, Set.of());
 	}
 
 	public PlanOptions within(HourLimits limits) {

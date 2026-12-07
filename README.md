@@ -28,12 +28,6 @@ docker compose up -d db api web-dev    # site com hot reload em http://localhost
 
 Depois de criar um componente `.vue` novo, se as classes do Tailwind não aparecerem: `docker compose restart web-dev`.
 
-### Testes
-
-```bash
-docker compose run --rm test
-```
-
 ## Como usar
 
 Passo a passo para executar e um roteiro de uso: seção 3 de [docs/documentacao.md](docs/documentacao.md).

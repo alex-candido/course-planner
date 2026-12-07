@@ -8,8 +8,4 @@ public record ProgressReport(
 		ProgressBar total,
 		List<ProgressBar> groups,
 		@Schema(nullable = true) TrackProgress track) {
-
-	public boolean isGraduated() {
-		return groups.stream().allMatch(ProgressBar::isComplete);
-	}
 }

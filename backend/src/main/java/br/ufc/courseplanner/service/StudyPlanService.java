@@ -22,10 +22,6 @@ import br.ufc.courseplanner.service.support.TermPlanner;
 public class StudyPlanService {
 	static final int MAX_TERMS = 20;
 
-	public PlanResult plan(Curriculum curriculum, Transcript transcript, Optional<Track> track, int maxHoursPerTerm) {
-		return plan(curriculum, transcript, track, PlanOptions.hours(maxHoursPerTerm));
-	}
-
 	public PlanResult plan(Curriculum curriculum, Transcript transcript, Optional<Track> track, PlanOptions options) {
 		var priority = new StudyPriority(track);
 		var planner = new TermPlanner(

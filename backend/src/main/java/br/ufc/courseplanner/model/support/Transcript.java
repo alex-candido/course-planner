@@ -20,10 +20,6 @@ public final class Transcript {
 		return new Transcript(passedCodes, activityHours);
 	}
 
-	public static Transcript empty() {
-		return new Transcript(Set.of(), Map.of());
-	}
-
 	public Transcript withPassed(Collection<String> codes) {
 		var passed = new HashSet<>(passedCodes);
 		passed.addAll(codes);

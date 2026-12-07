@@ -268,13 +268,11 @@ export interface components {
             doneHours: number;
             /** Format: int32 */
             requiredHours: number;
-            complete: boolean;
         };
         ProgressReport: {
             total: components["schemas"]["ProgressBar"];
             groups: components["schemas"]["ProgressBar"][];
             track: components["schemas"]["TrackProgress"] | null;
-            graduated: boolean;
         };
         TrackProgress: {
             slug: string;

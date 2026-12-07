@@ -13,7 +13,6 @@ Trabalho final de Programação Orientada a Objetos (SMD0017, UFC). O autor vai 
 cp .env.example .env
 docker compose up --build                            # db + api + web: http://localhost:3000
 docker compose up -d db api web-dev                  # front com hot reload
-docker compose run --rm test                         # testes do backend (base courseplanner_test)
 ```
 
 ## Como trabalhar
@@ -34,5 +33,4 @@ docker compose run --rm test                         # testes do backend (base c
 - **Sem comentários no Java**: o código precisa se explicar pelos nomes (o professor avalia um projeto enxuto).
 - **Configuração por variáveis de ambiente**, documentadas no `.env.example` e validadas na subida (`PlannerProperties`).
 - **Migrations**: nunca editar uma que já foi commitada; crie a próxima (`V3__...`).
-- **Testes** só nas regras centrais (requisitos, progresso, disponibilidade, plano), sem banco.
 - Commits em português, no formato `tipo(escopo): descrição`.

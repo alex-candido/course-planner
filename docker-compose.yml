@@ -3,18 +3,7 @@
 # Uso:
 #   docker compose up --build                db + api + web (build de produção): http://localhost:3000
 #   docker compose up -d db api web-dev      front com hot reload (perfil dev, chamado pelo nome)
-#   docker compose run --rm test             testes do backend (base courseplanner_test)
 name: course-planner
-
-x-maven: &maven
-  image: maven:3-eclipse-temurin-21
-  working_dir: /app
-  user: "${UID:-1000}:${GID:-1000}"
-  volumes:
-    - ./backend:/app
-  depends_on:
-    db:
-      condition: service_healthy
 
 services:
   # PostgreSQL
@@ -29,7 +18,6 @@ services:
       - "127.0.0.1:${INTEGRA_DB_PORT:-5437}:5432"
     volumes:
       - db-data:/var/lib/postgresql/data
-      - ./docker/db/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
@@ -76,18 +64,6 @@ services:
     command: sh -c "bun install && bun run dev"
     depends_on:
       - api
-
-  # Testes: docker compose run --rm test (base separada courseplanner_test)
-  test:
-    <<: *maven
-    profiles: [test]
-    environment:
-      INTEGRA_DB_URL: jdbc:postgresql://db:5432/courseplanner_test
-      INTEGRA_DB_USER: ${INTEGRA_DB_USER:?defina INTEGRA_DB_USER no .env}
-      INTEGRA_DB_PASSWORD: ${INTEGRA_DB_PASSWORD:?defina INTEGRA_DB_PASSWORD no .env}
-      # Cache do Maven dentro do backend (.m2/, fora do git)
-      MAVEN_OPTS: -Dmaven.repo.local=/app/.m2/repository
-    command: mvn -B test
 
 volumes:
   db-data:

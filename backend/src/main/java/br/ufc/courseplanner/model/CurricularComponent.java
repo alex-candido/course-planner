@@ -37,8 +37,6 @@ public abstract class CurricularComponent extends BaseEntity {
 	public static final String DISCIPLINE = "0";
 	public static final String ACTIVITY = "1";
 
-	public static final int HOURS_PER_CREDIT = 16;
-
 	@ManyToOne(fetch = FetchType.LAZY, optional = false)
 	@JoinColumn(name = "institution_id", nullable = false, updatable = false)
 	private Institution institution;
@@ -94,10 +92,6 @@ public abstract class CurricularComponent extends BaseEntity {
 
 	void belongTo(Institution institution) {
 		this.institution = institution;
-	}
-
-	public int credits() {
-		return workloadHours / HOURS_PER_CREDIT;
 	}
 
 	public Set<Equivalence> getEquivalences() { return Collections.unmodifiableSet(equivalences); }
