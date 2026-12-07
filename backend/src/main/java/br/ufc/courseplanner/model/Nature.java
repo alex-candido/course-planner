@@ -1,7 +1,11 @@
 package br.ufc.courseplanner.model;
 
 import jakarta.persistence.EnumeratedValue;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 
+@Getter
+@RequiredArgsConstructor
 public enum Nature {
 	MANDATORY(0, "Obrigatória"),
 	ELECTIVE(1, "Optativa");
@@ -10,10 +14,4 @@ public enum Nature {
 	private final int value;
 	private final String label;
 
-	Nature(int value, String label) {
-		this.value = value;
-		this.label = label;
-	}
-
-	public String getLabel() { return label; }
 }

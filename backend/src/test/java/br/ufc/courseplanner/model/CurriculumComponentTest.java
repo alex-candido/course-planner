@@ -14,10 +14,8 @@ class CurriculumComponentTest {
 	static final Curriculum.HourLimits LIMITS = new Curriculum.HourLimits(3600, 2400, 512, 688, 128, 448);
 
 	static Curriculum curriculum(String courseSlug) {
-		return Institutions.sample("ufc", "UFC", "Universidade Federal do Ceará")
-				.addCampus("fortaleza", "Fortaleza", "Fortaleza")
-				.addCourse(courseSlug, courseSlug, null, null)
-				.addCurriculum("2024.1", LIMITS);
+		var ufc = Institutions.sample("ufc", "UFC", "Universidade Federal do Ceará");
+		return Institutions.curriculum(Institutions.course(ufc, "fortaleza", courseSlug, null), LIMITS);
 	}
 
 	static Transcript passed(String... codes) {

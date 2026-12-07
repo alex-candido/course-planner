@@ -15,15 +15,13 @@ import br.ufc.courseplanner.dto.InstitutionDetail;
 import br.ufc.courseplanner.dto.InstitutionSummary;
 import br.ufc.courseplanner.model.Institution;
 import br.ufc.courseplanner.repository.InstitutionRepository;
+import lombok.RequiredArgsConstructor;
 
 @Service
 @Transactional(readOnly = true)
+@RequiredArgsConstructor
 public class CatalogService {
 	private final InstitutionRepository institutions;
-
-	public CatalogService(InstitutionRepository institutions) {
-		this.institutions = institutions;
-	}
 
 	public List<InstitutionSummary> search(String q, String category, String uf) {
 		String query = blankToNull(q), cat = blankToNull(category), state = blankToNull(uf);

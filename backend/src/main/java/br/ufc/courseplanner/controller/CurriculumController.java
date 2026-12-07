@@ -18,15 +18,13 @@ import br.ufc.courseplanner.dto.PlanView;
 import br.ufc.courseplanner.dto.TranscriptCheck;
 import br.ufc.courseplanner.service.CurriculumService;
 import br.ufc.courseplanner.service.support.PlanOptions;
+import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/api/curricula/{slug}")
+@RequiredArgsConstructor
 public class CurriculumController {
 	private final CurriculumService curricula;
-
-	public CurriculumController(CurriculumService curricula) {
-		this.curricula = curricula;
-	}
 
 	// GET /api/curricula/ufc-pici-engenharia-de-computacao-2024-1
 	@GetMapping

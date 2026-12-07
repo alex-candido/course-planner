@@ -36,24 +36,17 @@ import br.ufc.courseplanner.service.support.PlanChange.Kind;
 import br.ufc.courseplanner.service.support.PlanOptions;
 import br.ufc.courseplanner.service.support.Semester;
 import br.ufc.courseplanner.service.support.StudyPriority;
+import lombok.RequiredArgsConstructor;
 
 @Service
 @Transactional(readOnly = true)
+@RequiredArgsConstructor
 public class CurriculumService {
 	private final CurriculumRepository curricula;
 	private final ProgressService progress;
 	private final AvailabilityService availability;
 	private final StudyPlanService studyPlan;
 	private final Clock clock;
-
-	public CurriculumService(CurriculumRepository curricula, ProgressService progress,
-			AvailabilityService availability, StudyPlanService studyPlan, Clock clock) {
-		this.curricula = curricula;
-		this.progress = progress;
-		this.availability = availability;
-		this.studyPlan = studyPlan;
-		this.clock = clock;
-	}
 
 	public Optional<CurriculumDetail> detail(String slug) {
 		return curricula.findByPublicSlug(slug).map(CurriculumDetail::of);

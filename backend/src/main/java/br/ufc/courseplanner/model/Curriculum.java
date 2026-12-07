@@ -17,9 +17,11 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import lombok.Getter;
 
 @Entity
 @Table(name = "curriculum")
+@Getter
 public class Curriculum extends BaseEntity {
 	@ManyToOne(fetch = FetchType.LAZY, optional = false)
 	@JoinColumn(name = "course_id", nullable = false, updatable = false)
@@ -99,13 +101,6 @@ public class Curriculum extends BaseEntity {
 		return course.getPublicSlug() + "-" + code.replace('.', '-');
 	}
 
-	public Course getCourse() { return course; }
-	public String getCode() { return code; }
-	public boolean isCurrent() { return current; }
-	public HourLimits getLimits() { return limits; }
-	public int getMinSemesters() { return minSemesters; }
-	public int getMaxSemesters() { return maxSemesters; }
-	public int getStandardSemesters() { return standardSemesters; }
 	public List<CurriculumComponent> getComponents() { return Collections.unmodifiableList(components); }
 	public List<Track> getTracks() { return Collections.unmodifiableList(tracks); }
 

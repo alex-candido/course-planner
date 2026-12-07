@@ -4,7 +4,9 @@ import java.util.Collection;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
+import lombok.Getter;
 
+@Getter
 public final class Transcript {
 	private final Set<String> passedCodes;
 	private final Map<String, Integer> activityHours;
@@ -35,7 +37,4 @@ public final class Transcript {
 	public int hoursOf(String code) {
 		return activityHours.getOrDefault(code, 0);
 	}
-
-	public Set<String> getPassedCodes() { return passedCodes; }
-	public Map<String, Integer> getActivityHours() { return activityHours; }
 }

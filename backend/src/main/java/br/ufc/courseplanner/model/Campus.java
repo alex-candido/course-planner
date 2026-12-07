@@ -14,9 +14,11 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
+import lombok.Getter;
 
 @Entity
 @Table(name = "campus")
+@Getter
 public class Campus extends BaseEntity {
 	@ManyToOne(fetch = FetchType.LAZY, optional = false)
 	@JoinColumn(name = "institution_id", nullable = false, updatable = false)
@@ -53,10 +55,6 @@ public class Campus extends BaseEntity {
 		this.country = country;
 	}
 
-	public Course addCourse(String slug, String name, String icon, String color) {
-		return addCourse(slug, name, icon, color, Degree.BACHELOR, Modality.IN_PERSON, Shift.FULL_TIME);
-	}
-
 	public Course addCourse(String slug, String name, String icon, String color, Degree degree, Modality modality,
 			Shift shift) {
 		var course = new Course(this, slug, name, icon, color, degree, modality, shift);
@@ -64,11 +62,5 @@ public class Campus extends BaseEntity {
 		return course;
 	}
 
-	public Institution getInstitution() { return institution; }
-	public String getSlug() { return slug; }
-	public String getName() { return name; }
-	public String getCity() { return city; }
-	public String getState() { return state; }
-	public String getCountry() { return country; }
 	public List<Course> getCourses() { return Collections.unmodifiableList(courses); }
 }

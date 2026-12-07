@@ -1,7 +1,11 @@
 package br.ufc.courseplanner.model;
 
 import jakarta.persistence.EnumeratedValue;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 
+@Getter
+@RequiredArgsConstructor
 public enum AcademicOrganization {
 	UNIVERSITY(0, "Universidade"),
 	FEDERAL_INSTITUTE(1, "Instituto Federal"),
@@ -12,10 +16,4 @@ public enum AcademicOrganization {
 	private final int value;
 	private final String label;
 
-	AcademicOrganization(int value, String label) {
-		this.value = value;
-		this.label = label;
-	}
-
-	public String getLabel() { return label; }
 }

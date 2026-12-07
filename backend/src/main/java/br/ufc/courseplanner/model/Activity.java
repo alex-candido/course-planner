@@ -7,9 +7,11 @@ import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import lombok.Getter;
 
 @Entity
 @DiscriminatorValue(CurricularComponent.ACTIVITY)
+@Getter
 public class Activity extends CurricularComponent {
 	@Enumerated(EnumType.ORDINAL)
 	@Column(name = "activity_type")
@@ -42,6 +44,4 @@ public class Activity extends CurricularComponent {
 	public String kindLabel() {
 		return type.getLabel();
 	}
-
-	public ActivityType getType() { return type; }
 }

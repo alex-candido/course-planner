@@ -13,15 +13,13 @@ import org.springframework.web.server.ResponseStatusException;
 import br.ufc.courseplanner.dto.InstitutionDetail;
 import br.ufc.courseplanner.dto.InstitutionSummary;
 import br.ufc.courseplanner.service.CatalogService;
+import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/api/institutions")
+@RequiredArgsConstructor
 public class InstitutionController {
 	private final CatalogService catalog;
-
-	public InstitutionController(CatalogService catalog) {
-		this.catalog = catalog;
-	}
 
 	// GET /api/institutions?q=ufc&category=federal&uf=CE
 	@GetMapping

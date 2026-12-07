@@ -30,8 +30,10 @@ import br.ufc.courseplanner.model.Shift;
 import br.ufc.courseplanner.repository.CourseRepository;
 import br.ufc.courseplanner.repository.CurricularComponentRepository;
 import br.ufc.courseplanner.repository.InstitutionRepository;
+import lombok.RequiredArgsConstructor;
 
 @Component
+@RequiredArgsConstructor
 public class CurriculumSeeder implements ApplicationRunner {
 	private static final Logger log = LoggerFactory.getLogger(CurriculumSeeder.class);
 
@@ -39,14 +41,6 @@ public class CurriculumSeeder implements ApplicationRunner {
 	private final InstitutionRepository institutions;
 	private final CourseRepository courses;
 	private final CurricularComponentRepository components;
-
-	public CurriculumSeeder(PlannerProperties properties, InstitutionRepository institutions,
-			CourseRepository courses, CurricularComponentRepository components) {
-		this.properties = properties;
-		this.institutions = institutions;
-		this.courses = courses;
-		this.components = components;
-	}
 
 	@Override
 	@Transactional

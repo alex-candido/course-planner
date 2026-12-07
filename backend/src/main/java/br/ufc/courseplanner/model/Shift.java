@@ -1,7 +1,11 @@
 package br.ufc.courseplanner.model;
 
 import jakarta.persistence.EnumeratedValue;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 
+@Getter
+@RequiredArgsConstructor
 public enum Shift {
 	MORNING(0, "Matutino"),
 	AFTERNOON(1, "Vespertino"),
@@ -12,10 +16,4 @@ public enum Shift {
 	private final int value;
 	private final String label;
 
-	Shift(int value, String label) {
-		this.value = value;
-		this.label = label;
-	}
-
-	public String getLabel() { return label; }
 }

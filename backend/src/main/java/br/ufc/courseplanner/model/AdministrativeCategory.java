@@ -1,7 +1,11 @@
 package br.ufc.courseplanner.model;
 
 import jakarta.persistence.EnumeratedValue;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 
+@Getter
+@RequiredArgsConstructor
 public enum AdministrativeCategory {
 	FEDERAL(0, "Federal", "Federais"),
 	STATE(1, "Estadual", "Estaduais"),
@@ -13,12 +17,4 @@ public enum AdministrativeCategory {
 	private final String label;
 	private final String pluralLabel;
 
-	AdministrativeCategory(int value, String label, String pluralLabel) {
-		this.value = value;
-		this.label = label;
-		this.pluralLabel = pluralLabel;
-	}
-
-	public String getLabel() { return label; }
-	public String getPluralLabel() { return pluralLabel; }
 }

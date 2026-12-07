@@ -17,9 +17,11 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
+import lombok.Getter;
 
 @Entity
 @Table(name = "course")
+@Getter
 public class Course extends BaseEntity {
 	public static final String DEFAULT_ICON = "graduation-cap";
 
@@ -64,13 +66,9 @@ public class Course extends BaseEntity {
 		this.name = name;
 		this.icon = icon == null || icon.isBlank() ? DEFAULT_ICON : icon;
 		this.color = color;
-		this.degree = degree == null ? Degree.BACHELOR : degree;
-		this.modality = modality == null ? Modality.IN_PERSON : modality;
-		this.shift = shift == null ? Shift.FULL_TIME : shift;
-	}
-
-	public Curriculum addCurriculum(String code, Curriculum.HourLimits limits) {
-		return addCurriculum(code, limits, 10, 15, 10);
+		this.degree = degree;
+		this.modality = modality;
+		this.shift = shift;
 	}
 
 	public Curriculum addCurriculum(String code, Curriculum.HourLimits limits, int minSemesters, int maxSemesters,
@@ -88,14 +86,6 @@ public class Course extends BaseEntity {
 		return getInstitution().getSlug() + "-" + campus.getSlug() + "-" + slug;
 	}
 
-	public Campus getCampus() { return campus; }
 	public Institution getInstitution() { return campus.getInstitution(); }
-	public String getSlug() { return slug; }
-	public String getName() { return name; }
-	public String getIcon() { return icon; }
-	public String getColor() { return color; }
-	public Degree getDegree() { return degree; }
-	public Modality getModality() { return modality; }
-	public Shift getShift() { return shift; }
 	public List<Curriculum> getCurricula() { return Collections.unmodifiableList(curricula); }
 }

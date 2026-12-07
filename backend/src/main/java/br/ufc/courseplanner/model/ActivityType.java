@@ -1,7 +1,11 @@
 package br.ufc.courseplanner.model;
 
 import jakarta.persistence.EnumeratedValue;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 
+@Getter
+@RequiredArgsConstructor
 public enum ActivityType {
 	FINAL_PROJECT(0, "Trabalho de Conclusão de Curso", true),
 	INTERNSHIP(1, "Estágio", true),
@@ -13,13 +17,4 @@ public enum ActivityType {
 	private final String label;
 	private final boolean scheduledInTerms;
 
-	ActivityType(int value, String label, boolean scheduledInTerms) {
-		this.value = value;
-		this.label = label;
-		this.scheduledInTerms = scheduledInTerms;
-	}
-
-	public boolean isScheduledInTerms() { return scheduledInTerms; }
-
-	public String getLabel() { return label; }
 }

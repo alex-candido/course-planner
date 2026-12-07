@@ -9,10 +9,9 @@ import br.ufc.courseplanner.support.Institutions;
 class PublicSlugTest {
 	@Test
 	void shouldJoinInstitutionCampusAndCourseIntoTheCourseSlug() {
-		var course = Institutions.sample("ufc", "UFC", "Universidade Federal do Ceará")
-				.addCampus("pici", "Campus do Pici", "Fortaleza")
-				.addCourse("engenharia-de-computacao", "Engenharia de Computação", null, null);
-		var curriculum = course.addCurriculum("2024.1", new Curriculum.HourLimits(3600, 2400, 512, 688, 128, 448));
+		var ufc = Institutions.sample("ufc", "UFC", "Universidade Federal do Ceará");
+		var course = Institutions.course(ufc, "pici", "engenharia-de-computacao", null);
+		var curriculum = Institutions.curriculum(course, new Curriculum.HourLimits(3600, 2400, 512, 688, 128, 448));
 
 		assertThat(course.getPublicSlug()).isEqualTo("ufc-pici-engenharia-de-computacao");
 		assertThat(curriculum.getPublicSlug()).isEqualTo("ufc-pici-engenharia-de-computacao-2024-1");

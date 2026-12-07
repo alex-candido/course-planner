@@ -1,7 +1,11 @@
 package br.ufc.courseplanner.model;
 
 import jakarta.persistence.EnumeratedValue;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 
+@Getter
+@RequiredArgsConstructor
 public enum Modality {
 	IN_PERSON(0, "Presencial"),
 	DISTANCE(1, "A distância"),
@@ -11,10 +15,4 @@ public enum Modality {
 	private final int value;
 	private final String label;
 
-	Modality(int value, String label) {
-		this.value = value;
-		this.label = label;
-	}
-
-	public String getLabel() { return label; }
 }

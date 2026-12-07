@@ -1,7 +1,11 @@
 package br.ufc.courseplanner.model;
 
 import jakarta.persistence.EnumeratedValue;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 
+@Getter
+@RequiredArgsConstructor
 public enum Degree {
 	BACHELOR(0, "Bacharelado"),
 	LICENTIATE(1, "Licenciatura"),
@@ -11,10 +15,4 @@ public enum Degree {
 	private final int value;
 	private final String label;
 
-	Degree(int value, String label) {
-		this.value = value;
-		this.label = label;
-	}
-
-	public String getLabel() { return label; }
 }

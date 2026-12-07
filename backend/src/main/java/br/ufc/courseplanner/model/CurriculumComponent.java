@@ -19,9 +19,11 @@ import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
+import lombok.Getter;
 
 @Entity
 @Table(name = "curriculum_component")
+@Getter
 public class CurriculumComponent extends BaseEntity {
 	@ManyToOne(fetch = FetchType.LAZY, optional = false)
 	@JoinColumn(name = "curriculum_id", nullable = false, updatable = false)
@@ -76,9 +78,5 @@ public class CurriculumComponent extends BaseEntity {
 		return !component.isCompletedBy(transcript) && prerequisite().isSatisfiedBy(transcript);
 	}
 
-	public Curriculum getCurriculum() { return curriculum; }
-	public CurricularComponent getComponent() { return component; }
-	public Nature getNature() { return nature; }
-	public Integer getSuggestedTerm() { return suggestedTerm; }
 	public Set<CurricularComponent> getPrerequisites() { return Collections.unmodifiableSet(prerequisites); }
 }

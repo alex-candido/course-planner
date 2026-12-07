@@ -26,11 +26,13 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
+import lombok.Getter;
 
 @Entity
 @Table(name = "curricular_component")
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 @DiscriminatorColumn(name = "kind", discriminatorType = DiscriminatorType.INTEGER)
+@Getter
 public abstract class CurricularComponent extends BaseEntity {
 	public static final String DISCIPLINE = "0";
 	public static final String ACTIVITY = "1";
@@ -98,9 +100,5 @@ public abstract class CurricularComponent extends BaseEntity {
 		return workloadHours / HOURS_PER_CREDIT;
 	}
 
-	public Institution getInstitution() { return institution; }
-	public String getCode() { return code; }
-	public String getName() { return name; }
-	public int getWorkloadHours() { return workloadHours; }
 	public Set<Equivalence> getEquivalences() { return Collections.unmodifiableSet(equivalences); }
 }

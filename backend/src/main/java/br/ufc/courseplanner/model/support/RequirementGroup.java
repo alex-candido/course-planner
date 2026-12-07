@@ -1,7 +1,9 @@
 package br.ufc.courseplanner.model.support;
 
 import java.util.List;
+import lombok.Getter;
 
+@Getter
 public abstract class RequirementGroup extends Requirement {
 	private final List<Requirement> children;
 
@@ -19,9 +21,5 @@ public abstract class RequirementGroup extends Requirement {
 	private String describeChild(Requirement child) {
 		boolean needsParentheses = child instanceof RequirementGroup group && !group.connector().equals(connector());
 		return needsParentheses ? "(" + child.describe() + ")" : child.describe();
-	}
-
-	public List<Requirement> getChildren() {
-		return children;
 	}
 }

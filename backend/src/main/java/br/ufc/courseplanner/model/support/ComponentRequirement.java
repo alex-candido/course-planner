@@ -1,13 +1,13 @@
 package br.ufc.courseplanner.model.support;
 
 import java.util.List;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 
+@Getter
+@RequiredArgsConstructor
 public class ComponentRequirement extends Requirement {
 	private final String code;
-
-	public ComponentRequirement(String code) {
-		this.code = code;
-	}
 
 	@Override
 	public boolean isSatisfiedBy(Transcript transcript) {
@@ -23,6 +23,4 @@ public class ComponentRequirement extends Requirement {
 	public String describe() {
 		return code;
 	}
-
-	public String getCode() { return code; }
 }

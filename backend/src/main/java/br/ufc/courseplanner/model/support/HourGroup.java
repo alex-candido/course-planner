@@ -1,5 +1,10 @@
 package br.ufc.courseplanner.model.support;
 
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+
+@Getter
+@RequiredArgsConstructor
 public enum HourGroup {
 	MANDATORY("Obrigatórias"),
 	ELECTIVE("Optativas"),
@@ -7,9 +12,4 @@ public enum HourGroup {
 
 	private final String label;
 
-	HourGroup(String label) {
-		this.label = label;
-	}
-
-	public String getLabel() { return label; }
 }

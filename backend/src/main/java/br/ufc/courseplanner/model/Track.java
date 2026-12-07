@@ -13,9 +13,11 @@ import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import lombok.Getter;
 
 @Entity
 @Table(name = "track")
+@Getter
 public class Track extends BaseEntity {
 	@ManyToOne(fetch = FetchType.LAZY, optional = false)
 	@JoinColumn(name = "curriculum_id", nullable = false, updatable = false)
@@ -53,9 +55,5 @@ public class Track extends BaseEntity {
 		return components.contains(component);
 	}
 
-	public Curriculum getCurriculum() { return curriculum; }
-	public String getSlug() { return slug; }
-	public String getName() { return name; }
-	public String getDescription() { return description; }
 	public Set<CurricularComponent> getComponents() { return Collections.unmodifiableSet(components); }
 }

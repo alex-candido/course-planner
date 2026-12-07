@@ -13,9 +13,11 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
+import lombok.Getter;
 
 @Entity
 @Table(name = "institution")
+@Getter
 public class Institution extends BaseEntity {
 	@Column(nullable = false, unique = true)
 	private String slug;
@@ -58,10 +60,6 @@ public class Institution extends BaseEntity {
 		this.state = state;
 	}
 
-	public Campus addCampus(String slug, String name, String city) {
-		return addCampus(slug, name, city, "CE", "BR");
-	}
-
 	public Campus addCampus(String slug, String name, String city, String state, String country) {
 		var campus = new Campus(this, slug, name, city, state, country);
 		campuses.add(campus);
@@ -73,12 +71,5 @@ public class Institution extends BaseEntity {
 		return component;
 	}
 
-	public String getSlug() { return slug; }
-	public String getAcronym() { return acronym; }
-	public String getName() { return name; }
-	public AdministrativeCategory getCategory() { return category; }
-	public AcademicOrganization getOrganization() { return organization; }
-	public String getCity() { return city; }
-	public String getState() { return state; }
 	public List<Campus> getCampuses() { return Collections.unmodifiableList(campuses); }
 }
