@@ -5,7 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import org.junit.jupiter.api.Test;
 
 import br.ufc.courseplanner.model.Curriculum;
-import br.ufc.courseplanner.model.Institution;
+import br.ufc.courseplanner.support.Institutions;
 import br.ufc.courseplanner.model.support.Transcript;
 
 class CurriculumPageTest {
@@ -24,7 +24,7 @@ class CurriculumPageTest {
 	}
 
 	private static CurriculumPage pageFor(Curriculum.HourLimits limits) {
-		var curriculum = new Institution("exemplo", "EX", "Universidade Exemplo")
+		var curriculum = Institutions.sample("exemplo", "EX", "Universidade Exemplo")
 				.addCampus("sede", "Sede", "Cidade")
 				.addCourse("curso", "Curso", "cpu", null)
 				.addCurriculum("2024.1", limits);

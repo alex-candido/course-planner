@@ -20,6 +20,7 @@ import br.ufc.courseplanner.model.Curriculum;
 import br.ufc.courseplanner.model.CurriculumComponent;
 import br.ufc.courseplanner.model.Discipline;
 import br.ufc.courseplanner.model.Institution;
+import br.ufc.courseplanner.support.Institutions;
 import br.ufc.courseplanner.model.Nature;
 
 @DataJpaTest
@@ -35,7 +36,7 @@ class CurriculumRepositoryTest {
 
 	// a instituição é salva antes: o catálogo de cadeiras é dela
 	Institution institution(String slug) {
-		return institutions.save(new Institution(slug, slug.toUpperCase(), "Instituição " + slug));
+		return institutions.save(Institutions.sample(slug, slug.toUpperCase(), "Instituição " + slug));
 	}
 
 	<T extends CurricularComponent> T component(Institution institution, T component) {
@@ -113,8 +114,24 @@ class CurriculumRepositoryTest {
 	}
 
 	@Test
+	void shouldFindCourseAndCurriculumByTheirPublicSlug() {
+		var institution = institution("inst-slug");
+		var course = institution.addCampus("pici", "Campus do Pici", "Fortaleza")
+				.addCourse("engenharia-de-computacao", "Engenharia de Computação", null, null);
+		course.addCurriculum("2024.1", LIMITS).markAsCurrent();
+		institutions.saveAndFlush(institution);
+
+		assertThat(courses.findByPublicSlug("inst-slug-pici-engenharia-de-computacao")).get()
+				.extracting(Course::getName).isEqualTo("Engenharia de Computação");
+		assertThat(curricula.findByPublicSlug("inst-slug-pici-engenharia-de-computacao-2024-1")).get()
+				.extracting(Curriculum::getCode).isEqualTo("2024.1");
+		assertThat(courses.findByPublicSlug("inst-slug-pici-engenharia")).isEmpty();
+		assertThat(curricula.findByPublicSlug("inst-slug-pici-engenharia-de-computacao-2024-2")).isEmpty();
+	}
+
+	@Test
 	void shouldUseTheDefaultIconWhenNoneIsGiven() {
-		var course = new Institution("inst-icone", "II", "Outra").addCampus("sede", "Sede", "Cidade")
+		var course = Institutions.sample("inst-icone", "II", "Outra").addCampus("sede", "Sede", "Cidade")
 				.addCourse("outro-curso", "Direito", null, null);
 
 		assertThat(course.getIcon()).isEqualTo(Course.DEFAULT_ICON);
@@ -122,7 +139,7 @@ class CurriculumRepositoryTest {
 
 	@Test
 	void shouldAllowTheSameCourseSlugInEachCampusButNotTwiceInOne() {
-		var ufc = new Institution("inst-a", "A", "Instituição A");
+		var ufc = Institutions.sample("inst-a", "A", "Instituição A");
 		var fortaleza = ufc.addCampus("fortaleza", "Fortaleza", "Fortaleza");
 		fortaleza.addCourse("medicina", "Medicina", null, null);
 		ufc.addCampus("sobral", "Sobral", "Sobral").addCourse("medicina", "Medicina", null, null);

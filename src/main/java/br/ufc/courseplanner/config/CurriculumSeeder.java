@@ -20,6 +20,8 @@ import br.ufc.courseplanner.model.Curriculum;
 import br.ufc.courseplanner.model.CurriculumComponent;
 import br.ufc.courseplanner.model.Degree;
 import br.ufc.courseplanner.model.Discipline;
+import br.ufc.courseplanner.model.AcademicOrganization;
+import br.ufc.courseplanner.model.AdministrativeCategory;
 import br.ufc.courseplanner.model.Institution;
 import br.ufc.courseplanner.model.Modality;
 import br.ufc.courseplanner.model.Nature;
@@ -52,7 +54,7 @@ public class CurriculumSeeder implements ApplicationRunner {
 			return;
 		}
 		if (courses.count() > 0) {
-			log.info("CurriculumSeeder: banco já tem cursos, nada a fazer");
+			addMissingInstitutions();
 			return;
 		}
 		Map<String, Institution> institutionsBySlug = seedInstitutions();
@@ -72,10 +74,20 @@ public class CurriculumSeeder implements ApplicationRunner {
 				institutionsBySlug.size(), campuses.size(), catalog.size(), coursesByKey.size(), curricula.size());
 	}
 
+	// Banco com cursos de uma versão anterior do seed: só entram as instituições novas da lista (pelo slug).
+	private void addMissingInstitutions() {
+		var missing = seedInstitutions().values().stream()
+				.filter(institution -> institutions.findBySlug(institution.getSlug()).isEmpty()).toList();
+		institutions.saveAll(missing);
+		log.info("CurriculumSeeder: banco já tem cursos; {} instituição(ões) nova(s) incluída(s)", missing.size());
+	}
+
 	private Map<String, Institution> seedInstitutions() {
 		Map<String, Institution> bySlug = new HashMap<>();
 		for (var row : CsvFile.read("seed/institutions.csv")) {
-			bySlug.put(row.get("slug"), new Institution(row.get("slug"), row.get("acronym"), row.get("name")));
+			bySlug.put(row.get("slug"), new Institution(row.get("slug"), row.get("acronym"), row.get("name"),
+					AdministrativeCategory.valueOf(row.get("category")), AcademicOrganization.valueOf(row.get("organization")),
+					row.get("city"), row.get("state")));
 		}
 		return bySlug;
 	}

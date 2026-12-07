@@ -116,6 +116,11 @@ public class Course extends BaseEntity {
 		return curricula.stream().filter(Curriculum::isCurrent).findFirst();
 	}
 
+	// endereço curto e único do curso: instituição, campus e curso (ex.: ufc-pici-engenharia-de-computacao)
+	public String getPublicSlug() {
+		return getInstitution().getSlug() + "-" + campus.getSlug() + "-" + slug;
+	}
+
 	public Campus getCampus() { return campus; }
 	public Institution getInstitution() { return campus.getInstitution(); }
 	public String getSlug() { return slug; }

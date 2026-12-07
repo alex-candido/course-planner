@@ -130,6 +130,11 @@ public class Curriculum extends BaseEntity {
 		this.current = true;
 	}
 
+	// endereço curto e único da estrutura: o do curso e o código (ex.: ufc-pici-engenharia-de-computacao-2024-1)
+	public String getPublicSlug() {
+		return course.getPublicSlug() + "-" + code.replace('.', '-');
+	}
+
 	public Course getCourse() { return course; }
 	public String getCode() { return code; }
 	public boolean isCurrent() { return current; }

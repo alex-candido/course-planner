@@ -8,6 +8,8 @@ import br.ufc.courseplanner.model.support.BaseEntity;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
@@ -16,17 +18,24 @@ import jakarta.persistence.Table;
 //
 // Table name: institution
 //
-//  id       bigint                  not null, primary key, identity
-//  slug     character varying(40)   not null
-//  acronym  character varying(20)   not null
-//  name     character varying(150)  not null
+//  id            bigint                  not null, primary key, identity
+//  slug          character varying(40)   not null
+//  acronym       character varying(20)   not null
+//  name          character varying(150)  not null
+//  category      smallint                not null
+//  organization  smallint                not null
+//  city          character varying(100)  not null
+//  state         character varying(2)    not null
 //
 // Indexes:
 //  institution_pkey: UNIQUE btree (id)
 //  uq_institution_slug: UNIQUE btree (slug)
 //
 // Checks:
+//  ck_institution_category: CHECK ((category = ANY (ARRAY[0, 1, 2, 3])))
+//  ck_institution_organization: CHECK ((organization = ANY (ARRAY[0, 1, 2, 3])))
 //  ck_institution_slug: CHECK (((slug)::text ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text))
+//  ck_institution_state: CHECK (((state)::text ~ '^[A-Z]{2}$'::text))
 //
 // Referenced by:
 //  campus (campus_institution_id_fkey)
@@ -45,6 +54,20 @@ public class Institution extends BaseEntity {
 	@Column(nullable = false)
 	private String name;
 
+	@Enumerated(EnumType.ORDINAL)
+	@Column(nullable = false)
+	private AdministrativeCategory category;
+
+	@Enumerated(EnumType.ORDINAL)
+	@Column(nullable = false)
+	private AcademicOrganization organization;
+
+	@Column(nullable = false)
+	private String city;
+
+	@Column(nullable = false)
+	private String state;
+
 	@OneToMany(mappedBy = "institution", cascade = CascadeType.ALL, orphanRemoval = true)
 	@OrderBy("name")
 	private List<Campus> campuses = new ArrayList<>();
@@ -52,10 +75,15 @@ public class Institution extends BaseEntity {
 	protected Institution() {
 	}
 
-	public Institution(String slug, String acronym, String name) {
+	public Institution(String slug, String acronym, String name, AdministrativeCategory category,
+			AcademicOrganization organization, String city, String state) {
 		this.slug = slug;
 		this.acronym = acronym;
 		this.name = name;
+		this.category = category;
+		this.organization = organization;
+		this.city = city;
+		this.state = state;
 	}
 
 	public Campus addCampus(String slug, String name, String city) {
@@ -77,5 +105,9 @@ public class Institution extends BaseEntity {
 	public String getSlug() { return slug; }
 	public String getAcronym() { return acronym; }
 	public String getName() { return name; }
+	public AdministrativeCategory getCategory() { return category; }
+	public AcademicOrganization getOrganization() { return organization; }
+	public String getCity() { return city; }
+	public String getState() { return state; }
 	public List<Campus> getCampuses() { return Collections.unmodifiableList(campuses); }
 }
