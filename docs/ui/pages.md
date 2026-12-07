@@ -115,14 +115,14 @@ Objetivo: responder "quando me formo e o que curso em cada semestre".
 
 1. **Trilha e etapas:** a trilha terminando em "Plano"; indicador com a etapa ③ ativa.
 2. **Resumo em destaque:** "Faltam X h" com a barra do total e "Formatura prevista: 2030.1 (7 semestres)". Os semestres do plano têm o nome do calendário ("2027.1 · próximo semestre", "2027.2"…), não "1º semestre", para não confundir com o semestre do curso. Se o plano não fecha (bloqueadas ou optativas que não couberam), um aviso explica o que falta.
-3. **Opções do plano:** trilha de interesse (optativas dela primeiro, marcadas com ★) e carga por semestre (horas e/ou cadeiras). Mudar uma opção regera o plano na hora; tudo na URL.
+3. **Opções do plano:** trilha de interesse (optativas dela primeiro, marcadas com ★) e carga por semestre (horas e/ou cadeiras). Mudar uma opção regera o plano na hora; tudo na URL. Os "adiar" em vigor aparecem logo abaixo, um chip por cadeira ("Cálculo I · fora de 2027.1 ✕"), com ✕ para desfazer e "desfazer todas"; continuam valendo quando a trilha ou a carga muda.
 4. **Abas:**
    - **Plano:** um cartão por semestre (horas e cadeiras; trilha com ★). Cada cadeira tem **"adiar"** (sai do semestre e o plano é regerado sem ela naquele período). Atividades que não entram em semestre aparecem em "Ao longo do curso".
    - **Pode cursar agora:** obrigatórias primeiro, depois as da trilha, depois as outras optativas.
    - **Bloqueadas:** cada uma com o **nome** do que falta ("Falta: Cálculo II").
    - **Cursadas:** o que já conta, agrupado como a matriz (obrigatórias por semestre, optativas, atividades com "40 h de 300 h"); a que conta por equivalência vem marcada. Termina em "Editar o que cursei".
    - Em todas as listas, o código da cadeira aparece discreto ao lado do nome.
-5. **Ações:** "Editar o que cursei" (volta à etapa 2 preenchida) e "Salvar plano" (pede um nome, guarda no `localStorage`; vira "Salvo ✓" e aparece em Meus planos).
+5. **Ações:** "Editar o que cursei" (volta à etapa 2 preenchida, levando as opções do plano para elas voltarem junto) e "Salvar plano" (pede um nome, guarda no `localStorage`; vira "Salvo ✓" e aparece em Meus planos).
 
 ## 5. Meus planos (`/plans`) — fechada
 Objetivo: voltar aos planos salvos. Fica toda no navegador (`localStorage`), sem login; a lista é desenhada pelo Alpine (o servidor entrega a página vazia).

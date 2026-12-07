@@ -35,7 +35,7 @@ const activityLabel = computed(() => `${hours(Math.min(group(2)?.doneHours ?? 0,
 // a seção enquanto o aluno marca)
 const firstOpen = terms.value.find(t => !t.complete)?.anchor
 const total = computed(() => check.value?.progress?.total)
-const planTo = computed(() => ({ path: `/curricula/${slug}/plan`, query: student.value }))
+const planTo = computed(() => ({ path: `/curricula/${slug}/plan`, query: route.query }))
 </script>
 
 <template lang="pug">

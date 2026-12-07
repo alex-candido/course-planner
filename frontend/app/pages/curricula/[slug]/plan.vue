@@ -11,14 +11,15 @@ const course = computed(() => detail.value?.course ?? {})
 useSeoMeta({ title: () => `Plano · ${course.value.name} · Integra Universidade` })
 
 const { student } = useStudentState()
-const { options, update, deferTo } = usePlanOptions()
+const { options, update, deferTo, undoTo, undoAllTo } = usePlanOptions()
 const { data: plan } = await useAsyncData(`plan:${slug}`, () => fetchPlan(slug, student.value, options.value), {
   watch: [student, options],
 })
 
 const crumbs = computed(() => detail.value ? courseCrumbs(detail.value) : [])
 const context = computed(() => detail.value ? curriculumContext(detail.value) : '')
-const editTo = computed(() => ({ path: `/curricula/${slug}`, query: student.value }))
+// leva também as opções do plano (trilha, carga, adiar): a etapa 2 as mantém na URL e devolve ao voltar
+const editTo = computed(() => ({ path: `/curricula/${slug}`, query: route.query }))
 // resumo congelado ao salvar (aparece em Meus planos)
 const summary = computed(() => {
   if (!plan.value) return ''
@@ -47,6 +48,7 @@ const summary = computed(() => {
     .plan-body(v-if="plan")
       PlanSummary(:plan="plan")
       PlanOptions(:plan="plan" :tracks="detail?.tracks ?? []" @change="update")
+      PlanDeferred(v-if="plan.deferred?.length" :plan="plan" :undo-to="undoTo" :undo-all-to="undoAllTo")
       PlanTabs(:plan="plan" :defer-to="deferTo" :edit-to="editTo")
 </template>
 

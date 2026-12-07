@@ -12,9 +12,9 @@ export function usePlanOptions() {
     skip: toArray(route.query.skip),
   }))
 
-  /** Mudar uma opção desfaz os "adiar" (eles valem para o plano em que foram feitos). */
+  /** Os "adiar" continuam ao mudar uma opção; o que deixar de valer não muda nada no plano. */
   function update(name: Option, value: string) {
-    router.replace({ query: { ...route.query, [name]: value || undefined, skip: undefined } })
+    router.replace({ query: { ...route.query, [name]: value || undefined } })
   }
 
   /** Link de "adiar": tira a cadeira do semestre N do plano e refaz o plano. */
@@ -22,7 +22,13 @@ export function usePlanOptions() {
     query: { ...route.query, skip: [...toArray(route.query.skip), `${code}-${term}`] },
   })
 
-  return { options, update, deferTo }
+  /** Links para desfazer um "adiar" (CODIGO-N) ou todos. */
+  const undoTo = (skip: string) => ({
+    query: { ...route.query, skip: toArray(route.query.skip).filter(s => s !== skip) },
+  })
+  const undoAllTo = computed(() => ({ query: { ...route.query, skip: undefined } }))
+
+  return { options, update, deferTo, undoTo, undoAllTo }
 }
 
 const str = (v: unknown) => (typeof v === 'string' && v !== '' ? v : undefined)
