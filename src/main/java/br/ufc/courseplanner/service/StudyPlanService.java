@@ -14,6 +14,7 @@ import br.ufc.courseplanner.model.CurriculumComponent;
 import br.ufc.courseplanner.model.Track;
 import br.ufc.courseplanner.model.support.HourGroup;
 import br.ufc.courseplanner.model.support.Transcript;
+import br.ufc.courseplanner.service.support.PlanOptions;
 import br.ufc.courseplanner.service.support.StudyPriority;
 import br.ufc.courseplanner.service.support.TermPlanner;
 
@@ -23,9 +24,13 @@ public class StudyPlanService {
 	static final int MAX_TERMS = 20;
 
 	public PlanResult plan(Curriculum curriculum, Transcript transcript, Optional<Track> track, int maxHoursPerTerm) {
+		return plan(curriculum, transcript, track, PlanOptions.hours(maxHoursPerTerm));
+	}
+
+	public PlanResult plan(Curriculum curriculum, Transcript transcript, Optional<Track> track, PlanOptions options) {
 		var priority = new StudyPriority(track);
 		var planner = new TermPlanner(scheduledInTerms(curriculum, transcript, priority), transcript,
-				maxHoursPerTerm, missingElectiveHours(curriculum, transcript));
+				options, missingElectiveHours(curriculum, transcript));
 
 		var terms = new ArrayList<PlannedTerm>();
 		while (terms.size() < MAX_TERMS) {
@@ -36,7 +41,7 @@ public class StudyPlanService {
 			terms.add(PlannedTerm.of(terms.size() + 1, views(chosen, priority)));
 		}
 
-		return new PlanResult(maxHoursPerTerm, terms, alongTheWay(curriculum, transcript),
+		return new PlanResult(options.maxHoursPerTerm(), terms, alongTheWay(curriculum, transcript),
 				unplanned(planner.remaining(), transcript), planner.missingElectiveHours());
 	}
 

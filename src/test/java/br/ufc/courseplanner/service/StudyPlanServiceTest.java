@@ -4,11 +4,13 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 import org.junit.jupiter.api.Test;
 
 import br.ufc.courseplanner.dto.ComponentView;
 import br.ufc.courseplanner.dto.PlannedTerm;
+import br.ufc.courseplanner.service.support.PlanOptions;
 import br.ufc.courseplanner.support.SampleCurriculum;
 
 class StudyPlanServiceTest {
@@ -60,5 +62,22 @@ class StudyPlanServiceTest {
 		assertThat(plan.terms().getFirst().components()).extracting(ComponentView::code)
 				.containsExactly("T1", "E1", "E2");
 		assertThat(plan.terms()).extracting(PlannedTerm::number).containsExactly(1);
+	}
+
+	@Test
+	void shouldLimitHowManyComponentsEachTermHas() {
+		var plan = service.plan(sample.curriculum, sample.passed(), sample.noTrack(), new PlanOptions(192, 2, Set.of()));
+
+		assertThat(plan.terms()).allMatch(term -> term.components().size() <= 2);
+		assertThat(plan.isComplete()).isTrue();
+	}
+
+	@Test
+	void shouldDeferAComponentOutOfTheTermTheStudentChose() {
+		var plan = service.plan(sample.curriculum, sample.passed(), sample.noTrack(),
+				new PlanOptions(192, null, Set.of("A1-1")));
+
+		assertThat(plan.terms().get(0).components()).extracting(ComponentView::code).doesNotContain("A1");
+		assertThat(plan.terms().get(1).components()).extracting(ComponentView::code).contains("A1");
 	}
 }

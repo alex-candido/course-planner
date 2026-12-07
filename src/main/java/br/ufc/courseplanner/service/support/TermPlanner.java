@@ -10,18 +10,19 @@ import br.ufc.courseplanner.model.support.Transcript;
 
 // Monta o plano um semestre por vez: na ordem de prioridade, entra cada cadeira que cabe nas horas
 // do semestre e cujos pré-requisitos foram cumpridos em semestres anteriores. Optativas só até
-// completar as horas que faltam.
+// completar as horas que faltam. As opções limitam as cadeiras por semestre e tiram as adiadas.
 public class TermPlanner {
 	private final List<CurriculumComponent> pending;
-	private final int maxHoursPerTerm;
+	private final PlanOptions options;
 	private int missingElectiveHours;
+	private int term;
 	private Transcript planned;
 
-	public TermPlanner(List<CurriculumComponent> pending, Transcript transcript, int maxHoursPerTerm,
+	public TermPlanner(List<CurriculumComponent> pending, Transcript transcript, PlanOptions options,
 			int missingElectiveHours) {
 		this.pending = new ArrayList<>(pending);
 		this.planned = transcript;
-		this.maxHoursPerTerm = maxHoursPerTerm;
+		this.options = options;
 		this.missingElectiveHours = missingElectiveHours;
 	}
 
@@ -29,9 +30,10 @@ public class TermPlanner {
 	public List<CurriculumComponent> nextTerm() {
 		var chosen = new ArrayList<CurriculumComponent>();
 		int load = 0;
+		term++;
 		for (Iterator<CurriculumComponent> it = pending.iterator(); it.hasNext();) {
 			var item = it.next();
-			if (!fits(item, load)) {
+			if (!fits(item, load, chosen.size())) {
 				continue;
 			}
 			chosen.add(item);
@@ -45,10 +47,13 @@ public class TermPlanner {
 		return chosen;
 	}
 
-	private boolean fits(CurriculumComponent item, int load) {
+	private boolean fits(CurriculumComponent item, int load, int count) {
 		boolean electiveNotNeeded = !item.isMandatory() && missingElectiveHours <= 0;
+		var limit = options.maxComponentsPerTerm();
 		return !electiveNotNeeded
-				&& load + hours(item) <= maxHoursPerTerm
+				&& load + hours(item) <= options.maxHoursPerTerm()
+				&& (limit == null || count < limit)
+				&& !options.isDeferred(item.getComponent().getCode(), term)
 				&& item.prerequisite().isSatisfiedBy(planned);
 	}
 
