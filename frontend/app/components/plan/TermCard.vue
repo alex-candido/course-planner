@@ -16,7 +16,7 @@ article.integra-plan-term-card
       span.term-card-name
         span.plan-star(v-if="c.inTrack" title="Da sua trilha") ★
         | {{ c.name }}
-      span.term-card-meta {{ kindLabel(c) }} · {{ hours(c.workloadHours) }}
+      span.term-card-meta {{ c.code }} · {{ kindLabel(c) }} · {{ hours(c.workloadHours) }}
       NuxtLink.term-card-defer(:to="deferTo(c.code)" replace title="Tirar deste semestre e refazer o plano") adiar
 </template>
 
