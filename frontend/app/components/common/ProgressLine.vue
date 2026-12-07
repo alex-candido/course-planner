@@ -7,7 +7,7 @@ const width = computed(() => `${percent(props.done, props.required)}%`)
 .integra-common-progress-line
   .progress-line-head
     span.progress-line-label {{ label }}
-    span.progress-line-hours {{ hours(Math.min(done, required)) }} de {{ hours(required) }}
+    span.progress-line-hours {{ hoursOf(done, required) }}
   .progress-line-track
     .progress-line-fill(:style="{ width }")
 </template>

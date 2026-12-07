@@ -2,26 +2,35 @@
 import type { RouteLocationRaw } from 'vue-router'
 import type { CatalogItem, PlanView } from '~/types/integra'
 
-defineProps<{
+const props = defineProps<{
   plan: PlanView
   catalog: Map<string, CatalogItem>
   deferTo: (code: string, term: number) => RouteLocationRaw
   addTo: (code: string, term: number) => RouteLocationRaw
   editTo: RouteLocationRaw
 }>()
-const tab = ref<'plan' | 'available' | 'blocked' | 'completed'>('plan')
+const tabs = computed(() => [
+  { key: 'plan', label: 'Plano' },
+  { key: 'available', label: `Pode cursar agora (${props.plan.available.length})` },
+  { key: 'blocked', label: `Bloqueadas (${props.plan.blocked.length})` },
+  { key: 'completed', label: `Cursadas (${props.plan.completed.length})` },
+])
+const tab = ref('plan')
 </script>
 
 <template lang="pug">
 .integra-plan-tabs
   .tabs-bar(role="tablist")
-    button.tabs-button(type="button" role="tab" :class="{ 'is-active': tab === 'plan' }" @click="tab = 'plan'") Plano
-    button.tabs-button(type="button" role="tab" :class="{ 'is-active': tab === 'available' }" @click="tab = 'available'") Pode cursar agora ({{ plan.available.length }})
-    button.tabs-button(type="button" role="tab" :class="{ 'is-active': tab === 'blocked' }" @click="tab = 'blocked'") Bloqueadas ({{ plan.blocked.length }})
-    button.tabs-button(type="button" role="tab" :class="{ 'is-active': tab === 'completed' }" @click="tab = 'completed'") Cursadas ({{ plan.completed.length }})
+    button.tabs-button(
+      v-for="t in tabs" :key="t.key" type="button" role="tab"
+      :class="{ 'is-active': tab === t.key }" @click="tab = t.key") {{ t.label }}
   section(v-if="tab === 'plan'")
     .tabs-terms
-      PlanTermCard(v-for="term in plan.terms" :key="term.number" :term="term" :max-hours="plan.maxHoursPerTerm" :catalog="catalog" :defer-to="(code) => deferTo(code, term.number)" :add-to="(code) => addTo(code, term.number)")
+      PlanTermCard(
+        v-for="term in plan.terms" :key="term.number"
+        :term="term" :max-hours="plan.maxHoursPerTerm" :catalog="catalog"
+        :defer-to="(code) => deferTo(code, term.number)"
+        :add-to="(code) => addTo(code, term.number)")
     .tabs-ongoing(v-if="plan.alongTheWay.length")
       p.tabs-ongoing-title Ao longo do curso
       ul.tabs-ongoing-list

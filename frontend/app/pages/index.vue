@@ -12,7 +12,9 @@ const { filters, filtered, states, found, update, clear } = useInstitutionSearch
   #instituicoes
     SiteSection(title="Instituições" subtitle="Comece pela instituição onde você estuda.")
       HomeInstitutionSearch(:filters="filters" :states="states" @update="update")
-      HomeInstitutionResults(:items="found" :q="filters.q" :category="filters.category" :filtered="filtered" @clear="clear" @show-category="update({ category: $event })")
+      HomeInstitutionResults(
+        :items="found" :q="filters.q" :category="filters.category" :filtered="filtered"
+        @clear="clear" @show-category="update({ category: $event })")
   #como-funciona.integra-page-home-how
     SiteSection(title="Como funciona")
       HomeHowItWorks

@@ -16,20 +16,12 @@ const { data: check } = await useAsyncData(`check:${slug}`, () => fetchCheck(slu
 const crumbs = computed(() => courseCrumbs(curriculum.value))
 const limits = computed(() => curriculum.value.limits)
 const components = computed(() => curriculum.value.components)
-const terms = computed(() => {
-  const mandatory = components.value.filter(c => c.mandatory && !c.activity && c.suggestedTerm != null)
-  const numbers = [...new Set(mandatory.map(c => c.suggestedTerm ?? 0))].sort((a, b) => a - b)
-  return numbers.map((n) => {
-    const items = mandatory.filter(c => c.suggestedTerm === n)
-    const marked = items.filter(c => done.value.includes(c.code)).length
-    return { anchor: `term-${n}`, title: `${n}º semestre`, items, marked, complete: marked === items.length }
-  })
-})
+const terms = computed(() => termGroups(components.value, done.value))
 const electives = computed(() => components.value.filter(c => !c.mandatory && !c.activity))
 const activities = computed(() => components.value.filter(c => c.activity))
 const group = (i: number) => check.value?.progress.groups[i]
-const electiveLabel = computed(() => `${hours(Math.min(group(1)?.doneHours ?? 0, limits.value.electiveMinHours))} de ${hours(limits.value.electiveMinHours)}`)
-const activityLabel = computed(() => `${hours(Math.min(group(2)?.doneHours ?? 0, group(2)?.requiredHours ?? 0))} de ${hours(group(2)?.requiredHours ?? 0)}`)
+const electiveLabel = computed(() => hoursOf(group(1)?.doneHours ?? 0, limits.value.electiveMinHours))
+const activityLabel = computed(() => hoursOf(group(2)?.doneHours ?? 0, group(2)?.requiredHours ?? 0))
 
 const firstOpen = terms.value.find(t => !t.complete)?.anchor
 const total = computed(() => check.value?.progress.total)
@@ -48,12 +40,24 @@ const planTo = computed(() => ({ path: `/curricula/${slug}/plan`, query: route.q
     .curriculum-body
       .curriculum-matrix
         p.curriculum-hint Marque o que você já cursou. Os semestres completos ficam recolhidos.
-        CurriculaTermSection(v-for="t in terms" :key="t.anchor" v-model="done" :anchor="t.anchor" :title="t.title" :count-label="`${t.marked} de ${t.items.length}`" :items="t.items" :complete="t.complete" :open="t.anchor === firstOpen")
-        CurriculaTermSection(v-if="electives.length" v-model="done" anchor="electives" title="Optativas" :count-label="electiveLabel" :items="electives" searchable)
-        CurriculaActivitySection(v-if="activities.length" :items="activities" :informed="activityHours" :count-label="activityLabel" :open="!firstOpen" @change="setHours")
+        CurriculaTermSection(
+          v-for="t in terms" :key="t.anchor" v-model="done"
+          :anchor="t.anchor" :title="t.title" :items="t.items"
+          :count-label="`${t.marked} de ${t.items.length}`"
+          :complete="t.complete" :open="t.anchor === firstOpen")
+        CurriculaTermSection(
+          v-if="electives.length" v-model="done"
+          anchor="electives" title="Optativas" :items="electives"
+          :count-label="electiveLabel" searchable)
+        CurriculaActivitySection(
+          v-if="activities.length" :items="activities" :informed="activityHours"
+          :count-label="activityLabel" :open="!firstOpen" @change="setHours")
       .curriculum-side
         CurriculaProgressPanel(v-if="check" :check="check" :plan-to="planTo")
-      CurriculaMobileBar(v-if="total" :percent="percent(total.doneHours, total.requiredHours)" :alerts="check?.alerts.length ?? 0" :plan-to="planTo")
+      CurriculaMobileBar(
+        v-if="total" :plan-to="planTo"
+        :percent="percent(total.doneHours, total.requiredHours)"
+        :alerts="check?.alerts.length ?? 0")
 </template>
 
 <style>

@@ -10,7 +10,10 @@ const institution = computed(() => detail.value!.institution)
 useSeoMeta({ title: () => `${institution.value.acronym} · Integra Universidade`, description: () => institution.value.name })
 
 const { filters, filtered, options, allCourses, groups, update, clear } = useCourseSearch(detail)
-const summary = computed(() => `${count(allCourses.value.length, 'curso', 'cursos')} · ${count(detail.value!.campuses.length, 'campus', 'campi')}`)
+const summary = computed(() => [
+  count(allCourses.value.length, 'curso', 'cursos'),
+  count(detail.value!.campuses.length, 'campus', 'campi'),
+].join(' · '))
 </script>
 
 <template lang="pug">
@@ -22,8 +25,13 @@ const summary = computed(() => `${count(allCourses.value.length, 'curso', 'curso
         InstitutionsHeader(:institution="institution" :summary="summary")
   SiteContainer
     .institution-body
-      InstitutionsCourseSearch(v-if="allCourses.length" :filters="filters" :campuses="options.campuses" :shifts="options.shifts" :degrees="options.degrees" @update="update")
-      InstitutionsCourseResults(:campuses="groups" :acronym="institution.acronym" :filtered="filtered" :has-courses="allCourses.length > 0" :campus="filters.campus" @clear="clear" @show-campus="update({ campus: $event })")
+      InstitutionsCourseSearch(
+        v-if="allCourses.length" :filters="filters" @update="update"
+        :campuses="options.campuses" :shifts="options.shifts" :degrees="options.degrees")
+      InstitutionsCourseResults(
+        :campuses="groups" :acronym="institution.acronym" :campus="filters.campus"
+        :filtered="filtered" :has-courses="allCourses.length > 0"
+        @clear="clear" @show-campus="update({ campus: $event })")
 </template>
 
 <style>

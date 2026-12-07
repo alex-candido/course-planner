@@ -17,3 +17,7 @@ export function percent(done: number, required: number) {
 export function kindLabel(c: { kind: string, nature: string }) {
   return c.kind === 'Disciplina' ? c.nature : c.kind
 }
+
+export function hoursOf(done: number, required: number) {
+  return `${hours(Math.min(done, required))} de ${hours(required)}`
+}

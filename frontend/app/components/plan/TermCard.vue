@@ -17,7 +17,10 @@ const addable = computed(() => props.term.addable.map(code => props.catalog.get(
 article.integra-plan-term-card
   header.term-card-head
     h3.term-card-title {{ term.label }}{{ term.number === 1 ? ' · próximo semestre' : '' }}
-    span.term-card-load(:class="{ 'is-over': term.hours > maxHours }" :title="term.hours > maxHours ? 'Acima da carga que você escolheu' : undefined") {{ hours(term.hours) }} · {{ count(term.components.length, 'cadeira', 'cadeiras') }}
+    span.term-card-load(
+      :class="{ 'is-over': term.hours > maxHours }"
+      :title="term.hours > maxHours ? 'Acima da carga que você escolheu' : undefined")
+      | {{ hours(term.hours) }} · {{ count(term.components.length, 'cadeira', 'cadeiras') }}
   ul.term-card-list
     li.term-card-item(v-for="c in term.components" :key="c.code")
       span.term-card-name

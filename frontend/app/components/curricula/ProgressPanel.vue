@@ -11,7 +11,7 @@ const total = computed(() => props.check.progress.total)
 aside.integra-curricula-progress-panel#progress-panel
   .progress-panel-total
     span.progress-panel-percent {{ percent(total.doneHours, total.requiredHours) }}%
-    span.progress-panel-hours {{ hours(Math.min(total.doneHours, total.requiredHours)) }} de {{ hours(total.requiredHours) }}
+    span.progress-panel-hours {{ hoursOf(total.doneHours, total.requiredHours) }}
   .progress-panel-groups
     CommonProgressLine(v-for="g in check.progress.groups" :key="g.label" :label="g.label" :done="g.doneHours" :required="g.requiredHours")
   .progress-panel-alerts(v-if="check.alerts.length")
